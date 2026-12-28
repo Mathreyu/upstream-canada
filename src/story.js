@@ -13,8 +13,8 @@ export const STORY = {
     { n: 2, title: 'Newcomers and allies', kind: 'walk', intro: 'French settlers came in small numbers. They lived among Indigenous nations as allies, traders and enemies.' },
     { n: 3, title: 'One Crown, two peoples, many nations', kind: 'walk', intro: 'Britain won the war with France. It then had to decide how to rule people who were not British.' },
     { n: 4, title: 'Who gets to govern', kind: 'walk', intro: 'People in the colonies fought and bargained over who should make the decisions.' },
-    { n: 5, title: 'The West', kind: 'walk', intro: 'Canada grew to the Pacific in a few years. Some people gained land from this and others lost it.' },
-    { n: 6, title: 'War, vote and hunger', kind: 'walk', intro: 'Canadians fought in two world wars and helped to win both. At home, people were still arguing over who counted as a full citizen.' },
+    { n: 5, title: 'The West', kind: 'walk', intro: 'Canada grew to the Pacific in a few years. Settlers and a railway company got land where First Nations and Métis already lived.' },
+    { n: 6, title: 'War, vote and hunger', kind: 'walk', intro: 'Canadians fought in two world wars and helped to win both. In the same years, the law on who could vote changed several times.' },
     { n: 7, title: 'Rewriting the rules', kind: 'walk', intro: 'From the 1960s, Canada changed its rules on health care, immigration, language and rights.' },
     { n: 8, title: 'Still being argued', kind: 'quiz', intro: 'These questions are open today. Some of them ask you to guess before you see the answer.' },
   ],
@@ -25,7 +25,7 @@ export const STORY = {
   /** A fact that stays on screen through the quiz, so the good and the bad are never far apart. Set to null for none. */
   baselineFactId: 'population-2026',
   /** The last line of the quiz: the plain state of things, not a slogan. */
-  quizClosing: 'These four figures will change, and people in Canada disagree about what each of them means.',
+  quizClosing: 'People in Canada disagree about what these figures mean.',
   /**
    * Words visitor text must not contain. Alarm words are the usual starting list. If one of them is the correct term
    * for something in this subject, take it out and say why here.

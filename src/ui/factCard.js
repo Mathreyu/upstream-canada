@@ -1,7 +1,7 @@
 const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
 
 /** Claim, figure, catch and sources always travel together. */
-export function factCard(fact, heading = 'h2') {
+export function factCard(fact, heading = 'h2', { between = false } = {}) {
   const card = el('article', 'fact');
   card.append(el(heading, 'claim', fact.claim));
   const figure = el('p', 'figure');
@@ -13,6 +13,7 @@ export function factCard(fact, heading = 'h2') {
     if (i) sources.append('; ');
     sources.append(Object.assign(el('a', '', s.name), { href: s.url, target: '_blank', rel: 'noopener' }));
   });
-  card.append(figure, caveat, sources);
+  const middle = el('p', 'between'); middle.append(el('b', '', 'In between'), document.createTextNode(` ${fact.between}`));
+  card.append(figure, ...(between && fact.between ? [middle] : []), caveat, sources);
   return card;
 }

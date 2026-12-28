@@ -6,7 +6,7 @@
 
 This is a history of Canada for people who are new to it. You ride behind a small red canoe up a pixel-art river, and every bend is a different year, from 1535 to 2026. At many stops you guess first, then see the answer with its sources.
 
-It is not a study guide for the citizenship test. It covers what people in Canada are proud of, what was done to people here, and what is still being argued about. It does not tell you what to think of it.
+It is not a study guide for the citizenship test. It covers wars, laws, land, migration and rights, and the questions people still argue about.
 
 ## What you do
 
@@ -24,8 +24,8 @@ It is not a study guide for the citizenship test. It covers what people in Canad
 | ![Wooden farmhouses and fields above a river](pictures/chapter-2.jpg) | **2. Newcomers and allies**<br>French settlers came in small numbers. They lived among Indigenous nations as allies, traders and enemies. |
 | ![Stone houses below a cliff in Quebec City](pictures/chapter-3.jpg) | **3. One Crown, two peoples, many nations**<br>Britain won the war with France. It then had to decide how to rule people who were not British. |
 | ![A snowy Montreal quay with horses and sleighs](pictures/chapter-4.jpg) | **4. Who gets to govern**<br>People in the colonies fought and bargained over who should make the decisions. |
-| ![Grain elevators and a train beside a field of wheat](pictures/chapter-5.jpg) | **5. The West**<br>Canada grew to the Pacific in a few years. Some people gained land from this and others lost it. |
-| ![Crowds on a Dutch canal greet Canadian soldiers in 1945](pictures/chapter-6.jpg) | **6. War, vote and hunger**<br>Canadians fought in two world wars and helped to win both. At home, people were still arguing over who counted as a full citizen. |
+| ![Grain elevators and a train beside a field of wheat](pictures/chapter-5.jpg) | **5. The West**<br>Canada grew to the Pacific in a few years. Settlers and a railway company got land where First Nations and Métis already lived. |
+| ![Crowds on a Dutch canal greet Canadian soldiers in 1945](pictures/chapter-6.jpg) | **6. War, vote and hunger**<br>Canadians fought in two world wars and helped to win both. In the same years, the law on who could vote changed several times. |
 | ![People walk from a jet at Vancouver airport in 1967](pictures/chapter-7.jpg) | **7. Rewriting the rules**<br>From the 1960s, Canada changed its rules on health care, immigration, language and rights. |
 | ![Bright houses in Iqaluit under northern lights](pictures/chapter-8.jpg) | **8. Still being argued**<br>These questions are open today. Some of them ask you to guess before you see the answer. |
 
@@ -37,7 +37,7 @@ Here are three from each chapter.
 
 **1. Before the name** (6 facts)
 - In a word list from Jacques Cartier's voyage of 1535, "Canada" is the local word for a town.
-- Historians estimate that 350,000 to 500,000 people lived here before lasting contact with Europeans.
+- Historians estimate that 350,000 to 500,000 people lived here before lasting contact with Europeans. By 1867, about 100,000 to 125,000 First Nations people were left.
 - In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit.
 
 **2. Newcomers and allies** (6 facts)

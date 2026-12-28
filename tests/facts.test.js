@@ -42,3 +42,7 @@ test('no visitor text uses alarm wording or steers the reader', () => {
   const steer = /\b(we must|we should|we need to|governments? (must|should)|the world (must|should|needs to)|sadly|fortunately|thankfully|alarmingly|remarkably|make no mistake|the truth is)\b/gi;
   expect(facts.flatMap((f) => `${f.claim} ${f.catch}`.match(steer) ?? [])).toEqual([]);
 });
+test('the text version shows what happened in between, for every shown fact that covers a period', () => {
+  const root = document.createElement('div'); renderFallback(root, facts, PLACES); const middle = facts.filter((f) => f.role !== 'reserve' && f.between);
+  expect(middle.length).toBeGreaterThan(20); for (const f of middle) expect(root.textContent).toContain(f.between); expect(root.querySelectorAll('.between').length).toBe(middle.length);
+});

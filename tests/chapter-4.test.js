@@ -52,7 +52,7 @@ test('the text version has the same facts in the same order, every line, and a r
 });
 test('the titles and hints of the text version are the ones in the plan', () => {
   expect(PLACES.map((p) => [p.id, p.title, p.hint])).toEqual([
-    ['slavery-law', 'Upper Canada, 1793', 'One woman fought back, two witnesses spoke up, and a law followed.'],
+    ['slavery-law', 'Upper Canada, 1793', 'This law limited slavery in Upper Canada but did not end it.'],
     ['rebellion', 'Rebellion, 1837 to 1839', 'Elected members could speak, but governors sent from Britain could ignore them.'],
     ['famine-ships', 'The famine ships, 1847', 'In a famine, people do not have enough food. Many people left Ireland because of one.'],
     ['self-government', 'Self-government, 1848', 'The colony now made its own decisions on local matters.'],

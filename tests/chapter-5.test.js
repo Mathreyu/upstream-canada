@@ -66,12 +66,12 @@ test('chapter 5 wording, as sent to the user for approval', () => {
     ['Batoche, today Saskatchewan', undefined, undefined, 'A battle was fought at this Métis village in May 1885.', 'A ban made law one year earlier'],
     ['Fraser Canyon, British Columbia', 'Canada wanted a railway to the Pacific. What did it give a private company to get one?', ['Money, but no land', 'Land, but no money', 'Money, land and finished track'], undefined, undefined],
     ['Vancouver harbour', undefined, undefined, 'In 1904 Canada raised the tax on Chinese newcomers to $500.', undefined],
-    ['A residential school on the prairies', undefined, undefined, 'The schools took children from their families to change their language and way of life.', 'A doctor’s report from this year'],
+    ['A residential school on the prairies', undefined, undefined, 'A national commission said these schools were created to separate children from their families and their culture.', 'A doctor’s report from this year'],
     ['Farm country on the prairies', 'In 1901, Manitoba, Saskatchewan and Alberta had 419,512 people. How many did they have in 1911?', 'people', undefined, undefined],
   ]);
   expect(PLACES.map((p) => [p.title, p.hint])).toEqual([
     ['Red River, 1870', 'Canada bought a claim to land where other people already lived.'], ['Treaty 6', 'Cree and other nations made this treaty with the Crown: here, Canada’s government acting for the queen.'],
-    ['1885 in the Northwest', 'There was armed conflict in the Northwest. Laws also controlled how First Nations people could live.'], ['The railway', 'The railway joined eastern Canada to the Pacific coast.'],
-    ['The head tax', 'Canada wanted Chinese workers for the railway, then charged people to come.'], ['Residential schools', 'Schools like this ran for more than 100 years.'], ['The farm rush', 'People came from eastern Canada and from other countries to claim farms.'],
+    ['1885 in the Northwest', 'Métis and First Nations fighters fought Canadian forces. A law also banned First Nations ceremonies.'], ['The railway', 'The railway joined eastern Canada to the Pacific coast.'],
+    ['The head tax', 'Thousands of Chinese workers helped build the railway. The tax began in 1885, the year of the last spike.'], ['Residential schools', 'Schools like this ran for more than 100 years.'], ['The farm rush', 'People came from eastern Canada and from other countries to claim farms.'],
   ]);
 });

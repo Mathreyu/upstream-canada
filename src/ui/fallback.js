@@ -19,7 +19,7 @@ export function renderFallback(root, facts, places, { stills = {}, notice = '' }
         if (STORY.mix) list.append(el('li', '', `${mixTitle(place)}: ${mixParts(place).map(([, label, share]) => `${label.toLowerCase()} ${share}%`).join('; ')}`));
         section.append(list);
       }
-      for (const id of place.factIds) { const g = guessFor(id); if (g) section.append(el('p', 'question', g.question)); section.append(factCard(facts.find((f) => f.id === id), 'h4')); }
+      for (const id of place.factIds) { const g = guessFor(id); if (g) section.append(el('p', 'question', g.question)); section.append(factCard(facts.find((f) => f.id === id), 'h4', { between: true })); }
       page.append(section);
     }
   }

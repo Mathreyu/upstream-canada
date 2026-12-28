@@ -32,7 +32,7 @@ export function answerCard(g, guess, fact) {
     }
     box.append(el('h2', 'verdict', VERDICTS[fact.basis][verdict(g, guess)], { tabIndex: -1 }), bars); wrap.append(box);
   }
-  const card = factCard(fact, guess === null ? 'h2' : 'h3'); if (guess === null) card.querySelector('.claim').tabIndex = -1;
+  const card = factCard(fact, guess === null ? 'h2' : 'h3', { between: true }); if (guess === null) card.querySelector('.claim').tabIndex = -1;
   wrap.append(card); return wrap;
 }
 
