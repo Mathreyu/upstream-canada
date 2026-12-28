@@ -1,0 +1,63 @@
+// @vitest-environment jsdom
+import { test, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import facts from '../src/data/facts.json';
+import { STOPS, PLACES } from '../src/chapters/7/stops.js';
+import { firstCard, guessCard } from '../src/ui/stopCards.js';
+import { renderFallback } from '../src/ui/fallback.js';
+import { STORY } from '../src/story.js';
+
+const stop = (id) => STOPS.find((s) => s.factIds.includes(id)), fact = (id) => facts.find((f) => f.id === id);
+const nop = () => {};
+
+test('chapter 7 has seven stops, from 1962 to 1995, and each fact is at one of them', () => {
+  expect(STOPS.map((s) => s.year)).toEqual([1962, 1963, 1967, 1970, 1973, 1982, 1995]);
+  expect(STOPS.flatMap((s) => s.factIds)).toEqual(['medicare-1962', 'quiet-revolution', 'points-system-1967', 'october-crisis-1970', 'nisgaa-1973', 'charter-1982', 'two-languages', 'quebec-referendum-1995']);
+  expect(PLACES.flatMap((p) => p.factIds)).toEqual(STOPS.flatMap((s) => s.factIds));
+});
+test('the stop about the kidnapping is a hard stop, and has no card about language', () => {
+  const s = stop('october-crisis-1970'); expect([s.guess, s.sticker, s.floating, s.quiet]).toEqual([undefined, undefined, undefined, true]);
+  expect(s.factIds).toEqual(['october-crisis-1970']); expect(stop('two-languages').year).toBe(1982);
+});
+test('the case about land has no guess and no sticker', () => { const s = stop('nisgaa-1973'); expect([s.guess, s.sticker]).toEqual([undefined, undefined]); });
+test('stickers are for ordinary things only', () => { expect(STOPS.flatMap((s) => s.sticker ?? [])).toEqual(['c7-bulb', 'c7-plane']); });
+test('the referendum guess does not say which side won, and its picture and words favour neither', () => {
+  const s = stop('quebec-referendum-1995'), card = guessCard(s, nop).textContent;
+  expect(card).toContain('separated Yes and No'); expect(card).not.toMatch(/\b(won|lost|win|close|narrow|only|just)\b/i); expect(s.guess.better).toBe(0);
+  for (const g of [0, 200000, 400000]) expect(firstCard(s, g, fact('quebec-referendum-1995'), nop).querySelector('.said').textContent).not.toMatch(/better|worse|hopeful/i);
+});
+test('text descriptions do not give a guess away or call a scene a count', () => {
+  for (const p of PLACES) { expect(p.alt.length).toBeGreaterThan(80); expect(p.alt).not.toMatch(/not drawn/i); }
+  expect(PLACES[0].alt).not.toMatch(/strike/i); expect(PLACES[6].alt).not.toMatch(/\d/);
+});
+test('the text version holds every fact of the chapter with its catch', () => {
+  const root = document.createElement('div'); renderFallback(root, facts, PLACES);
+  for (const id of PLACES.flatMap((p) => p.factIds)) { expect(root.textContent).toContain(fact(id).claim); expect(root.textContent).toContain(fact(id).catch); }
+});
+test('no alarm words, and nothing written in the scenery', () => {
+  expect(JSON.stringify([STOPS, PLACES]).match(new RegExp(`\\b(${STORY.bannedWords.join('|')})\\b`, 'gi'))).toBeNull();
+  for (const f of ['1962', '1963', '1967', '1970', '1973', '1982', '1995', 'parts']) expect(readFileSync(`src/chapters/7/${f}.js`, 'utf8')).not.toMatch(/fillText|strokeText/);
+});
+test('every reach, sound and pixel picture is named for this chapter', async () => {
+  const c = await import('../src/chapters/7/scenes.js'); for (const group of [c.REACHES, c.MOODS, c.ICONS]) for (const k of Object.keys(group)) expect(k).toMatch(/^c7-/);
+  expect(Object.keys(c.REACHES)).toEqual(STOPS.map((s) => s.reach)); expect(Object.keys(c.MOODS)).toEqual(STOPS.map((s) => s.reach));
+});
+test('chapter 7 keeps its wording', () => {
+  expect(STOPS.map((s) => [s.place, s.guess?.question, s.guess?.options ?? (s.guess && [s.guess.min, s.guess.start, s.guess.max]), s.second])).toEqual([
+    ['Saskatoon, Saskatchewan', 'Saskatchewan’s public insurance for doctors’ care was set to start on 1 July 1962. What did most doctors do that day?', ['They joined the plan', 'They lowered their fees', 'They went on strike'], undefined],
+    ['Shawinigan, Quebec', 'In Quebec’s 1962 election, the Liberals’ slogan was “Maîtres chez nous”. What did they mean?', ['We are our own masters', 'French is our language', 'Lower taxes for all'], undefined],
+    ['Vancouver airport, on the Fraser River', 'From October 1967, Canada gave points to people who wanted to immigrate. Which of these gave points?', ['Their religion', 'Their work skills', 'Their country of birth'], undefined],
+    ['Montreal, by the Lachine Canal', undefined, undefined, undefined], ['A Nisga’a village on the Nass River', undefined, undefined, undefined],
+    ['Ottawa, on the Ottawa River', undefined, undefined, 'English and French, from 1961 to 2021'],
+    ['A village on the St. Lawrence, Quebec', 'On 30 October 1995, Quebec voted on becoming sovereign. How many votes separated Yes and No?', [0, 200000, 400000], undefined],
+  ]);
+  expect(PLACES.map((p) => [p.title, p.hint])).toEqual([
+    ['Public insurance for doctors’ care', 'It started in one province. Later a federal law supported the same idea across Canada.'],
+    ['Quebec changes', 'In the 1960s the government of Quebec took a much larger role in electricity, schools and hospitals.'],
+    ['Points for newcomers', 'Canada changed how it chose who could come.'],
+    ['October 1970', 'Some people in Quebec wanted independence. A small group turned to violence.'],
+    ['The Nisga’a in court', 'Nisga’a elders asked the courts about title to their land.'],
+    ['The Charter, 1982', 'The constitution gained a list of rights. The second fact is about who can speak both English and French.'],
+    ['Quebec votes, 1995', 'Quebec voted on sovereignty in 1980 and again in 1995.'],
+  ]);
+});

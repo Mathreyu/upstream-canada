@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Upstream: how Canada came to be</title>
+<meta name="description" content="A history of Canada for people who are new to it, told through sourced facts, from before the name to today.">
+<link rel="canonical" href="https://mathreyu.github.io/upstream-canada/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Upstream: how Canada came to be">
+<meta property="og:description" content="A history of Canada for people who are new to it, told through sourced facts, from before the name to today.">
+<meta property="og:url" content="https://mathreyu.github.io/upstream-canada/">
+<meta property="og:image" content="https://mathreyu.github.io/upstream-canada/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small red canoe on a blue river passes bark houses on an autumn shore. The title says Upstream.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-view="river" data-phase="title">
+<main id="river-view">
+  <canvas id="river" tabindex="-1" role="img" aria-label="A pixel-art river seen from behind a red canoe"></canvas>
+  <section id="title">
+    <h1>Upstream</h1>
+    <p>Canada’s story, by canoe. For people who are new here.</p>
+    <button class="go" id="start" type="button" disabled>Loading the river…</button>
+    <p class="small">The canoe paddles itself. Has sound. <button class="link" id="astext" type="button">Read it as text</button></p>
+  </section>
+  <div id="hud" hidden>
+    <div id="when"><span id="year"></span><span id="place"></span></div>
+    <div id="tools"><button id="bag" type="button"><span>Suitcase</span><span id="stickers"></span></button><button id="sound" type="button">Sound on</button></div>
+    <div id="toasts" role="status"></div>
+    <div id="move"><button id="pause" type="button">Rest</button><div id="track" aria-hidden="true"><div id="bar"></div></div><button id="fast" type="button">Go to stop ▶▶</button></div>
+  </div>
+  <section id="talk" hidden></section>
+  <div id="mist" aria-hidden="true"><span id="count"></span></div>
+  <dialog id="case" aria-label="My suitcase"></dialog>
+</main>
+<main id="text-view">
+  <header>
+    <button class="go" id="back" type="button" hidden>Back to the river</button>
+    <h1 id="text-title" tabindex="-1">Upstream: how Canada came to be</h1>
+    <p>This is a history of Canada for people who are new to it. It is not a study guide for the citizenship test.</p>
+    <p>Every fact has its sources and a catch.</p>
+  </header>
+  <div id="text"></div>
+</main>
+<noscript><style>#river-view { display: none !important; } #text-view { display: block !important; }</style><p class="noscript">This story needs JavaScript. You can read every fact and its sources in the <a href="https://github.com/Mathreyu/upstream-canada/blob/main/FACT-SHEET.md">fact sheet</a>.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

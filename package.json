@@ -1,0 +1,23 @@
+{
+  "name": "upstream-canada",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --dir tests",
+    "facts": "node scripts/build-fact-sheet.mjs",
+    "lock-facts": "node scripts/lock-facts.mjs",
+    "release-check": "node scripts/check-release.mjs",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@fontsource/jersey-10": "^6.0.0",
+    "@fontsource/lexend": "^6.0.0",
+    "three": "0.160.0"
+  }
+}

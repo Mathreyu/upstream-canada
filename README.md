@@ -1,0 +1,109 @@
+![Upstream. A small red canoe on a blue river passes bark houses on an autumn shore. Text: Canada's story, by canoe. Every fact has a source and a catch.](pictures/banner.jpg)
+
+# Upstream: how Canada came to be
+
+**[Start the trip](https://mathreyu.github.io/upstream-canada/)** · [Read the fact sheet](FACT-SHEET.md) · [Report a mistake](https://github.com/Mathreyu/upstream-canada/issues)
+
+This is a history of Canada for people who are new to it. You ride behind a small red canoe up a pixel-art river, and every bend is a different year, from 1535 to 2026. At many stops you guess first, then see the answer with its sources.
+
+It is not a study guide for the citizenship test. It covers what people in Canada are proud of, what was done to people here, and what is still being argued about. It does not tell you what to think of it.
+
+## What you do
+
+- **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop.
+- **Guess.** 27 of the 48 stops ask you a question before they show the answer.
+- **Read the catch.** Every fact comes with its figure, its sources, and what the figure does not tell you.
+- **Collect stickers.** There are 18 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
+- **Or just read.** A text version holds the same 71 facts, with no graphics.
+
+## The eight chapters
+
+| | |
+|---|---|
+| ![Bark houses beside a river in autumn](pictures/chapter-1.jpg) | **1. Before the name**<br>Many nations lived here long before anyone called it Canada, and they are here now. |
+| ![Wooden farmhouses and fields above a river](pictures/chapter-2.jpg) | **2. Newcomers and allies**<br>French settlers came in small numbers. They lived among Indigenous nations as allies, traders and enemies. |
+| ![Stone houses below a cliff in Quebec City](pictures/chapter-3.jpg) | **3. One Crown, two peoples, many nations**<br>Britain won the war with France. It then had to decide how to rule people who were not British. |
+| ![A snowy Montreal quay with horses and sleighs](pictures/chapter-4.jpg) | **4. Who gets to govern**<br>People in the colonies fought and bargained over who should make the decisions. |
+| ![Grain elevators and a train beside a field of wheat](pictures/chapter-5.jpg) | **5. The West**<br>Canada grew to the Pacific in a few years. Some people gained land from this and others lost it. |
+| ![Crowds on a Dutch canal greet Canadian soldiers in 1945](pictures/chapter-6.jpg) | **6. War, vote and hunger**<br>Canadians fought in two world wars and helped to win both. At home, people were still arguing over who counted as a full citizen. |
+| ![People walk from a jet at Vancouver airport in 1967](pictures/chapter-7.jpg) | **7. Rewriting the rules**<br>From the 1960s, Canada changed its rules on health care, immigration, language and rights. |
+| ![Bright houses in Iqaluit under northern lights](pictures/chapter-8.jpg) | **8. Still being argued**<br>These questions are open today. Some of them ask you to guess before you see the answer. |
+
+## The fact sheet in short
+
+**This part gives away some answers.** The trip shows 71 facts. All of them, with their catches and sources, are in [FACT-SHEET.md](FACT-SHEET.md).
+
+| Chapter | Facts | Three of them |
+|---|---|---|
+| 1. Before the name | 6 | In a word list from Jacques Cartier's voyage of 1535, "Canada" is the local word for a town.<br>Historians estimate that 350,000 to 500,000 people lived here before lasting contact with Europeans.<br>In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit. |
+| 2. Newcomers and allies | 6 | A census of New France in 1666 listed 3,215 colonists.<br>In 1701, New France, the Haudenosaunee and more than 20 other nations agreed to peace at Montreal.<br>One historian found records of about 4,200 enslaved people in the St. Lawrence valley. |
+| 3. One Crown, two peoples, many nations | 5 | British officials forced about 10,000 Acadians from their homes between 1755 and 1763.<br>In 1763, a royal order reserved land that Indigenous nations had not given up or sold to the Crown.<br>The Quebec Act of 1774 let Catholics practise their religion freely. |
+| 4. Who gets to govern | 6 | Two uprisings in Lower Canada, in 1837 and 1838, left 325 people dead.<br>In March 1848, a government chosen by the elected majority took office.<br>In 1867, a British law joined three colonies into one country. |
+| 5. The West | 10 | Canada paid the Hudson's Bay Company £300,000 for its claim to Rupert's Land.<br>At least 150,000 First Nations, Métis and Inuit children went to residential schools. A national commission found records of 3,201 deaths.<br>The population of the three prairie provinces more than tripled between 1901 and 1911. |
+| 6. War, vote and hunger | 18 | About 620,000 people joined Canada's army in the First World War, and more than one million Canadians served full-time in the Second.<br>First Nations people with Indian status could not all vote in federal elections until 1960.<br>Canadian troops freed much of the Netherlands in 1944 and 1945. |
+| 7. Rewriting the rules | 8 | Doctors in Saskatchewan went on strike against public insurance in 1962.<br>From 1967, Canada scored immigrants on things like education and skills, instead of where they came from.<br>In 1995, Quebec voted No to sovereignty by 54,288 votes. |
+| 8. Still being argued | 12 | In 2021, 23 in every 100 people in Canada were immigrants.<br>In 2025, $71.50 of every $100 of goods Canada exported went to the United States.<br>In October 2026, 74.9 in every 100 valid votes in Alberta were for staying a province of Canada. |
+
+### How the facts were checked
+
+| How | Facts |
+|---|---|
+| Worked out again from the published data | 12 |
+| Read in the full paper or report | 6 |
+| Read on the source page or in the abstract, not the full paper | 53 |
+
+Of the 71, 60 are measured or recorded and 11 are estimates. The trip labels the estimates. By the project's own labels, 16 facts show something getting better, 19 show something getting worse, and 36 are neither.
+
+Four more facts were seen only in search results. The fact sheet lists them, and the trip does not show them.
+
+### What to be careful about
+
+- Choosing 71 facts from 500 years leaves a lot out. Someone else would choose differently.
+- Many early figures were written down by colonists and missionaries. The catches say so.
+- The pictures are drawings, not records. They rest on sources where some were found. Clothes, weather and small details are often guesses. The river city in chapter 8 is invented.
+- Chapter 8 was written in December 2026 and will go out of date.
+
+Found a mistake? [Open an issue](https://github.com/Mathreyu/upstream-canada/issues) with the fact and a source.
+
+## Playing it
+
+- **Phones:** the trip uses a lighter version of the graphics on phones.
+- **Keyboard:** the whole trip works without a mouse: Tab, Enter, and the arrow keys for sliders.
+- **Reduced motion:** the trip follows your device's setting.
+- **Sound:** the music and river sounds are made in code, with no recordings. The sound button turns them off.
+- **Privacy:** no accounts, tracking or adverts. Fonts and graphics come from the site itself.
+
+It has not yet been tested with a screen reader or on a wide range of phones.
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org/) 24 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests. They fail if a fact has no source or catch, or if a checked fact is changed by accident |
+| `npm run facts` | Writes `FACT-SHEET.md` again from `src/data/facts.json` |
+| `npm run release-check` | Lists anything not ready to publish |
+| `npm run build` | Writes the finished site to `dist/` |
+| `node scripts/look.mjs` | Takes pictures of the stops in a hidden browser. The options are at the top of the file |
+
+### Where things are
+
+| Folder or file | What it holds |
+|---|---|
+| `src/data/facts.json` | Every claim, figure, catch and source |
+| `src/chapters/` | The stops, scenes and text of chapters 3 to 8 |
+| `src/journey/` | The river, the canoe, the sound, and the scenes of chapters 1 and 2 |
+| `src/ui/` | The cards and the text version |
+| `tests/` | Checks on the facts, the wording and the trip |
+
+It is built with [three.js](https://threejs.org/) and [Vite](https://vite.dev/). The fonts are Lexend and Jersey 10. Their licences are in [public/licences.txt](public/licences.txt).
+
+## Publishing
+
+Every push to `main` runs the tests, builds the site and publishes it with GitHub Pages. If a check fails, the live site stays as it was.
