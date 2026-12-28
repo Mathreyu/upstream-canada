@@ -5,6 +5,7 @@
  *   node scripts/look.mjs walk --from 1640 [--to 1840] [--size 375x812]   by keyboard only, with reduced motion: from one stop to another
  *   node scripts/look.mjs steer --reach 1701,c3-1763 --size 375x812 --out DIR   plays the questions on the water: waits, steers with the arrow keys, and takes pictures on the way.
  *                              --by button, tap or drag answers in that way instead. walk --moving walks without reduced motion, in real time
+ *   node scripts/look.mjs ride --reach 1639,c3-1774 --secs 1,3,5,7 --size 1280x800 --out DIR   paddles whole stretches in real time and takes a picture at each of those seconds
  *   node scripts/look.mjs text [--size 375x812] --out DIR                 the text version
  * Each run has its own server and browser, so two sizes or two halves of a walk can run at the same time.
  * BROWSER=path chooses the browser. Only a Chromium one works.
@@ -18,7 +19,7 @@ import { createServer } from 'vite';
 const [mode, ...rest] = process.argv.slice(2), opt = {};
 rest.forEach((a, i) => { if (a.startsWith('--')) opt[a.slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[i + 1] : true; });
 const browser = [process.env.BROWSER, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/Applications/Chromium.app/Contents/MacOS/Chromium'].find((p) => p && existsSync(p));
-if (!browser || !['shots', 'walk', 'steer', 'text'].includes(mode)) { console.error('Usage: see the top of scripts/look.mjs'); process.exit(2); }
+if (!browser || !['shots', 'walk', 'steer', 'ride', 'text'].includes(mode)) { console.error('Usage: see the top of scripts/look.mjs'); process.exit(2); }
 const sizes = String(opt.size ?? '1280x800').split(',').map((s) => s.split('x').map(Number)), out = opt.out ?? '.'; mkdirSync(out, { recursive: true });
 const server = await createServer({ server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'error' }); await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}/`, profile = mkdtempSync(join(tmpdir(), 'look-'));
@@ -90,6 +91,13 @@ try {
       await hold('keyDown', lane === 2 ? 'ArrowRight' : 'ArrowLeft'); await wait(750); await hold('keyUp', lane === 2 ? 'ArrowRight' : 'ArrowLeft'); if (lane === 1) { await hold('keyDown', 'ArrowRight'); await wait(520); await hold('keyUp', 'ArrowRight'); }
       await wait(700); await shot(`${tag}-2ahead`); const picked = await js("document.querySelector('.ahead')?.textContent ?? null"); const t = Date.now(); await until("document.querySelector('#talk').hidden", 'the choice', 6000); await wait(1100); await shot(`${tag}-3through`);
       await until("document.body.dataset.phase === 'stop'", 'the answer'); const secs = (Date.now() - t) / 1000; await wait(1800); report.push({ size: `${w}x${h}`, reach: name, waited: still.phase === 'ask', at: Math.round(still.s), picked, secs, said: await js("document.querySelector('.said')?.textContent"), card: await js(CARD), file: await shot(`${tag}-4answer`) });
+    }
+  }
+  if (mode === 'ride') for (const [w, h] of sizes) {
+    await open(w, h); await js("document.querySelector('#start').click()"); await until("document.body.dataset.phase === 'travel'", 'the start'); const all = await js('__trip.reaches');
+    for (const name of String(opt.reach).split(',')) {
+      const i = all.indexOf(name); if (i < 0) throw new Error(`no stop with reach "${name}"`); await js(`__trip.ride(${i})`); await until(`__trip.get().i === ${i} && ['travel', 'ask'].includes(__trip.get().phase)`, `the stretch at ${name}`); const t = Date.now();
+      for (const n of String(opt.secs ?? '1,3,5,7').split(',').map(Number)) { await wait(Math.max(0, t + n * 1000 - Date.now())); const g = await js('__trip.get()'); report.push(`${w}x${h} ${name} ${n} s: ${g.phase} at ${Math.round(g.s)}, ${g.calls} calls, ${Math.round(g.tris / 1000)}k triangles, detail ${g.level}`); await shot(`ride-${name}-${w}x${h}-${n}`); }
     }
   }
   if (mode === 'walk') {

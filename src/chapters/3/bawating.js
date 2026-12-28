@@ -51,12 +51,12 @@ function build({ r, scene, rand, B, X, Y, folk, smoke, fire, inst, drift }) {
 
   /* fishing at the foot of the rapids: one steers, one stands in the bow with a net on a long pole */
   const wear = (top, more) => ({ skin: '#a8704a', hair: '#1f1820', top, low: '#7a4a29', trim: '#e8d2a0', ...more });
-  [[129, 3, 0.2, 0], [138.5, -4, -0.3, 2.2], [139, 10, 0.4, 4]].forEach(([s, lat, turn, k], i) => {
-    const g = new THREE.Group(), boat = makeCanoe(bark[i], false); g.add(boat); aboard(r, g, wear(['#4f6f8f', '#b5814a', '#a8453a'][i]), 0, 0.12, -1.35, 1.85); aboard(r, g, wear(['#c2965c', '#6b7f5a', '#d8b27a'][i]), 0, -0.45, 1.5, 1.85);
+  [[129, 3, 0.2, 0], [138.5, -4, -0.3, 2.2], [139, 10, 0.4, 4], [91, 7.6, 2.7, 1]].forEach(([s, lat, turn, k], i) => {
+    const g = new THREE.Group(), boat = makeCanoe(bark[i % 3], false); g.add(boat); aboard(r, g, wear(['#4f6f8f', '#b5814a', '#a8453a', '#c2965c'][i]), 0, 0.12, -1.35, 1.85); aboard(r, g, wear(['#c2965c', '#6b7f5a', '#d8b27a', '#4f6f8f'][i]), 0, -0.45, 1.5, 1.85);
     const net = new THREE.Group(), n = [[0, 0, 0], [-2.1, -1.5, -1.5]], hoop = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.045, 5, 12), new THREE.MeshLambertMaterial({ color: '#5f4028' })), bag = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.9, 8, 1, true), new THREE.MeshLambertMaterial({ color: '#cbbd98', wireframe: true }));
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 3.4, 5), hoop.material); pole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...n[1]).normalize()); pole.position.set(-1.05, -0.75, -0.75); hoop.position.set(-2.35, -1.7, -1.7); hoop.rotation.x = Math.PI / 2; bag.position.set(-2.35, -2.12, -1.7); bag.rotation.x = Math.PI;
-    net.add(pole, hoop, bag); net.position.set(0, 1.35, -1.35); g.add(net); scene.add(g);
-    r.updates.push((t) => { g.position.set(r.c(s) + lat + Math.sin(t * 0.5 + k) * 0.5, 0.1 + Math.sin(t * 2.1 + k) * 0.07, -s + Math.sin(t * 0.37 + k) * 0.8); g.rotation.set(Math.sin(t * 1.7 + k) * 0.03, turn + Math.sin(t * 0.4 + k) * 0.12, 0); net.rotation.z = -0.12 - Math.max(0, Math.sin(t * 0.7 + k)) * 0.42; });
+    net.add(pole, hoop, bag); net.position.set(0, 1.35, -1.35); g.add(net); scene.add(g); const near = { net, up: 0, on: 0, turn }; if (i === 3) r.near = near; // the last one is close to the visitor: see moments.js
+    r.updates.push((t) => { g.position.set(r.c(s) + lat + Math.sin(t * 0.5 + k) * 0.5, 0.1 + Math.sin(t * 2.1 + k) * 0.07, -s - near.on + Math.sin(t * 0.37 + k) * 0.8); g.rotation.set(Math.sin(t * 1.7 + k) * 0.03, near.turn + Math.sin(t * 0.4 + k) * 0.12, 0); net.rotation.z = i === 3 ? -0.12 - near.up * 0.8 : -0.12 - Math.max(0, Math.sin(t * 0.7 + k)) * 0.42; });
   });
 
   /* people at ordinary work, in hide and in trade cloth */

@@ -12,6 +12,7 @@ import facts from '../data/facts.json';
 import { STORY } from '../story.js';
 import { endCard, firstCard, guessCard, laterCard } from '../ui/stopCards.js';
 import { REACHES } from './scenes.js';
+import { addMoment } from './moments.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -36,7 +37,7 @@ export function makeTrip({ onLost, onText }) {
   /* ---------- places ---------- */
   function enter(i, at = 0) {
     if (R) { R.scene.remove(canoe); R.free(); }
-    here = STOPS[i]; R = makeReach(REACHES[here.reach]); R.scene.add(canoe); canoe.userData.lamp.intensity = R.lamp;
+    here = STOPS[i]; R = makeReach(REACHES[here.reach]); if (!calm.matches) addMoment(here.reach, R); R.scene.add(canoe); canoe.userData.lamp.intensity = R.lamp;
     ask = null; from = at; Object.assign(b, { s: at, lat: 0, v: 0, vx: 0 }); snap = true; fast = false; paused = false; showPause();
     $('#year').textContent = STOPS[i].year; $('#place').textContent = STOPS[i].place; setMood(STOPS[i].reach); setThin(false); bag();
   }
@@ -129,7 +130,7 @@ export function makeTrip({ onLost, onText }) {
     );
     dialog.showModal(); dialog.querySelector('h2').focus();
   }
-  function goTo(i) { if (step.phase === 'mist') return; const year = STOPS[Math.max(0, step.i)].year, goal = REACHES[STOPS[i].reach].stop; step = { phase: 'mist', i: i - 1 }; roll(year, i, next, !calm.matches && steers(STOPS[i]) ? waitAt(goal) - 10 : goal - 14); }
+  function goTo(i, at) { if (step.phase === 'mist') return; const year = STOPS[Math.max(0, step.i)].year, goal = REACHES[STOPS[i].reach].stop; step = { phase: 'mist', i: i - 1 }; roll(year, i, next, at ?? (!calm.matches && steers(STOPS[i]) ? waitAt(goal) - 10 : goal - 14)); }
 
   /* ---------- controls ---------- */
   const DIR = { ArrowLeft: -1, a: -1, ArrowRight: 1, d: 1 };
@@ -189,7 +190,7 @@ export function makeTrip({ onLost, onText }) {
     camera(dt, x, z);
     const ax = Math.round(x / 2) * 2, az = Math.round((z - 9) / 2) * 2; R.sun.target.position.set(ax, 0, az); R.sun.position.copy(R.sun.target.position).addScaledVector(R.sunAt, 3);
     for (const p of R.people) { p.rotation.y = Math.atan2(cam.position.x - p.position.x, cam.position.z - p.position.z); p.position.y = p.userData.y + Math.max(0, Math.sin(time * 2.2 + p.position.x * 3)) * 0.05; }
-    for (const u of R.updates) u(time, cam.position, dt);
+    for (const u of R.updates) u(time, cam.position, dt, b);
     view.draw(R, lift, aim, slide); $('#bar').style.width = `${Math.min(100, ((b.s - from) / (R.stop - from)) * 100)}%`;
   }
   const guard = (fn) => { try { fn(); } catch (e) { console.error(e); stop(); onLost(); } };
@@ -203,7 +204,7 @@ export function makeTrip({ onLost, onText }) {
   addEventListener('resize', size); document.addEventListener('visibilitychange', () => hush(document.hidden || !raf));
 
   enter(0, 6); size(); phase('title');
-  if (import.meta.env.DEV) window.__trip = { gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo, next, reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, get: () => ({ ...step, s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
+  if (import.meta.env.DEV) window.__trip = { ride: (i) => goTo(i, setOff(i)), gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo, next, reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, get: () => ({ ...step, s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
   return {
     run, stop,
     start() { startSound(); setMood(STOPS[0].reach); sfx.stick(); next(); toast('Your canoe paddles by itself. Steer to pick up the words.'); },

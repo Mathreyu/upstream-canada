@@ -55,7 +55,7 @@ function build({ r, scene, B, X, Y, folk, smoke, fire, drift }) {
   house(kit, 119.8, 7.6, { len: 7, deep: 4.6, high: 2.7, peak: 2.2, skin: 'boards', wall: '#7f6a58', trim: '#5f5044', door: '#4a3a30', cols: 1, chimneys: [], snow: true, smokes: false, dig: 1 });
 
   /* the fleet: fifteen ships at anchor, sails rolled up */
-  FLEET.forEach(([s, dx, a, k], i) => { const m = ship({ ...KIND[k], band: ['#c9a25a', '#d9d2c0', '#a8553f'][i % 3], snow: true }); m.position.set(r.c(s) + dx, 0, -s); m.rotation.y = a; scene.add(m); r.updates.push((t) => { m.position.y = Math.sin(t * 0.7 + i * 1.7) * 0.05; m.rotation.z = Math.sin(t * 0.5 + i) * 0.01; }); });
+  FLEET.forEach(([s, dx, a, k], i) => { const m = ship({ ...KIND[k], band: ['#c9a25a', '#d9d2c0', '#a8553f'][i % 3], snow: true }); m.position.set(r.c(s) + dx, 0, -s); m.rotation.y = a; scene.add(m); if (!i) r.first = m; r.updates.push((t) => { m.position.y = Math.sin(t * 0.7 + i * 1.7) * 0.05; m.rotation.z = Math.sin(t * 0.5 + i) * 0.01; }); });
 
   /* families in winter clothes, waiting with their things. Skin, coats and hats as different as people are. */
   const skins = ['#5a3a28', '#6b4630', '#4a2f22', '#7d5238', '#8a5c40'], coat = ['#35507a', '#7a3a34', '#5a5f48', '#6b5a7a', '#8a6a48', '#3f4a58', '#94604a'];
