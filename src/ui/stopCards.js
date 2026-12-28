@@ -9,13 +9,14 @@ const go = (text, onClick) => { const b = el('button', 'go', text, { type: 'butt
 
 const num = (n) => Number(n).toLocaleString('en-CA');
 
-/** The question. onDone gets the option's index, the slider's number, or null when the visitor skips. */
-export function guessCard(stop, onDone) {
+/** The question. onDone gets the option's index, the slider's number, or null when the visitor skips. steer: the answers also float ahead on the river, with letters. */
+export function guessCard(stop, onDone, { steer = false } = {}) {
   const g = stop.guess; const card = el('form', 'card guess');
   card.append(el('p', 'tag', `${stop.year} · ${stop.place}`), heading(g.question));
   if (g.options) {
     const row = el('div', 'picks');
-    g.options.forEach((text, i) => { const b = el('button', '', text, { type: 'button' }); b.dataset.pick = i; b.addEventListener('click', () => onDone(i)); row.append(b); });
+    g.options.forEach((text, i) => { const b = el('button', '', text, { type: 'button' }); if (steer) b.prepend(el('b', 'letter', 'ABC'[i]), ' '); b.dataset.pick = i; b.addEventListener('click', () => onDone(i)); row.append(b); });
+    if (steer) { card.classList.add('steer'); card.append(el('p', 'how', 'Steer into A, B or C, or press one.')); }
     card.append(row);
   } else {
     const slider = el('input', '', '', { type: 'range', min: g.min, max: g.max, step: g.step ?? 1, value: g.start, id: 'guess' }); slider.setAttribute('value', g.start);

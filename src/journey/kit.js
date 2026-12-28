@@ -61,7 +61,11 @@ const stamp = (p, rows, x, y, col) =>
       if (ch === '#') p(x + i, y + j, 1, 1, col);
     }),
   );
+/** A letter on a gold tile, for an answer that floats on the water. */
+const LETTER = { a: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'], b: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'], c: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'] };
+const letter = (k) => () => paint(16, 16, (p) => { p(0, 0, 16, 16, '#ffc23d'); LETTER[k].forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '#') p(3 + i * 2, 1 + j * 2, 2, 2, '#14213d'); })); });
 export const ICON = {
+  'answer-a': letter('a'), 'answer-b': letter('b'), 'answer-c': letter('c'),
   waves: () =>
     paint(16, 16, (p) => {
       p(0, 0, 16, 16, '#f7e3bd');
@@ -590,6 +594,8 @@ export const cornStalk = () => {
   return stalk;
 };
 
+/** The three answers of a question, side by side across the river at s. lanes: how far each is from the middle. */
+export const answerTiles = (r, s, lanes) => floatingTiles(r, lanes.map((lat, i) => ({ icon: `answer-${'abc'[i]}`, s, lat }))).map((g) => { g.scale.setScalar(1.35); g.position.y = 1.9; return g; });
 /** Tiles with a picture that float over the water. The trip collects them. */
 export const floatingTiles = (r, items) =>
   items.map(({ icon: k, s, lat }) => {

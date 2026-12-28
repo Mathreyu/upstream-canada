@@ -147,7 +147,8 @@ function build({ r, R, scene, rand, B, X, Y, folk, smoke, fire, inst, drift }) {
     .rod([0, 4.6, -9], [0, 8.4, -3], 0.02, '#33201c', 0.02, 4)
     .rod([0, 9, -3], [0, 11, 0.5], 0.02, '#33201c', 0.02, 4);
   ship.add(b.mesh(MAT.moving));
-  ship.position.set(X(128, -1) + 5.6, -0.7, -128);
+  const SHIP = 89; // passed before the question: the three answers need the whole river
+  ship.position.set(X(SHIP, -1) + 4.6, -0.7, -SHIP);
   ship.rotation.y = 0.35;
   scene.add(ship);
   r.updates.push((t) => {

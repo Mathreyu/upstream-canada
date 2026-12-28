@@ -1,15 +1,35 @@
 /** The rules of the trip that need no picture: what comes next, and how the canoe moves. */
 
 /**
- * title, travel, guess, first card, second and third card, then mist to the next stop, or the end of the chapter and mist to the next one.
- * A stop without a guess, a second fact or a third fact skips that card.
+ * The trial: in chapters 1 to 3 the paddling is short, and a question with three answers is asked on the water. The canoe goes into the answer.
+ * Set TRIAL to 0 to turn it off, or to 8 for the whole trip.
  */
-export function nextStep({ phase, i }, stops) {
+export const TRIAL = 3;
+export const steers = (stop) => stop.chapter <= TRIAL && stop.guess?.options?.length === 3;
+/** How far before the stop the canoe sets off, how far before it the answers float, and how far before the answers it waits. */
+const RUN = 52, ANSWERS = 10, WAIT = 16;
+/** Where the canoe sets off. A stretch with things to pick up keeps its full length. */
+export const startAt = (stop, goal) => (stop.chapter <= TRIAL && !stop.floating ? goal - RUN : 0);
+export const answersAt = (goal) => goal - ANSWERS;
+export const waitAt = (goal) => goal - ANSWERS - WAIT;
+/** Where the question appears: at once, or after the last thing to pick up. */
+export const askAt = (stop, goal) => Math.min(waitAt(goal) - 0.3, stop.floating ? stop.floating.items.at(-1).s + 1.7 : startAt(stop, goal));
+/** The middle of the three answers' lanes, and the lane the canoe is in. */
+export const LANES = [-4, 0, 4];
+export const laneOf = (lat) => (lat < -2 ? 0 : lat > 2 ? 2 : 1);
+/** Seconds the canoe must stay in front of one answer, after steering, before it goes in. */
+export const SETTLE = 1.4;
+
+/**
+ * title, travel, guess, first card, second and third card, then mist to the next stop, or the end of the chapter and mist to the next one.
+ * A stop without a guess, a second fact or a third fact skips that card. steer: the visitor can steer, so some questions are asked on the water.
+ */
+export function nextStep({ phase, i }, stops, steer = false) {
   const at = (p) => ({ phase: p, i }), last = stops[i + 1]?.chapter !== stops[i]?.chapter;
   switch (phase) {
     case 'title': return at('travel');
-    case 'travel': return at(stops[i].guess ? 'guess' : 'first');
-    case 'guess': return at('first');
+    case 'travel': return at(!stops[i].guess ? 'first' : steer && steers(stops[i]) ? 'ask' : 'guess');
+    case 'ask': case 'guess': return at('first');
     case 'first': if (stops[i].factIds[1]) return at('second'); // falls through
     case 'second': if (stops[i].factIds[2]) return at('third'); // falls through
     case 'third': return at(last ? 'end' : 'leave');
@@ -25,14 +45,14 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /**
  * Moves the canoe one step and says whether it is at the goal.
  * b: { s: distance, lat: distance from the middle, v: speed, vx: sideways speed }. room: how far it may go from the middle.
- * speed: a fixed speed instead of a goal. side: the bank the stop is on; the canoe moves to the other side to leave a view.
+ * free: it may stay anywhere across the river, and it stops at the goal and waits there. speed: a fixed speed instead of a goal. side: the bank the stop is on; the canoe moves to the other side to leave a view.
  */
-export function drive(b, { go, goal = 0, dir = 0, fast, speed = 0, room, side = 1, calm }, dt) {
+export function drive(b, { go, goal = 0, dir = 0, fast, speed = 0, room, side = 1, calm, free }, dt) {
   if (go && calm) { Object.assign(b, { s: goal, v: 0, vx: 0, lat: clamp(-side * 1.5, -room, room) }); return true; }
-  const want = go ? Math.min(fast ? 19 : 7.2, Math.max(0.6, (goal - b.s) * 1.1)) : speed;
+  const want = go && !(free && b.s >= goal - 0.12) ? Math.min(fast ? 19 : 7.2, Math.max(0.6, (goal - b.s) * 1.1)) : speed;
   b.v += (want - b.v) * Math.min(1, dt * 2.2); b.s += b.v * dt;
   b.vx += ((go ? dir * 7.5 : 0) - b.vx) * Math.min(1, dt * 5); b.lat = clamp(b.lat + b.vx * dt, -room, room);
-  if (go && goal - b.s < 16) b.lat = clamp(b.lat + (-side * 1.5 - b.lat) * Math.min(1, dt * 1.2), -room, room);
+  if (go && !free && goal - b.s < 16) b.lat = clamp(b.lat + (-side * 1.5 - b.lat) * Math.min(1, dt * 1.2), -room, room);
   return Boolean(go && b.s >= goal - 0.12);
 }
 
