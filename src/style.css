@@ -102,7 +102,7 @@ body[data-view='text'] { background: #fff; }
   #when { right: 200px; } #place { position: absolute; left: 0; top: 48px; width: calc(100vw - var(--left) - var(--right)); font-size: 14px; } #year { font-size: 36px; }
   #bag > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-width: 360px) { #tools button { padding: 6px 8px; } #title .go { padding: 16px 22px; } }
+@media (max-width: 360px) { #tools button { padding: 6px 8px; } #stickers { gap: 3px; } #stickers i, #stickers canvas, #stickers img { width: 15px !important; height: 15px !important; } #title .go { padding: 16px 22px; } }
 /* A phone on its side: the card stands beside the picture, not over it. */
 @media (max-height: 500px) and (orientation: landscape) {
   #talk { left: auto; right: var(--right); top: var(--top); bottom: var(--bottom); transform: none; width: min(47%, 460px); max-height: none; padding: 10px 14px; font-size: 16px; } #talk:has(.long) { width: min(62%, 560px); max-height: none; }

@@ -4,7 +4,7 @@
 
 **[Start the trip](https://mathreyu.github.io/upstream-canada/)** · [Read the fact sheet](FACT-SHEET.md) · [Report a mistake](https://github.com/Mathreyu/upstream-canada/issues)
 
-This is a history of Canada for people who are new to it. You ride behind a small red canoe up a pixel-art river, and every bend is a different year, from 1535 to 2026. At many stops you guess first, then see the answer with its sources.
+This is a history of Canada for people who are new to it. You ride behind a small red canoe up a pixel-art river, and the years only go forward, from 1535 to 2026. At many stops you guess first, then see the answer with its sources.
 
 It is not a study guide for the citizenship test. It covers wars, laws, land, migration and rights, and the questions people still argue about.
 
@@ -35,17 +35,16 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 
 Here are a few from each chapter.
 
-**1. Before the name** (6 facts)
+**1. Before the name** (4 facts)
 - In a word list from Jacques Cartier's voyage of 1535, "Canada" is the local word for a town.
 - Historians estimate that 350,000 to 500,000 people lived here before lasting contact with Europeans. By 1867, about 100,000 to 125,000 First Nations people were left.
-- In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit.
 
-**2. Newcomers and allies** (6 facts)
+**2. Newcomers and allies** (5 facts)
 - A census of New France in 1666 listed 3,215 colonists.
 - In 1701, New France, the Haudenosaunee and more than 20 other nations agreed to peace at Montreal.
 - One historian found records of about 4,200 enslaved people in the St. Lawrence valley.
 
-**3. One Crown, two peoples, many nations** (5 facts)
+**3. One Crown, two peoples, many nations** (6 facts)
 - British officials forced about 10,000 Acadians from their homes between 1755 and 1763.
 - In 1763, a royal order reserved land that Indigenous nations had not given up or sold to the Crown.
 - The Quebec Act of 1774 let Catholics practise their religion freely.
@@ -72,7 +71,8 @@ Here are a few from each chapter.
 - In 1995, Quebec voted No to sovereignty by 54,288 votes.
 - In 2025, 83.1 in every 100 mothers of young children in Quebec had a job, against 73.0 in the rest of Canada.
 
-**8. Still being argued** (15 facts)
+**8. Still being argued** (17 facts)
+- In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit.
 - In 2021, 23 in every 100 people in Canada were immigrants.
 - In 2025, $71.50 of every $100 of goods Canada exported went to the United States.
 - In 2025, the federal government raised about $14,900 per person in Alberta and spent about $10,800 per person there.
@@ -132,7 +132,7 @@ npm run dev
 |---|---|
 | `src/data/facts.json` | Every claim, figure, catch and source |
 | `src/chapters/` | The stops, scenes and text of chapters 3 to 8 |
-| `src/journey/` | The river, the canoe, the sound, and the scenes of chapters 1 and 2 |
+| `src/journey/` | The river, the canoe, the sound, and the first scenes that were built |
 | `src/ui/` | The cards and the text version |
 | `tests/` | Checks on the facts, the wording and the trip |
 

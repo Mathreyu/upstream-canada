@@ -37,18 +37,6 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **Checked:** page, 2026-12-26 (Article text, opening section on population history)
 - **Sources:** [The Canadian Encyclopedia: Demography of Indigenous Peoples](https://www.thecanadianencyclopedia.ca/en/article/aboriginal-people-demography)
 
-### In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit. That was 5 in every 100 people in Canada.
-- **Figure:** 1,807,250 people, 5.0% (2021; Canada)
-- **The catch:** People describe themselves in the census. The total can rise because more people choose to report an Indigenous identity, not only because of births.
-- **Checked:** data, 2026-12-26 (Table 98-10-0264, Canada, total: 1,807,250 of 36,328,480)
-- **Sources:** [Statistics Canada, table 98-10-0264](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401)
-
-### In 2021, 243,155 people in Canada could hold a conversation in an Indigenous language. Cree languages had the most speakers, 87,875.
-- **Figure:** 243,155 people (2021; Canada)
-- **The catch:** Among people who said they were Indigenous, 237,420 knew such a language, about 13 in 100. The figure does not show how well they speak it or how many children are learning.
-- **Checked:** data, 2026-12-26 (Table 98-10-0297, Canada, all ages: Indigenous languages 243,155; Cree languages 87,875; Indigenous identity 237,420 of 1,807,250)
-- **Sources:** [Statistics Canada, table 98-10-0297](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810029701)
-
 ## Chapter 2: Newcomers and allies
 
 ### A Jesuit missionary wrote in 1640 that the Wendat had fallen from 30,000 people to 10,000 in less than ten years.
@@ -86,12 +74,6 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **Checked:** page, 2026-12-26 (Section "The slave population")
 - **Sources:** [Virtual Museum of New France, citing Trudel](https://www.historymuseum.ca/virtual-museum-of-new-france/population/slavery/)
 
-### The Métis are a people who grew out of families of the fur trade. In the 2021 census, 624,220 people said they were Métis.
-- **Figure:** 624,220 people (2021; Canada)
-- **The catch:** The census records what people say about themselves. It does not record membership in a Métis government or community.
-- **Checked:** data, 2026-12-26 (Table 98-10-0264, Canada, Métis (single response): 624,220)
-- **Sources:** [Statistics Canada, table 98-10-0264](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401); [Encyclopedia of the Great Plains, University of Nebraska: Metis](https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.063.html)
-
 ## Chapter 3: One Crown, two peoples, many nations
 
 ### British officials forced about 10,000 Acadians, French-speaking farmers of Nova Scotia, from their homes.
@@ -121,6 +103,12 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **Checked:** page, 2026-12-26 (Nova Scotia Archives, "Settlement"; biography of Thomas Peters)
 - **Sources:** [Nova Scotia Archives](https://archives.novascotia.ca/african-heritage/settlement); [Dictionary of Canadian Biography: Thomas Peters](https://www.biographi.ca/en/bio/peters_thomas_4E.html)
 
+### A 1793 law in Upper Canada, now Ontario, banned bringing in more enslaved people. It passed after Chloe Cooley was tied up and sold across the Niagara River.
+- **Figure:** 1793 (1793; Upper Canada (Ontario))
+- **The catch:** The law freed nobody already enslaved. Children born to enslaved mothers after it passed had to wait until age 25. Slavery ended in 1834, by a law of the British Parliament.
+- **Checked:** full, 2026-12-26 (Text of the Act, sections 1 to 3; biography of Chloe Cooley)
+- **Sources:** [Act Against Slavery, 1793](https://en.wikisource.org/wiki/Upper_Canadian_Act_Against_Slavery); [Dictionary of Canadian Biography: Chloe Cooley](https://www.biographi.ca/en/bio/cooley_chloe_4E.html)
+
 ### The treaty that ended the War of 1812 promised to give Indigenous nations back the "possessions, rights, and privileges" they had in 1811.
 - **Figure:** Article 9 (1814; United States and British North America)
 - **The catch:** Britain and the United States signed the treaty, and no Indigenous nation did. Tecumseh, who led a large alliance on the British side, had been killed in 1813, and resistance south of the lakes "practically ceased" after that.
@@ -128,12 +116,6 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **Sources:** [Treaty of Ghent, Yale Law School](https://avalon.law.yale.edu/19th_century/ghent.asp); [Dictionary of Canadian Biography: Tecumseh](https://www.biographi.ca/en/bio/tecumseh_5E.html)
 
 ## Chapter 4: Who gets to govern
-
-### A 1793 law in Upper Canada, now Ontario, banned bringing in more enslaved people. It passed after Chloe Cooley was tied up and sold across the Niagara River.
-- **Figure:** 1793 (1793; Upper Canada (Ontario))
-- **The catch:** The law freed nobody already enslaved. Children born to enslaved mothers after it passed had to wait until age 25. Slavery ended in 1834, by a law of the British Parliament.
-- **Checked:** full, 2026-12-26 (Text of the Act, sections 1 to 3; biography of Chloe Cooley)
-- **Sources:** [Act Against Slavery, 1793](https://en.wikisource.org/wiki/Upper_Canadian_Act_Against_Slavery); [Dictionary of Canadian Biography: Chloe Cooley](https://www.biographi.ca/en/bio/cooley_chloe_4E.html)
 
 ### Two armed uprisings in Lower Canada, now Quebec, left 325 people dead. Of 99 rebels sentenced to death, 12 were hanged and 58 were sent to Australia.
 - **Figure:** 325 dead; 12 hanged; 58 sent to Australia (1837 to 1838; Lower Canada (Quebec))
@@ -147,6 +129,12 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **The catch:** The same report argued for more self-government. His biographer in the Dictionary of Canadian Biography calls the plan to absorb French Canadians "unrealistic and illiberal".
 - **Checked:** page, 2026-12-26 (Report text (Internet Archive scan); biography of Lambton)
 - **Sources:** [Lord Durham's Report](https://archive.org/details/reportonaffairs00durh); [Dictionary of Canadian Biography: John George Lambton, Lord Durham](https://www.biographi.ca/en/bio/lambton_john_george_7E.html)
+
+### The Métis are a people who grew out of families of the fur trade. In the 2021 census, 624,220 people said they were Métis.
+- **Figure:** 624,220 people (2021; Canada)
+- **The catch:** The census records what people say about themselves. It does not record membership in a Métis government or community.
+- **Checked:** data, 2026-12-26 (Table 98-10-0264, Canada, Métis (single response): 624,220)
+- **Sources:** [Statistics Canada, table 98-10-0264](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401); [Encyclopedia of the Great Plains, University of Nebraska: Metis](https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.063.html)
 
 ### In 1847, about 70,000 Irish people came to Canada during the famine. More than 5,000 people were buried that year at Grosse Île, the quarantine island near Quebec City.
 - **Figure:** More than 5,000 buried (1847; Province of Canada)
@@ -431,6 +419,18 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **The catch:** This is an estimate between censuses, and it is revised later. It includes people here on temporary permits.
 - **Checked:** data, 2026-12-26 (Table 17-10-0009, Canada, October 2026)
 - **Sources:** [Statistics Canada, table 17-10-0009](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901)
+
+### In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit. That was 5 in every 100 people in Canada.
+- **Figure:** 1,807,250 people, 5.0% (2021; Canada)
+- **The catch:** People describe themselves in the census. The total can rise because more people choose to report an Indigenous identity, not only because of births.
+- **Checked:** data, 2026-12-26 (Table 98-10-0264, Canada, total: 1,807,250 of 36,328,480)
+- **Sources:** [Statistics Canada, table 98-10-0264](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401)
+
+### In 2021, 243,155 people in Canada could hold a conversation in an Indigenous language. Cree languages had the most speakers, 87,875.
+- **Figure:** 243,155 people (2021; Canada)
+- **The catch:** Among people who said they were Indigenous, 237,420 knew such a language, about 13 in 100. The figure does not show how well they speak it or how many children are learning.
+- **Checked:** data, 2026-12-26 (Table 98-10-0297, Canada, all ages: Indigenous languages 243,155; Cree languages 87,875; Indigenous identity 237,420 of 1,807,250)
+- **Sources:** [Statistics Canada, table 98-10-0297](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810029701)
 
 ### In 2021, 23.0 in every 100 people in Canada were immigrants, about 8.4 million people. In 1971 it was 15.3.
 - **Figure:** 23.0 in 100 (8,361,505 people), up from 15.3 (1971 to 2021; Canada)

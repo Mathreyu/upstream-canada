@@ -18,15 +18,16 @@ test('every fact of the chapter is at exactly one stop, in the order of the text
   const ids = STOPS.flatMap((s) => s.factIds);
   expect(ids).toEqual(PLACES.flatMap((p) => p.factIds));
   expect([...ids].sort()).toEqual(facts.filter((f) => f.chapter === 8 && f.role !== 'reserve').map((f) => f.id).sort());
-  expect(ids).toHaveLength(15);
+  expect(ids).toHaveLength(17);
   for (const s of STOPS) { expect(s.chapter).toBe(8); expect(s.factIds.length).toBeLessThanOrEqual(3); expect(Boolean(s.factIds[1])).toBe(Boolean(s.second)); expect(Boolean(s.factIds[2])).toBe(Boolean(s.third)); }
 });
-test('seven stops, years never go back, and every name starts with c8-', () => {
-  expect(STOPS.map((s) => s.year)).toEqual([2021, 2023, 2025, 2025, 2026, 2026, 2026]);
-  for (const s of STOPS) { expect(s.reach).toMatch(/^c8-/); if (s.sticker) expect(s.sticker).toMatch(/^c8-/); }
+test('eight stops, years never go back, and every new name starts with c8-', () => {
+  expect(STOPS[0]).toMatchObject({ year: 2021, reach: 'today', sticker: 'canoe', factIds: ['indigenous-people-2021', 'indigenous-languages-2021'] }); // approved with chapter 1, moved here on 2026-12-27
+  expect(STOPS.map((s) => s.year)).toEqual([2021, 2021, 2023, 2025, 2025, 2026, 2026, 2026]);
+  for (const s of STOPS.slice(1)) { expect(s.reach).toMatch(/^c8-/); if (s.sticker) expect(s.sticker).toMatch(/^c8-/); }
 });
 test('the four approved guesses, and no other, each about the first fact of its stop', () => {
-  const made = STOPS.filter((s) => s.guess);
+  const made = STOPS.slice(1).filter((s) => s.guess);
   expect(made.map((s) => s.factIds[0])).toEqual(APPROVED);
   for (const s of made) {
     const g = GUESSES.find((q) => q.factId === s.factIds[0]);
@@ -48,14 +49,15 @@ test('the pictures hold no writing and no numbers, so they cannot answer a quest
   for (const p of PLACES) { expect(p.alt).not.toBe('Not drawn yet.'); expect(numbers(p.alt)).toEqual([]); }
 });
 test('the slider changes what it shows, and the answer card says where the guess stood', () => {
-  const s = STOPS[0]; const done = vi.fn(); const card = guessCard(s, done); document.body.replaceChildren(card);
+  const s = STOPS[1]; const done = vi.fn(); const card = guessCard(s, done); document.body.replaceChildren(card);
   const input = card.querySelector('input'); input.value = 40; input.dispatchEvent(new Event('input'));
   expect(input.getAttribute('aria-valuetext')).toBe('40 in every 100 people'); card.requestSubmit(); expect(done).toHaveBeenCalledWith(40);
   expect(firstCard(s, 40, fact('immigrant-share'), () => {}).querySelector('.said').textContent).toBe('You guessed 40. The real figure is lower.');
-  expect(firstCard(STOPS[1], 25, fact('poverty-rate'), () => {}).querySelector('.said').textContent).toBe('You guessed 25. Better news than you guessed.');
+  expect(firstCard(STOPS[2], 25, fact('poverty-rate'), () => {}).querySelector('.said').textContent).toBe('You guessed 25. Better news than you guessed.');
 });
 test('the chapter wording', () => {
   expect(STOPS.map((s) => [s.place, s.line, s.second, s.third])).toEqual([
+    ['A river town in our time', undefined, 'The languages', undefined],
     ['Toronto, on Lake Ontario', undefined, 'Everyone, in 2026', 'New permanent residents, and people on temporary permits'],
     ['A river city', undefined, 'A year later: homes', undefined],
     ['Windsor, on the Detroit River', undefined, undefined, undefined],
@@ -65,6 +67,7 @@ test('the chapter wording', () => {
     ['Edmonton, on the North Saskatchewan', undefined, 'In Quebec, two weeks before the Alberta vote', 'A court ruling on a Quebec law, November 2026'],
   ]);
   expect(PLACES.map((p) => [p.title, p.hint])).toEqual([
+    ['Still here', 'The nations of the first chapters are part of the present as well as the past.'],
     ['Who comes, and how many', 'People disagree about how many immigrants Canada should admit each year.'],
     ['Money and homes', 'People disagree about why homes cost so much, and what to do about it.'],
     ['Trade with one neighbour', 'People disagree about how much Canada should rely on the United States.'],
@@ -77,7 +80,7 @@ test('the chapter wording', () => {
 test('a line shown at a stop is also in the text version, which holds every fact and four questions', () => {
   const root = document.createElement('div'); renderFallback(root, facts, PLACES);
   for (const s of STOPS) if (s.line) expect(root.textContent).toContain(s.line);
-  expect(root.querySelectorAll('.fact')).toHaveLength(15); expect(root.querySelectorAll('.question')).toHaveLength(4);
+  expect(root.querySelectorAll('.fact')).toHaveLength(17); expect(root.querySelectorAll('.question')).toHaveLength(4);
 });
 test('no alarm words, and nothing that praises, blames or tells the reader what to do', () => {
   const all = JSON.stringify([STOPS, PLACES]);
@@ -86,8 +89,8 @@ test('no alarm words, and nothing that praises, blames or tells the reader what 
 });
 test('each stop has its own scene and music; one to three stickers, each with a picture', async () => {
   const { REACHES, MOODS, ICONS } = await import('../src/chapters/8/scenes.js');
-  for (const s of STOPS) { expect(typeof REACHES[s.reach]?.build, s.reach).toBe('function'); expect(MOODS[s.reach].chords.every((c) => c.length === 5) && MOODS[s.reach].line.length === 8).toBe(true); }
-  const stickers = STOPS.flatMap((s) => s.sticker ?? []); expect(stickers.length).toBeGreaterThan(0); expect(stickers.length).toBeLessThanOrEqual(3);
+  for (const s of STOPS.slice(1)) { expect(typeof REACHES[s.reach]?.build, s.reach).toBe('function'); expect(MOODS[s.reach].chords.every((c) => c.length === 5) && MOODS[s.reach].line.length === 8).toBe(true); }
+  const stickers = STOPS.slice(1).flatMap((s) => s.sticker ?? []); expect(stickers.length).toBeGreaterThan(0); expect(stickers.length).toBeLessThanOrEqual(3);
   for (const k of stickers) expect(typeof ICONS[k], k).toBe('function');
   expect(STOPS.filter((s) => s.floating)).toEqual([]);
 });

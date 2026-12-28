@@ -10,7 +10,7 @@
 import { MAT, THREE } from '../../journey/view.js';
 import { Bag, bend, dark, few, gable, smooth } from '../../journey/kit.js';
 import { logHouse, railFence } from '../../journey/settle.js';
-import { bareTrees, front, side, stand } from './parts.js';
+import { bareTrees, front, side, stand } from '../4/parts.js';
 
 const W = 13, c = bend(4, 2, 1.1), town = (s) => smooth(62, 50, Math.abs(s - 122));
 export default {

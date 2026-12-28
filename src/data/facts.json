@@ -89,48 +89,6 @@
     "checked": "2026-12-26"
   },
   {
-    "id": "indigenous-people-2021",
-    "chapter": 1,
-    "role": "stop",
-    "claim": "In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit. That was 5 in every 100 people in Canada.",
-    "value": "1,807,250 people, 5.0%",
-    "year": "2021",
-    "region": "Canada",
-    "basis": "measured",
-    "direction": "neutral",
-    "catch": "People describe themselves in the census. The total can rise because more people choose to report an Indigenous identity, not only because of births.",
-    "evidence": "Table 98-10-0264, Canada, total: 1,807,250 of 36,328,480",
-    "checkedBy": "data",
-    "sources": [
-      {
-        "name": "Statistics Canada, table 98-10-0264",
-        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401"
-      }
-    ],
-    "checked": "2026-12-26"
-  },
-  {
-    "id": "indigenous-languages-2021",
-    "chapter": 1,
-    "role": "stop",
-    "claim": "In 2021, 243,155 people in Canada could hold a conversation in an Indigenous language. Cree languages had the most speakers, 87,875.",
-    "value": "243,155 people",
-    "year": "2021",
-    "region": "Canada",
-    "basis": "measured",
-    "direction": "neutral",
-    "catch": "Among people who said they were Indigenous, 237,420 knew such a language, about 13 in 100. The figure does not show how well they speak it or how many children are learning.",
-    "evidence": "Table 98-10-0297, Canada, all ages: Indigenous languages 243,155; Cree languages 87,875; Indigenous identity 237,420 of 1,807,250",
-    "checkedBy": "data",
-    "sources": [
-      {
-        "name": "Statistics Canada, table 98-10-0297",
-        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810029701"
-      }
-    ],
-    "checked": "2026-12-26"
-  },
-  {
     "id": "wendat-epidemics",
     "chapter": 2,
     "role": "stop",
@@ -263,31 +221,6 @@
     "checked": "2026-12-26"
   },
   {
-    "id": "metis-2021",
-    "chapter": 2,
-    "role": "stop",
-    "claim": "The Métis are a people who grew out of families of the fur trade. In the 2021 census, 624,220 people said they were Métis.",
-    "value": "624,220 people",
-    "year": "2021",
-    "region": "Canada",
-    "basis": "measured",
-    "direction": "neutral",
-    "catch": "The census records what people say about themselves. It does not record membership in a Métis government or community.",
-    "evidence": "Table 98-10-0264, Canada, Métis (single response): 624,220",
-    "checkedBy": "data",
-    "sources": [
-      {
-        "name": "Statistics Canada, table 98-10-0264",
-        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401"
-      },
-      {
-        "name": "Encyclopedia of the Great Plains, University of Nebraska: Metis",
-        "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.063.html"
-      }
-    ],
-    "checked": "2026-12-26"
-  },
-  {
     "id": "acadian-deportation",
     "chapter": 3,
     "role": "stop",
@@ -382,6 +315,31 @@
     "checked": "2026-12-26"
   },
   {
+    "id": "upper-canada-slavery-1793",
+    "chapter": 3,
+    "role": "stop",
+    "claim": "A 1793 law in Upper Canada, now Ontario, banned bringing in more enslaved people. It passed after Chloe Cooley was tied up and sold across the Niagara River.",
+    "value": "1793",
+    "year": "1793",
+    "region": "Upper Canada (Ontario)",
+    "basis": "measured",
+    "direction": "better",
+    "catch": "The law freed nobody already enslaved. Children born to enslaved mothers after it passed had to wait until age 25. Slavery ended in 1834, by a law of the British Parliament.",
+    "evidence": "Text of the Act, sections 1 to 3; biography of Chloe Cooley",
+    "checkedBy": "full",
+    "sources": [
+      {
+        "name": "Act Against Slavery, 1793",
+        "url": "https://en.wikisource.org/wiki/Upper_Canadian_Act_Against_Slavery"
+      },
+      {
+        "name": "Dictionary of Canadian Biography: Chloe Cooley",
+        "url": "https://www.biographi.ca/en/bio/cooley_chloe_4E.html"
+      }
+    ],
+    "checked": "2026-12-26"
+  },
+  {
     "id": "ghent-1814",
     "chapter": 3,
     "role": "stop",
@@ -402,31 +360,6 @@
       {
         "name": "Dictionary of Canadian Biography: Tecumseh",
         "url": "https://www.biographi.ca/en/bio/tecumseh_5E.html"
-      }
-    ],
-    "checked": "2026-12-26"
-  },
-  {
-    "id": "upper-canada-slavery-1793",
-    "chapter": 4,
-    "role": "stop",
-    "claim": "A 1793 law in Upper Canada, now Ontario, banned bringing in more enslaved people. It passed after Chloe Cooley was tied up and sold across the Niagara River.",
-    "value": "1793",
-    "year": "1793",
-    "region": "Upper Canada (Ontario)",
-    "basis": "measured",
-    "direction": "better",
-    "catch": "The law freed nobody already enslaved. Children born to enslaved mothers after it passed had to wait until age 25. Slavery ended in 1834, by a law of the British Parliament.",
-    "evidence": "Text of the Act, sections 1 to 3; biography of Chloe Cooley",
-    "checkedBy": "full",
-    "sources": [
-      {
-        "name": "Act Against Slavery, 1793",
-        "url": "https://en.wikisource.org/wiki/Upper_Canadian_Act_Against_Slavery"
-      },
-      {
-        "name": "Dictionary of Canadian Biography: Chloe Cooley",
-        "url": "https://www.biographi.ca/en/bio/cooley_chloe_4E.html"
       }
     ],
     "checked": "2026-12-26"
@@ -474,6 +407,31 @@
       {
         "name": "Dictionary of Canadian Biography: John George Lambton, Lord Durham",
         "url": "https://www.biographi.ca/en/bio/lambton_john_george_7E.html"
+      }
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "metis-2021",
+    "chapter": 4,
+    "role": "stop",
+    "claim": "The Métis are a people who grew out of families of the fur trade. In the 2021 census, 624,220 people said they were Métis.",
+    "value": "624,220 people",
+    "year": "2021",
+    "region": "Canada",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "The census records what people say about themselves. It does not record membership in a Métis government or community.",
+    "evidence": "Table 98-10-0264, Canada, Métis (single response): 624,220",
+    "checkedBy": "data",
+    "sources": [
+      {
+        "name": "Statistics Canada, table 98-10-0264",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401"
+      },
+      {
+        "name": "Encyclopedia of the Great Plains, University of Nebraska: Metis",
+        "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.063.html"
       }
     ],
     "checked": "2026-12-26"
@@ -1563,6 +1521,48 @@
       {
         "name": "Statistics Canada, table 17-10-0009",
         "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901"
+      }
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "indigenous-people-2021",
+    "chapter": 8,
+    "role": "stop",
+    "claim": "In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit. That was 5 in every 100 people in Canada.",
+    "value": "1,807,250 people, 5.0%",
+    "year": "2021",
+    "region": "Canada",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "People describe themselves in the census. The total can rise because more people choose to report an Indigenous identity, not only because of births.",
+    "evidence": "Table 98-10-0264, Canada, total: 1,807,250 of 36,328,480",
+    "checkedBy": "data",
+    "sources": [
+      {
+        "name": "Statistics Canada, table 98-10-0264",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810026401"
+      }
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "indigenous-languages-2021",
+    "chapter": 8,
+    "role": "stop",
+    "claim": "In 2021, 243,155 people in Canada could hold a conversation in an Indigenous language. Cree languages had the most speakers, 87,875.",
+    "value": "243,155 people",
+    "year": "2021",
+    "region": "Canada",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "Among people who said they were Indigenous, 237,420 knew such a language, about 13 in 100. The figure does not show how well they speak it or how many children are learning.",
+    "evidence": "Table 98-10-0297, Canada, all ages: Indigenous languages 243,155; Cree languages 87,875; Indigenous identity 237,420 of 1,807,250",
+    "checkedBy": "data",
+    "sources": [
+      {
+        "name": "Statistics Canada, table 98-10-0297",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810029701"
       }
     ],
     "checked": "2026-12-26"

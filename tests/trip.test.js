@@ -18,7 +18,7 @@ const nop = () => {};
 const cards = (stop, guess = null, next = nop) => [firstCard(stop, guess, fact(stop.factIds[0]), next), ...stop.factIds.slice(1).map((id, i) => laterCard(stop, i + 1, fact(id), next))];
 
 test('the chapters are in order, and every later card has a line above it', () => {
-  expect(STOPS.map((s) => s.chapter)).toEqual(STOPS.map((s) => s.chapter).sort()); expect(of(1)).toHaveLength(3); expect(of(2)).toHaveLength(5);
+  expect(STOPS.map((s) => s.chapter)).toEqual(STOPS.map((s) => s.chapter).sort()); expect(of(1)).toHaveLength(2); expect(of(2)).toHaveLength(4);
   for (const s of STOPS) { expect(s.factIds.length).toBeLessThanOrEqual(3); expect(Boolean(s.factIds[1])).toBe(Boolean(s.second)); expect(Boolean(s.factIds[2])).toBe(Boolean(s.third)); }
 });
 test('every fact of a built chapter is at exactly one stop, in the order of the text version', () => {
@@ -28,8 +28,8 @@ test('every fact of a built chapter is at exactly one stop, in the order of the 
     expect([...ids].sort()).toEqual(facts.filter((f) => f.chapter === n && f.role !== 'reserve').map((f) => f.id).sort());
   }
 });
-test('the river never goes back in time inside a chapter', () => {
-  for (const n of CHAPTERS) of(n).forEach((s, i, a) => { if (i) expect(s.year).toBeGreaterThanOrEqual(a[i - 1].year); });
+test('the river never goes back in time, not even from one chapter to the next', () => {
+  STOPS.forEach((s, i) => { if (i) expect(s.year, s.place).toBeGreaterThanOrEqual(STOPS[i - 1].year); });
 });
 test('each answer is in the fact it belongs to', () => {
   for (const { guess: g, factIds } of STOPS) {
@@ -70,7 +70,8 @@ test('a slider with a wide range moves in useful steps, and big numbers have com
   for (const { guess: g } of STOPS) if (g?.max) { const step = g.step ?? 1; expect((g.max - g.min) / step).toBeLessThanOrEqual(1000); const k = (g.start - g.min) / step; expect(Math.abs(k - Math.round(k))).toBeLessThan(1e-9); }
   const stop = STOPS.find((s) => s.year === 1840); const card = guessCard(stop, nop);
   expect(text(card.querySelector('output'))).toContain('900,000'); expect(card.querySelector('input').getAttribute('aria-valuetext')).toContain('900,000');
-  expect(text(firstCard(stop, 1200000, fact('metis-2021'), nop).querySelector('.said'))).toBe('You guessed 1,200,000. The real figure is lower.');
+  const answered = firstCard(stop, 1200000, fact('metis-2021'), nop); expect([...answered.querySelectorAll('.tag')].map(text)).toEqual(['You guessed 1,200,000. The real figure is lower.', 'Their descendants today']);
+  expect([...firstCard(stop, null, fact('metis-2021'), nop).querySelectorAll('.tag')].map(text)).toEqual(['Their descendants today']);
 });
 test('hard stops have no guess, no sticker and nothing floating', () => {
   for (const id of ['wendat-epidemics', 'slavery-new-france']) { const s = STOPS.find((x) => x.factIds.includes(id)); expect([s.guess, s.sticker, s.floating]).toEqual([undefined, undefined, undefined]); expect(s.quiet).toBe(true); }
@@ -120,9 +121,9 @@ test('every floating word and sticker has a picture, and a tile picked up shows 
   expect(wordAt(WORDS, new Set(), { s: 100.5, lat: -1 })).toBe(3); expect(WORDS[3]).toMatchObject({ word: 'Canocha', icon: 'house' });
   expect(wordAt(WORDS, new Set([3]), { s: 100.5, lat: -1 })).toBe(-1); expect(wordAt(WORDS, new Set(), { s: 100.5, lat: 5 })).toBe(-1);
 });
-test('chapter 1 keeps the wording the user approved on 2026-12-26', () => {
+test('chapter 1, and the river town that moved to chapter 8, keep the wording the user approved on 2026-12-26', () => {
   expect(WORDS.map((w) => `${w.word}: ${w.means}`)).toEqual(['Coda: waves of the sea', 'Cohena: an island', 'Azista: fire', 'Canocha: a house', 'Canisa: snow']);
-  expect(STOPS.slice(0, 3).map((s) => [s.year, s.place, s.guess.question, s.guess.label ?? s.guess.options, s.factIds, s.second])).toEqual([
+  expect([...of(1), STOPS.find((s) => s.reach === 'today')].map((s) => [s.year, s.place, s.guess.question, s.guess.label ?? s.guess.options, s.factIds, s.second])).toEqual([
     [1535, 'Stadacona, today Quebec City', 'The people who lived here used the word “Canada”. What did it mean?', ['A great river', 'A town', 'Our land'], ['word-canada', 'norse-1021'], 'About 500 years earlier'],
     [1639, 'Wendat country, today Ontario', 'French missionaries counted the villages and hamlets in this country. How many did they count?', 'villages and hamlets', ['wendat-villages', 'population-before-contact'], 'Across all of today’s Canada'],
     [2021, 'A river town in our time', 'Think of 100 people in Canada in 2021. How many said they were First Nations, Métis or Inuit?', 'in every 100 people', ['indigenous-people-2021', 'indigenous-languages-2021'], 'The languages'],
@@ -134,13 +135,12 @@ test('chapter 2 keeps the wording the user approved on 2026-12-26', () => {
     [1666, 'How many colonists did the census list?', [0, 10000, 20000], undefined, undefined, ['census-1666']],
     [1701, '200 canoes of nations allied with the French landed here in July 1701. Why did they come?', ['To sell their land', 'To make peace', 'To attack the English'], undefined, undefined, ['great-peace-1701']],
     [1709, undefined, undefined, 'In 1709 an official order made slavery legal here.', undefined, ['slavery-new-france']],
-    [1840, '1,807,250 people said they were First Nations, Métis or Inuit in 2021. How many of them said Métis?', [0, 900000, 1800000], undefined, undefined, ['metis-2021']],
   ]);
   expect(STOPS.find((s) => s.year === 1666).floating.items.map((x) => x.word)).toEqual(['Wheat', 'Oats', 'Buckwheat', 'Pigs', 'Cattle']);
   expect(STOPS.find((s) => s.year === 1666).floating.items.map((x) => x.means)).toEqual(['in the new fields', 'in the new fields', 'in the new fields', 'on some farms', 'on some farms']);
   expect(PLACES.filter((p) => p.chapter === 2).map((p) => [p.title, p.hint])).toEqual([
     ['Sickness in Wendat country', 'Diseases from Europe and long wars changed the balance between nations.'], ['A small colony', 'New France was a thin line of farms and towns along the St. Lawrence.'],
-    ['The Great Peace', 'After a long war, many nations met at Montreal.'], ['Slavery in the colony', 'Some of the people in New France were enslaved.'], ['A new people', 'Fur trade families in the West became a people of their own.'],
+    ['The Great Peace', 'After a long war, many nations met at Montreal.'], ['Slavery in the colony', 'Some of the people in New France were enslaved.'],
   ]);
 });
 test('every stop has its own music and its own scene', async () => {

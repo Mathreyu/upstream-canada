@@ -41,7 +41,11 @@ function answer(tag, fact, button) {
   card.prepend(el('p', 'tag said', tag)); card.append(button); return card;
 }
 const onward = (stop) => (stop.sticker ? 'Take the sticker and paddle on' : 'Paddle on');
-export const firstCard = (stop, guess, fact, onNext) => answer(said(stop, guess, fact.basis) || stop.line || `${stop.year} · ${stop.place}`, fact, go(stop.factIds[1] ? 'Next' : onward(stop), onNext));
+export function firstCard(stop, guess, fact, onNext) {
+  const result = said(stop, guess, fact.basis), card = answer(result || stop.line || `${stop.year} · ${stop.place}`, fact, go(stop.factIds[1] ? 'Next' : onward(stop), onNext));
+  if (result && stop.line) card.querySelector('.said').after(el('p', 'tag', stop.line)); // a stop with a guess and a line shows both
+  return card;
+}
 /** The second card (n = 1) or the third (n = 2). */
 export const laterCard = (stop, n, fact, onNext) => answer(n === 1 ? stop.second : stop.third, fact, go(stop.factIds[n + 1] ? 'Next' : onward(stop), onNext));
 

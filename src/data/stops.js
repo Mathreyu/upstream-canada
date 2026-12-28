@@ -28,7 +28,7 @@ export const FARM_SOURCE = { name: 'Canada’s History: Making it Count', url: '
 /**
  * The stops the canoe visits, in order, chapter by chapter. Chapters 3 to 8 are in src/chapters/. factIds: one card each, up to three.
  * guess: options with right (an index), or a slider with min, max, step, start, answer and near (how far off still counts as close). A stop may have none.
- * line: a sentence above the first card of a stop without a guess. second, third: a short line above that card.
+ * line: a sentence above the first card; after a guess it comes under what the visitor guessed. second, third: a short line above that card.
  * sticker: what the suitcase gets. floating: tiles to steer into. quiet: the music thins at the last card and nothing is collected.
  */
 export const STOPS = [
@@ -39,10 +39,6 @@ export const STOPS = [
   {
     chapter: 1, reach: '1639', year: 1639, place: 'Wendat country, today Ontario', factIds: ['wendat-villages', 'population-before-contact'], second: 'Across all of today’s Canada', quiet: true,
     guess: { question: 'French missionaries counted the villages and hamlets in this country. How many did they count?', label: 'villages and hamlets', min: 1, max: 60, start: 10, answer: 32, near: 4, better: 0 },
-  },
-  {
-    chapter: 1, reach: 'today', year: 2021, place: 'A river town in our time', factIds: ['indigenous-people-2021', 'indigenous-languages-2021'], second: 'The languages', sticker: 'canoe',
-    guess: { question: 'Think of 100 people in Canada in 2021. How many said they were First Nations, Métis or Inuit?', label: 'in every 100 people', min: 0, max: 40, start: 20, answer: 5, near: 2, better: 0 },
   },
   {
     chapter: 2, reach: '1640', year: 1640, place: 'Wendat country, today Ontario', factIds: ['wendat-epidemics', 'wendat-dispersal-1649'], second: 'Nine years later', quiet: true,
@@ -58,10 +54,6 @@ export const STOPS = [
   },
   {
     chapter: 2, reach: '1709', year: 1709, place: 'Montreal', factIds: ['slavery-new-france'], line: 'In 1709 an official order made slavery legal here.', quiet: true,
-  },
-  {
-    chapter: 2, reach: '1840', year: 1840, place: 'Red River, today Winnipeg', factIds: ['metis-2021'], sticker: 'cart',
-    guess: { question: '1,807,250 people said they were First Nations, Métis or Inuit in 2021. How many of them said Métis?', label: 'people', min: 0, max: 1800000, step: 10000, start: 900000, answer: 624220, near: 100000, better: 0 },
   },
   ...[S3, S4, S5, S6, S7, S8].flat(),
 ];
