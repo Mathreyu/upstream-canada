@@ -69,13 +69,14 @@ input[type='range'] { width: 100%; accent-color: var(--red); height: 44px; }
 .figure strong { font-size: 24px; line-height: 1.25; }
 .catch { background: #fff0c2; padding: 10px 14px; }
 .card > .go { position: sticky; bottom: -18px; width: 100%; box-shadow: 0 0 0 8px #fff; }
+#talk.more .card > .go::before { content: 'More below ▾'; position: absolute; left: 0; right: 0; bottom: calc(100% + 7px); padding-top: 26px; background: linear-gradient(#fff0, #fff 60%); color: var(--red); font-size: 15px; font-weight: 700; line-height: 22px; text-align: center; pointer-events: none; }
 .card > .skip { font-size: 15px; margin-top: 6px; }
 @media (min-width: 700px) and (min-height: 501px) { .card.guess { position: relative; } .card.guess > .skip { position: absolute; top: -10px; right: 0; margin: 0; } }
 
 /* ---------- suitcase ---------- */
 dialog { border: 5px solid var(--ink); padding: 20px 24px; width: min(620px, calc(100% - 24px)); max-height: 88vh; color: var(--ink); background: #fff; }
 dialog::backdrop { background: #14213dcc; }
-dialog h2 { margin: 0 0 12px; } dialog h3 { margin: 16px 0 6px; } dialog h4 { margin: 10px 0 6px; } dialog p { margin: 0 0 8px; }
+dialog h2 { margin: 0 0 12px; } dialog .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } dialog .picks button { font-size: 16px; padding: 10px 6px; overflow-wrap: anywhere; } dialog h3 { margin: 16px 0 6px; } dialog h4 { margin: 10px 0 6px; } dialog p { margin: 0 0 8px; }
 .case { display: flex; flex-wrap: wrap; gap: 16px; background: #7a4522; padding: 14px; justify-content: center; color: #fff; }
 .case figure { margin: 0; text-align: center; font-weight: 600; } .case i { display: block; width: 84px; height: 84px; border: 3px dashed #ffffffaa; }
 .words { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; } .words li { display: flex; gap: 10px; align-items: center; }
@@ -95,7 +96,8 @@ body[data-view='text'] { background: #fff; }
 
 @media (max-width: 640px) {
   #talk { padding: 12px 16px 14px; font-size: 16px; }
-  #talk:has(.fact) { max-height: 71vh; } #talk:has(.long) { max-height: 80vh; } .fact.card h2 { font-size: 17px; margin-bottom: 8px; } .fact .figure strong { font-size: 19px; } .card p { margin-bottom: 7px; line-height: 1.42; } .catch { padding: 7px 10px; }
+  #talk:has(.fact) { max-height: 71vh; } #talk:has(.long) { max-height: 75vh; } .fact.card h2 { font-size: 17px; margin-bottom: 8px; } .fact .figure strong { font-size: 19px; } .card p { margin-bottom: 7px; line-height: 1.42; } .catch { padding: 7px 10px; }
+  .case { gap: 10px; padding: 10px; } .case figure { font-size: 13px; } .case figure > :first-child { width: 56px !important; height: 56px !important; }
   .slide { grid-template-columns: 1fr; gap: 0; } .slide output { max-width: none; }
   #when { right: 200px; } #place { position: absolute; left: 0; top: 48px; width: calc(100vw - var(--left) - var(--right)); font-size: 14px; } #year { font-size: 36px; }
   #bag > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

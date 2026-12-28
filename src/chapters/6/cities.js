@@ -87,7 +87,7 @@ export const r1931 = {
   water: ['#1a3244', '#46667a', '#f0dcb8', '#6f7468'], sky: ['#5a86b4', '#a8bccc', '#f4dcae'], sun: [-0.42, 0.2, '#fff0c4'], disc: 0.03,
   cloud: ['#f8ead0', '#9aa4b4'], cover: 0.57, range: '#6a7484', shafts: 0.12, lift: '#50607c', light: ['#ffe2b0', 2.7, [-11, 8, 7]], fill: ['#c4d0e0', '#94805c', 1.5], fog: '#e8d6b6',
   build(p) {
-    const { r, scene, B, G, drift, inst } = p, { at } = tools(p), x = (s, o) => r.c(s) + 17 + o;
+    const { r, scene, B, G, drift, inst } = p, { at } = tools(p), x = (s, o) => r.c(s) + 17 + o; scene.fog.near = LITE ? 66 : 58; scene.fog.far = LITE ? 180 : 190; // clear enough to see Parliament
     parliament(B, G, x(165, 36), p.Y(x(165, 29), 165) - 0.3, -165);
     /* grey rock where the cliff is steep */
     const rock = []; for (let i = 0; i < (LITE ? 60 : 120); i++) { const s = 84 + hash(i, 1) * 104, o = 7 + hash(i, 2) * 13; rock.push([...at(s, o), 0.6 + hash(i, 3) * 1.3]); } inst(new THREE.IcosahedronGeometry(1, 1), MAT.rock, rock, (o, [X, Y, z, q], c, i) => { o.position.set(X + 0.5, Y - q * 0.3, z); o.scale.set(q * 1.5, q * 1.05, q * 2); o.rotation.set(0.2, i * 2, (i % 5) * 0.1 - 0.2); c.set(['#9a9284', '#8a857c', '#a89c88'][i % 3]); });

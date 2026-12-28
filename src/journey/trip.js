@@ -44,8 +44,11 @@ export function makeTrip({ onLost, onText }) {
 
   /* ---------- cards ---------- */
   function show(node, name) {
-    box.replaceChildren(node); box.hidden = false; box.scrollTop = 0; box.setAttribute('aria-label', name); node.querySelector('h2')?.focus({ preventScroll: true });
+    box.replaceChildren(node); box.hidden = false; box.scrollTop = 0; box.setAttribute('aria-label', name); node.querySelector('h2')?.focus({ preventScroll: true }); more();
   }
+  /** Says so when part of a card is still below the button. */
+  function more() { box.classList.toggle('more', box.scrollHeight - box.clientHeight - box.scrollTop > 12); }
+  box.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
   const close = () => { box.hidden = true; box.replaceChildren(); };
   let answer = null;
   function travel() { close(); phase('travel'); canvas.focus({ preventScroll: true }); const f = STOPS[step.i].floating; if (f?.toast && b.s < f.items[0].s && !calm.matches) toast(f.toast); }
@@ -94,10 +97,10 @@ export function makeTrip({ onLost, onText }) {
         el('p', { className: 'small' }, `${f.note}Source: `, el('a', { href: f.source.url, target: '_blank', rel: 'noopener', textContent: f.source.name })),
       ];
     });
-    const jump = (x, i) => { const twin = STOPS.some((o) => o !== x && o.chapter === x.chapter && o.year === x.year); const y = el('button', { type: 'button', textContent: twin ? `${x.year}, ${x.place}` : x.year }); y.setAttribute('aria-label', `Go to ${x.year}, ${x.place}`); y.onclick = () => { dialog.close(); goTo(i); }; return y; };
+    const jump = (x, i) => { const twin = STOPS.some((o) => o !== x && o.year === x.year); const y = el('button', { type: 'button', textContent: twin ? `${x.year}, ${x.place}` : x.year }); y.setAttribute('aria-label', `Go to ${x.year}, ${x.place}`); y.onclick = () => { dialog.close(); goTo(i); }; return y; };
     const jumps = [...new Set(STOPS.map((x) => x.chapter))].flatMap((n) => [el('h4', { textContent: `Chapter ${n}: ${STORY.chapters[n - 1].title}` }), el('div', { className: 'picks' }, ...STOPS.map((x, i) => [x, i]).filter(([x]) => x.chapter === n).map(([x, i]) => jump(x, i)))]);
     dialog.replaceChildren(
-      el('h2', { textContent: 'My suitcase', tabIndex: -1 }), el('div', { className: 'case' }, ...stickers),
+      el('div', { className: 'top' }, el('h2', { textContent: 'My suitcase', tabIndex: -1 }), el('button', { type: 'button', className: 'link', textContent: 'Close', onclick: () => dialog.close() })), el('div', { className: 'case' }, ...stickers),
       ...lists, el('h3', { textContent: 'Go to a stop' }), ...jumps,
       el('div', { className: 'row' }, el('button', { type: 'button', className: 'go', textContent: 'Close', onclick: () => dialog.close() }), el('button', { type: 'button', className: 'link', textContent: 'Read it as text', onclick: () => { dialog.close(); onText(); } })),
     );

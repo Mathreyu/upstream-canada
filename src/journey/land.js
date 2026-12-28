@@ -365,6 +365,7 @@ export function makeReach(R) {
         p[i * 3] = cam.x - box[0] / 2 + wrap(a + Math.sin(t * 0.8 + d * 40) * sway + t * vel[0] - cam.x, box[0]);
         p[i * 3 + 1] = y < 0.05 || (blink && Math.sin(t * 1.6 + d * 60) < 0.25) ? -5 : y;
         p[i * 3 + 2] = cam.z - box[2] + 4 + wrap(q + t * vel[2] - cam.z, box[2]);
+        if (Math.hypot(p[i * 3] - cam.x, y - cam.y, p[i * 3 + 2] - cam.z) < 4.5) p[i * 3 + 1] = -5; // so close it would be a big flat square
         if (blink) {
           const f = Math.max(0, Math.sin(t * 1.6 + d * 60));
           c.set([base[i * 3] * f, base[i * 3 + 1] * f, base[i * 3 + 2] * f], i * 3);

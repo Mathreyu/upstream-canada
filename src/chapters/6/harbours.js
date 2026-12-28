@@ -25,7 +25,7 @@ export const r1914 = {
   water: ['#17344e', '#4a6a80', '#f0c8a8', '#6a7468'], sky: ['#4a6a9c', '#9aa6bc', '#f2c6a4'], sun: [-0.34, 0.12, '#ffdcae'], disc: 0.036,
   cloud: ['#f6d6c0', '#8f90ac'], cover: 0.66, range: '#46587a', shafts: 0.1, lift: '#4a587c', light: ['#ffd8b0', 2.3, [-10, 8, 7]], fill: ['#bcc8dc', '#7a7060', 1.5], fog: '#dcc0b0',
   build(p) {
-    const { r, scene, B, drift, smoke } = p, { wat } = tools(p);
+    const { r, scene, B, drift, smoke } = p, { wat } = tools(p); scene.fog.near = LITE ? 62 : 58; scene.fog.far = LITE ? 176 : 190; // clear enough to see the ship
     const ship = steamer({ len: 62, beam: 8.6, free: 5, sheer: 1.7, colour: '#22252c', boot: '#7d3a30', upper: '#d9cdb4', masts: [-0.52, 0.5], mast: 15, funnels: [{ z: 0.02, h: 10.5, r: 1.35, colour: '#2a2b30', top: '#17181c' }], house: [{ z0: -0.17, z1: 0.2, w: 6.4, h: 2.6 }, { z0: -0.16, z1: -0.06, w: 5.6, h: 1.7, y: 2.6 }, { z0: 0.74, z1: 0.88, w: 4.6, h: 1.9 }], holds: [-0.68, -0.36, 0.34, 0.6], boats: 2, ports: 20, vents: 4 });
     moor(p, ship, 168, 18, { turn: 0.9, bob: 0.03 });
     /* people along the rail, small at this distance: turbans and coats of ordinary colours */
