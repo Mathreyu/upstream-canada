@@ -1,5 +1,6 @@
 /**
- * One thing to notice on each stretch of chapters 1 to 3 (1535 already has its white whales and geese). No words, nothing to collect, nothing to miss.
+ * One thing to notice on each stretch (1535 already has its white whales and geese). No words, nothing to collect, nothing to miss.
+ * Chapters 1 to 3 are here; the later ones are in moments-4-5.js, moments-6.js and moments-7-8.js.
  * It starts when the canoe comes near. With reduced motion nothing here is added. What each one rests on:
  * - 1639, a great blue heron flies up: a fishing bird of calm fresh water, in Canada from April to late October: Hinterland Who's Who, "Great Blue Heron". No source of the time names the bird here;
  * - 1640, the first snow: in Wendat country snow came on 17 November in one year and "about the month of December" in another: Jesuit Relations, volumes 10 and 8. Not known for 1640 itself;
@@ -16,42 +17,13 @@
  */
 import { THREE, MAT, LITE } from './view.js';
 import { Bag, few, makeCanoe, mix, smooth, wrap } from './kit.js';
+import { bird, flock, once, pace, upright } from './moment-kit.js';
+import { FOUR, FIVE } from './moments-4-5.js';
+import { SIX } from './moments-6.js';
+import { SEVEN, EIGHT } from './moments-7-8.js';
 import { ship } from '../chapters/3/parts.js';
 
 const { sin, cos, PI } = Math;
-
-/** A bird with two wings that beat. wing: [colour near the body, colour at the tip], span: the length of one wing. */
-function bird({ size = 1, wing, span = 1, chord = 0.5 }, draw) {
-  const g = new THREE.Group(), b = new Bag(); draw(b); g.add(b.mesh(MAT.moving));
-  const wings = [-1, 1].map((q) => {
-    const h = new THREE.Group(), w = new Bag();
-    w.quad([0, 0, -chord * 0.6], [q * span * 0.55, 0.06, -chord * 0.5], [q * span * 0.55, 0.06, chord * 0.45], [0, 0, chord * 0.6], wing[0]).quad([q * span * 0.55, 0.06, -chord * 0.5], [q * span, 0, chord * 0.1], [q * span * 0.95, 0, chord * 0.45], [q * span * 0.55, 0.06, chord * 0.45], wing[1]);
-    h.add(w.mesh(MAT.moving)); g.add(h); return h;
-  });
-  g.scale.setScalar(size);
-  /** a: how far the wings are up. open: 0 is folded against the body. */
-  g.userData.beat = (a, open = 1) => wings.forEach((h, i) => { const q = i ? 1 : -1; h.visible = open > 0.05; h.scale.set(open, 1, 1); h.rotation.z = a * q; });
-  return g;
-}
-
-/** Many small birds in one mesh. The wings beat because the whole bird is stretched up and down. put(i, x, y, z, yaw, a) */
-function flock(scene, n, { back, front, tip, size }) {
-  const b = new Bag(); b.ball(0.13, back, 0, 0, 0, [0.9, 0.9, 2.4]).ball(0.1, front, 0, -0.03, -0.26, [0.9, 0.8, 1.2]).quad([-0.05, 0, 0.2], [0.05, 0, 0.2], [0.09, 0, 0.6], [-0.09, 0, 0.6], back);
-  for (const q of [-1, 1]) b.quad([0, 0, -0.16], [q * 0.4, 0.3, -0.18], [q * 0.4, 0.3, 0.1], [0, 0, 0.16], back).quad([q * 0.4, 0.3, -0.18], [q * 0.85, 0.42, 0.1], [q * 0.8, 0.42, 0.22], [q * 0.4, 0.3, 0.1], tip);
-  const m = new THREE.InstancedMesh(b.mesh().geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), n), o = new THREE.Object3D(); m.frustumCulled = false; m.visible = false; scene.add(m);
-  return { m, put(i, x, y, z, yaw, a) { o.position.set(x, y, z); o.rotation.set(0, yaw, 0); o.scale.set(size, size * (Math.abs(a) < 0.2 ? 0.2 : a), size); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }, done() { m.instanceMatrix.needsUpdate = true; } };
-}
-
-/** How far an event is, 0 to 1. It starts when the canoe passes s = at, takes secs, and goes faster when the canoe does. Someone who joins the stretch later does not see it. */
-function pace(at, secs) { let p = 0, late; return (dt, b) => { late ??= b.s > at + 12; if (late) return 1; if (b.s >= at && p < 1) p = Math.min(1, p + (dt / secs) * Math.max(1, (b.v ?? 0) / 7.2)); return p; }; }
-/** Upright phones show less of the sides, so things come closer to the middle there. */
-const upright = () => innerWidth < innerHeight;
-
-/** Runs once. step gets how far it is, 0 to 1, and the clock. */
-function once(r, { at, secs, hide = true }, things, step) {
-  const go = pace(at, secs); for (const m of things) r.scene.add(m);
-  r.updates.push((t, cam, dt, b) => { const p = go(dt, b); for (const m of things) m.visible = !(hide && p >= 1); if (p < 1 || !hide) step(p, t, b); });
-}
 
 function heron(r) {
   const S = 84, g = bird({ size: 1.7, wing: ['#8b9bb0', '#3f4a5c'], span: 1.5, chord: 0.62 }, (b) => b.ball(0.24, '#8496ac', 0, 0, 0, [0.85, 0.9, 2.1])), stand = new Bag(), fly = new Bag();
@@ -154,5 +126,5 @@ function loon(r) {
   });
 }
 
-export const MOMENTS = { 1639: heron, 1640: firstSnow, 1666: pigeons, 1701: landing, 1709: ice, 'c3-1755': sandpipers, 'c3-1763': whitefish, 'c3-1774': sails, 'c3-1792': looseSail, 'c3-1793': ducks, 'c3-1815': loon };
+export const MOMENTS = { 1639: heron, 1640: firstSnow, 1666: pigeons, 1701: landing, 1709: ice, 'c3-1755': sandpipers, 'c3-1763': whitefish, 'c3-1774': sails, 'c3-1792': looseSail, 'c3-1793': ducks, 'c3-1815': loon, ...FOUR, ...FIVE, ...SIX, ...SEVEN, ...EIGHT };
 export const addMoment = (reach, r) => MOMENTS[reach]?.(r);

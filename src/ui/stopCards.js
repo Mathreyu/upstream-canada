@@ -33,7 +33,7 @@ export function guessCard(stop, onDone, { steer = false } = {}) {
 /** What the visitor guessed, in one line. It never judges them. */
 function said({ guess: g }, guess, basis) {
   if (!g || guess === null) return '';
-  if (g.options) return guess === g.right ? `Yes: ${g.options[guess].toLowerCase()}.` : `You guessed “${g.options[guess].toLowerCase()}”.`;
+  if (g.options) return guess === g.right ? `Yes: ${g.options[guess][0].toLowerCase()}${g.options[guess].slice(1)}.` : `You guessed “${g.options[guess]}”.`;
   return `You guessed ${num(guess)}. ${VERDICTS[basis][verdict(g, guess)]}`;
 }
 function answer(tag, fact, button) {

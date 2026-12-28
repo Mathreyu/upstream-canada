@@ -26,7 +26,7 @@ test('a guess changes the answer card, and the question does not hold the answer
   const price = at('ruperts-land'), growth = at('prairie-growth'), rail = at('railway-1885'), said = (s, g) => text(firstCard(s, g, fact(s.factIds[0]), () => {}).querySelector('.said'));
   expect(said(price, 1000000)).toBe('You guessed 1,000,000. The real figure is lower.'); expect(said(price, 310000)).toMatch(/you were close/);
   expect(said(growth, 600000)).toBe('You guessed 600,000. The real figure is higher.'); expect(said(growth, 3000000)).toMatch(/lower/);
-  expect(said(rail, 2)).toBe('Yes: money, land and finished track.'); expect(said(rail, 0)).toBe('You guessed “money, but no land”.');
+  expect(said(rail, 2)).toBe('Yes: money, land and finished track.'); expect(said(rail, 0)).toBe('You guessed “Money, but no land”.');
   for (const [s, no] of [[price, '300,000'], [growth, '1,328,121'], [rail, '$25 million']]) expect(text(guessCard(s, vi.fn()))).not.toContain(no);
 });
 test('the treaty card gives both accounts and says that the two sides still disagree', () => {

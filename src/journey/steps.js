@@ -1,15 +1,11 @@
 /** The rules of the trip that need no picture: what comes next, and how the canoe moves. */
 
-/**
- * The trial: in chapters 1 to 3 the paddling is short, and a question with three answers is asked on the water. The canoe goes into the answer.
- * Set TRIAL to 0 to turn it off, or to 8 for the whole trip.
- */
-export const TRIAL = 3;
-export const steers = (stop) => stop.chapter <= TRIAL && stop.guess?.options?.length === 3;
+/** The paddling is short, and a question with three answers is asked on the water. The canoe goes into the answer. */
+export const steers = (stop) => stop.guess?.options?.length === 3;
 /** How far before the stop the canoe sets off, how far before it the answers float, and how far before the answers it waits. */
 const RUN = 52, ANSWERS = 10, WAIT = 16;
 /** Where the canoe sets off. A stretch with things to pick up keeps its full length. */
-export const startAt = (stop, goal) => (stop.chapter <= TRIAL && !stop.floating ? goal - RUN : 0);
+export const startAt = (stop, goal) => (stop.floating ? 0 : goal - RUN);
 export const answersAt = (goal) => goal - ANSWERS;
 export const waitAt = (goal) => goal - ANSWERS - WAIT;
 /** Where the question appears: at once, or after the last thing to pick up. */

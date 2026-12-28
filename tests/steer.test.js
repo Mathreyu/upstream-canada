@@ -1,20 +1,19 @@
 // @vitest-environment jsdom
-/** The trial in chapters 1 to 3: shorter paddling, and questions that are answered by steering. */
+/** Shorter paddling, and questions that are answered by steering. */
 import { test, expect, vi } from 'vitest';
 import { STOPS } from '../src/data/stops.js';
 import { guessCard } from '../src/ui/stopCards.js';
-import { LANES, TRIAL, answersAt, askAt, drive, laneOf, nextStep, startAt, steers, waitAt } from '../src/journey/steps.js';
+import { LANES, answersAt, askAt, drive, laneOf, nextStep, startAt, steers, waitAt } from '../src/journey/steps.js';
 
 const boat = (s = 0) => ({ s, lat: 0, v: 0, vx: 0 });
 const paddle = (from, goal) => { const b = boat(from); let t = 0; while (t < 60 && !drive(b, { go: true, goal, dir: 0, room: 10, side: 1 }, 1 / 60)) t += 1 / 60; return t; };
 
-test('only questions with three answers in chapters 1 to 3 are asked on the water, and never at a quiet stop', () => {
-  expect(TRIAL).toBe(3); expect(STOPS.filter(steers).map((s) => s.year)).toEqual([1535, 1701, 1763, 1774, 1815]);
+test('only questions with three answers are asked on the water, and never at a quiet stop', () => {
+  expect(STOPS.filter(steers).map((s) => s.year)).toEqual([1535, 1701, 1763, 1774, 1815, 1848, 1867, 1885, 1917, 1945, 1962, 1963, 1967, 1980]);
   for (const s of STOPS.filter(steers)) { expect(s.quiet).toBeUndefined(); expect(s.guess.options).toHaveLength(LANES.length); }
 });
-test('chapters 4 to 8 paddle as before', () => { for (const s of STOPS.filter((x) => x.chapter > TRIAL)) { expect(startAt(s, 108)).toBe(0); expect(steers(s)).toBe(false); } });
-test('in the trial a stretch takes about half the time, unless there are things to pick up', () => {
-  for (const s of STOPS.filter((x) => x.chapter <= TRIAL)) expect(startAt(s, 108) > 0, String(s.year)).toBe(!s.floating);
+test('a stretch takes about half the time, unless there are things to pick up', () => {
+  for (const s of STOPS) expect(startAt(s, 108) > 0, String(s.year)).toBe(!s.floating);
   expect(paddle(0, 108)).toBeGreaterThan(15); const short = paddle(startAt(STOPS[1], 108), 108); expect(short).toBeGreaterThan(6.5); expect(short).toBeLessThan(9);
 });
 test('the question comes before the answers, after the last thing to pick up, and leaves room to steer', async () => {
@@ -33,7 +32,7 @@ test('the canoe waits in front of the answers for as long as the visitor needs, 
 test('with reduced motion, and for sliders, the question stays on a card', () => {
   const at = (year) => ({ phase: 'travel', i: STOPS.findIndex((s) => s.year === year) });
   expect(nextStep(at(1701), STOPS).phase).toBe('guess'); expect(nextStep(at(1701), STOPS, true).phase).toBe('ask'); expect(nextStep(at(1666), STOPS, true).phase).toBe('guess'); expect(nextStep(at(1755), STOPS, true).phase).toBe('first');
-  expect(nextStep({ ...at(1701), phase: 'ask' }, STOPS, true).phase).toBe('first'); expect(nextStep(at(1848), STOPS, true).phase).toBe('guess');
+  expect(nextStep({ ...at(1701), phase: 'ask' }, STOPS, true).phase).toBe('first'); expect(nextStep(at(1848), STOPS, true).phase).toBe('ask'); expect(nextStep(at(1915), STOPS, true).phase).toBe('guess');
 });
 test('the answers can be pressed as well, and have the letters that float on the river', () => {
   const done = vi.fn(), s = STOPS.find((x) => x.year === 1763), card = guessCard(s, done, { steer: true }), picks = [...card.querySelectorAll('[data-pick]')];
