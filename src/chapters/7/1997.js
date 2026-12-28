@@ -23,7 +23,7 @@ export default {
 function build(p) {
   clearAir(p); noReeds(p.r);
   const { r, scene, B, G, X, Y, drift, smoke } = p, at = spot(p), flat = Y(X(130, 16), 130);
-  const sky = scene.children.find((o) => o.renderOrder === -9); if (sky) sky.material.uniforms.night.value = 0; // snow, but by day
+  const sky = scene.children.find((o) => o.name === 'sky'); if (sky) sky.material.uniforms.night.value = 0; // snow, but by day
   strip(p, 4.2, 2.2, '#cfd8e6', { s0: 62, s1: 200, up: 0.08 }); strip(p, 30, 5, '#8f98a8', { s0: 62, s1: 200 });
 
   /* the child care centre: one floor, big warm windows, coloured doors, snow on a flat roof */

@@ -23,7 +23,7 @@ export default {
 
 function build(p) {
   const { r, B, X, Y, inst, rand, smoke, drift, scene } = p, at = spot(p), snow = '#f4f8fd';
-  const sky = scene.children.find((o) => o.renderOrder === -9); if (sky) sky.material.uniforms.night.value = 0; // snow, but by day
+  const sky = scene.children.find((o) => o.name === 'sky'); if (sky) sky.material.uniforms.night.value = 0; // snow, but by day
   noReeds(r); peaks(p, { tall: (a) => 25 + 17 * Math.exp(-((a + 0.32) ** 2) * 14) + 13 * Math.exp(-((a - 0.42) ** 2) * 16) + 5 * Math.sin(a * 7), snow: 11, rock: '#4a6080', ice: '#ffffff', shade: '#6a8cc4', base: '#d4e6f2', haze: 0.1, sun: -1, seed: 5 });
 
   /* wooden houses with snow on the roofs, on short posts, with a step up to the door */

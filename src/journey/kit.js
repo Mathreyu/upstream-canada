@@ -19,12 +19,27 @@ export const hash = (x, y) => {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
   return n - Math.floor(n);
 };
+/** The four corners of recently used squares. Land asks for the same squares again and again, and hash() is slow on phones. */
+const SLOTS = 4096,
+  slotI = new Float64Array(SLOTS).fill(NaN),
+  slotJ = new Float64Array(SLOTS),
+  corner = new Float64Array(SLOTS * 4);
 export const noise = (x, y) => {
   const i = Math.floor(x),
     j = Math.floor(y),
     u = smooth(0, 1, x - i),
-    v = smooth(0, 1, y - j);
-  return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), v);
+    v = smooth(0, 1, y - j),
+    q = (Math.imul(i, 73856093) ^ Math.imul(j, 19349663)) & (SLOTS - 1),
+    k = q * 4;
+  if (slotI[q] !== i || slotJ[q] !== j) {
+    slotI[q] = i;
+    slotJ[q] = j;
+    corner[k] = hash(i, j);
+    corner[k + 1] = hash(i + 1, j);
+    corner[k + 2] = hash(i, j + 1);
+    corner[k + 3] = hash(i + 1, j + 1);
+  }
+  return mix(mix(corner[k], corner[k + 1], u), mix(corner[k + 2], corner[k + 3], u), v);
 };
 export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const wrap = (a, n) => ((a % n) + n) % n;
@@ -34,7 +49,7 @@ export function paint(w, h, draw) {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
-  const g = c.getContext('2d');
+  const g = c.getContext('2d', { willReadFrequently: true }); // people read their own outline back, which is slow from the graphics chip
   draw((x, y, a, b, col) => {
     g.fillStyle = col;
     g.fillRect(x, y, a, b);
@@ -511,7 +526,10 @@ export function stickOn(canoe, names) {
 }
 
 /* ---------- what each reach is ---------- */
-export const bend = (a, b, c) => (s) => a * Math.sin(s * 0.024 + c) + b * Math.sin(s * 0.051 + c * 2) - a * Math.sin(c) - b * Math.sin(c * 2);
+export const bend = (a, b, c) => {
+  const p = a * Math.sin(c), q = b * Math.sin(c * 2); let was = NaN, at = 0; // the land asks for the same s many times in a row
+  return (s) => { if (s !== was) { was = s; at = a * Math.sin(s * 0.024 + c) + b * Math.sin(s * 0.051 + c * 2) - p - q; } return at; };
+};
 
 /**
  * A longhouse: a bent-pole frame under overlapping bark sheets, poles outside to hold them down, smoke holes along the top.

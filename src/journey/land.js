@@ -72,18 +72,30 @@ export function makeReach(R) {
     colr = new Float32Array(nu * ns * 3),
     dep = new Float32Array(nu * ns),
     wpos = new Float32Array(nu * ns * 3),
-    ix = [],
-    wx = [];
+    parts = new Map(); // the land in pieces of 24 rows, or 48 on the far sides
+  /** strip: 0 the water, 1 to 3 the land on the far left, by the river and on the far right. */
+  const piece = (strip, j, a, b, c, f) => {
+    const key = Math.floor(j / (strip % 2 ? 48 : 24)) * 4 + strip;
+    let ix = parts.get(key);
+    if (!ix) parts.set(key, (ix = []));
+    ix.push(a, b, f, a, f, c);
+  };
   const pal = R.ground.map((k) => new THREE.Color(k)),
     k = new THREE.Color(),
     nv = V();
+  const bank = new Float64Array(nu * ns); // how far each point is from the water
+  for (let j = 0; j < ns; j++) {
+    const s = S0 + j * step,
+      cc = r.c(s);
+    for (let i = 0; i < nu; i++) bank[j * nu + i] = r.dist(cc + U[i], s);
+  }
   for (let j = 0; j < ns; j++) {
     const s = S0 + j * step,
       cc = r.c(s);
     for (let i = 0; i < nu; i++) {
       const x = cc + U[i],
         y = r.height(x, s),
-        d = r.dist(x, s),
+        d = bank[j * nu + i],
         q = (j * nu + i) * 3;
       pos.set([x, y, -s], q);
       wpos.set([x, 0, -s], q);
@@ -104,27 +116,33 @@ export function makeReach(R) {
           b = a + 1,
           c = a + nu,
           f = c + 1;
-        ix.push(a, b, f, a, f, c);
-        if (Math.min(d, r.dist(cc + U[i + 1], s), r.dist(r.c(s + step) + U[i], s + step), r.dist(r.c(s + step) + U[i + 1], s + step)) < 1.4)
-          wx.push(a, b, f, a, f, c);
+        piece(U[i] < -34 ? 1 : U[i] >= 34 ? 3 : 2, j, a, b, c, f);
+        if (Math.min(d, bank[b], bank[c], bank[f]) < 1.4) piece(0, j, a, b, c, f);
       }
     }
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
-  g.setIndex(ix);
-  const ground = new THREE.Mesh(g, MAT.land);
-  ground.receiveShadow = true;
-  ground.frustumCulled = false;
-  scene.add(ground);
-  const wg = new THREE.BufferGeometry();
-  wg.setAttribute('position', new THREE.BufferAttribute(wpos, 3));
-  wg.setAttribute('aD', new THREE.BufferAttribute(dep, 1));
-  wg.setIndex(wx);
-  r.waterMesh = makeWater(wg, R);
-  r.water = r.waterMesh.material.uniforms;
+  /** The pieces share one set of points. Each knows how much room it takes, so what is out of view is not drawn. */
+  const cut = (water, at, attrs) =>
+    [...parts]
+      .filter(([key]) => (key % 4 === 0) === water)
+      .map(([, ix]) => {
+        const g = new THREE.BufferGeometry(),
+          box = new THREE.Box3();
+        for (const [name, a] of Object.entries(attrs)) g.setAttribute(name, a);
+        g.setIndex(ix);
+        for (const q of ix) box.expandByPoint(nv.fromArray(at, q * 3));
+        g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
+        return g;
+      });
+  const at3 = (a) => new THREE.BufferAttribute(a, 3);
+  for (const g of cut(false, pos, { position: at3(pos), normal: at3(nor), color: at3(colr) })) {
+    const ground = new THREE.Mesh(g, MAT.land);
+    ground.receiveShadow = true;
+    scene.add(ground);
+  }
+  const river = makeWater(cut(true, wpos, { position: at3(wpos), aD: new THREE.BufferAttribute(dep, 1) }), R);
+  r.waterMesh = river.group;
+  r.water = river.uniforms;
   scene.add(r.waterMesh);
 
   /* repeated things, split into stretches so only the near ones are drawn */
@@ -474,7 +492,7 @@ export function makeReach(R) {
   scene.add(B.mesh());
   if (G.p.length) scene.add(G.mesh(MAT.glow));
   /** Gives the graphics memory back. The shared materials stay: the next reach uses them again. */
-  r.free = () => {
+  r.free = (keep = () => false) => {
     const shared = new Set(Object.values(MAT));
     scene.traverse((o) => {
       o.geometry?.dispose();
@@ -483,7 +501,7 @@ export function makeReach(R) {
       for (const m of [o.material].flat()) {
         if (!m || shared.has(m)) continue;
         m.map?.dispose();
-        m.dispose();
+        if (!keep(m)) m.dispose();
       }
     });
     scene.clear();

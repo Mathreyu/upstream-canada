@@ -5,6 +5,7 @@
 import { THREE, clock, LITE, makeView } from './view.js';
 import { ICON, answerTiles, makeCanoe, mix, smooth, stickOn } from './kit.js';
 import { makeReach } from './land.js';
+import { READING, calmEnough } from './pace.js';
 import { LANES, SETTLE, answersAt, askAt, drive, laneOf, nextStep, safeDt, startAt, steers, waitAt, wordAt } from './steps.js';
 import { hush, setMood, setSound, setThin, sfx, soundOn, startSound } from './sound.js';
 import { STOPS } from '../data/stops.js';
@@ -17,7 +18,7 @@ import { addMoment } from './moments.js';
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const fact = (id) => facts.find((f) => f.id === id);
-const icon = (k, w) => el('img', { alt: '', width: w, src: ICON[k]().toDataURL() });
+const icon = (k, w) => el('img', { alt: '', width: w, height: w, decoding: 'sync', src: ICON[k]().toDataURL() }); // sync: Safari otherwise shows a new sign before its picture
 
 /** Returns null when this device cannot draw 3D. onLost runs when the picture fails later. onText opens the text version. */
 export function makeTrip({ onLost, onText }) {
@@ -36,12 +37,13 @@ export function makeTrip({ onLost, onText }) {
 
   /* ---------- places ---------- */
   function enter(i, at = 0) {
-    if (R) { R.scene.remove(canoe); R.free(); }
+    if (R) { R.scene.remove(canoe); R.free(view.keep); }
     here = STOPS[i]; R = makeReach(REACHES[here.reach]); if (!calm.matches) addMoment(here.reach, R); R.scene.add(canoe); canoe.userData.lamp.intensity = R.lamp;
     ask = null; from = at; Object.assign(b, { s: at, lat: 0, v: 0, vx: 0 }); snap = true; fast = false; paused = false; showPause();
     $('#year').textContent = STOPS[i].year; $('#place').textContent = STOPS[i].place; setMood(STOPS[i].reach); setThin(false); bag();
   }
-  const phase = (p) => { document.body.dataset.phase = p; };
+  let since = 0; // when the current phase began
+  const phase = (p) => { if (document.body.dataset.phase !== p) since = performance.now(); document.body.dataset.phase = p; };
   function next() { step = nextStep(step, STOPS, !calm.matches); ({ travel, ask: question, guess, first, second, third, leave, mist, end })[step.phase]?.(); }
 
   /* ---------- cards ---------- */
@@ -195,7 +197,8 @@ export function makeTrip({ onLost, onText }) {
   }
   const guard = (fn) => { try { fn(); } catch (e) { console.error(e); stop(); onLost(); } };
   function frame(now) {
-    raf = requestAnimationFrame(frame); const ms = now - last; if (ms >= 0 && ms < 14) return; last = now; view.watch(ms);
+    raf = requestAnimationFrame(frame); const ms = now - last, easy = calmEnough({ lite: LITE, phase: document.body.dataset.phase, since: now - since });
+    if (ms >= 0 && ms < (easy ? 1000 / READING - 3 : 14)) return; last = now; if (!easy) view.watch(ms);
     if (!dialog.open) guard(() => tick(safeDt(ms)));
   }
   function stop() { cancelAnimationFrame(raf); raf = 0; hush(true); }
@@ -204,7 +207,7 @@ export function makeTrip({ onLost, onText }) {
   addEventListener('resize', size); document.addEventListener('visibilitychange', () => hush(document.hidden || !raf));
 
   enter(0, 6); size(); phase('title');
-  if (import.meta.env.DEV) window.__trip = { ride: (i) => goTo(i, setOff(i)), gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo, next, reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, get: () => ({ ...step, s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
+  if (import.meta.env.DEV) window.__trip = { ride: (i) => goTo(i, setOff(i)), gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo, next, reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, reach: () => R, camera: cam, get: () => ({ ...step, s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
   return {
     run, stop,
     start() { startSound(); setMood(STOPS[0].reach); sfx.stick(); next(); toast('Your canoe paddles by itself. Steer to pick up the words.'); },

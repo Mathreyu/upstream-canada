@@ -68,7 +68,10 @@ body:not([data-phase='travel']) #move { display: none; }
 .slide { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 18px; align-items: center; }
 .slide output b { font-size: 40px; line-height: 1; display: inline-block; min-width: 1.35em; font-variant-numeric: tabular-nums; }
 .slide output { max-width: 250px; }
-input[type='range'] { width: 100%; accent-color: var(--red); height: 44px; }
+/* Drawn here, not by the browser: an iPhone's own handle is white and disappears on the white card. */
+input[type='range'] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 6px no-repeat; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 32px; height: 32px; border: 4px solid var(--ink); border-radius: 0; background: var(--red); }
+input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border: 4px solid var(--ink); border-radius: 0; background: var(--red); }
 .figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
 .figure strong { font-size: 24px; line-height: 1.25; }
 .catch { background: #fff0c2; padding: 10px 14px; }

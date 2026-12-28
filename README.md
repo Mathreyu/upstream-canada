@@ -10,8 +10,8 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 
 ## What you do
 
-- **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop.
-- **Guess.** 30 of the 52 stops ask you a question before they show the answer.
+- **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop. Something passes by on each stretch: a fox, a ferry, a kite.
+- **Guess.** 30 of the 52 stops ask you a question before they show the answer. At 14 of them you can answer by steering the canoe.
 - **Read the catch.** Every fact comes with its figure, its sources, and what the figure does not tell you.
 - **Collect stickers.** There are 19 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
 - **Or just read.** A text version holds the same 77 facts, with no graphics.
@@ -94,7 +94,7 @@ Four more facts were seen only in search results. The fact sheet lists them, and
 
 - Choosing 77 facts from 500 years leaves a lot out. Someone else would choose differently.
 - Many early figures were written down by colonists and missionaries. The catches say so.
-- The pictures are drawings, not records. They rest on sources where some were found. Clothes, weather and small details are often guesses. The Quebec town of 1997 in chapter 7 and the river city in chapter 8 are invented.
+- The pictures are drawings, not records. They rest on sources where some were found. Clothes, weather and small details are often guesses. So is what passes by between the stops: the animals live in those regions, but mostly nobody recorded them on that day, and a few everyday things have no source. The Quebec town of 1997 in chapter 7 and the river city in chapter 8 are invented.
 - Chapter 8 was written in December 2026 and will go out of date.
 
 Found a mistake? [Open an issue](https://github.com/Mathreyu/upstream-canada/issues) with the fact and a source.
@@ -107,7 +107,7 @@ Found a mistake? [Open an issue](https://github.com/Mathreyu/upstream-canada/iss
 - **Sound:** the music and river sounds are made in code, with no recordings. The sound button turns them off.
 - **Privacy:** no accounts, tracking or adverts. Fonts and graphics come from the site itself.
 
-It has not yet been tested with a screen reader or on a wide range of phones.
+The whole trip was played through on a simulated iPhone and a simulated Android phone. It has not yet been tested with a screen reader or on a wide range of real phones.
 
 ## Run it yourself
 
@@ -141,3 +141,9 @@ It is built with [three.js](https://threejs.org/) and [Vite](https://vite.dev/).
 ## Publishing
 
 Every push to `main` runs the tests, builds the site and publishes it with GitHub Pages. If a check fails, the live site stays as it was.
+
+## Licence
+
+- **Code:** [MIT](LICENSE).
+- **Text and pictures:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and change them, also commercially, if you credit "Upstream by Mathreyu", link to this page and say what you changed.
+- **Not covered:** the sources the facts link to, and short quotes from them, belong to their publishers. The fonts and three.js keep [their own licences](public/licences.txt).

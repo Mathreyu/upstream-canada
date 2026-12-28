@@ -1,5 +1,6 @@
 /** Materials, sky, water and the drawing steps. Everything here is shared by all reaches. */
 import * as THREE from 'three';
+import { makePace } from './pace.js';
 export { THREE };
 export const clock = { value: 0 };
 /** Phones get a lighter version from the start. ?lite and ?full force one or the other for testing. */
@@ -85,7 +86,6 @@ export function makeSky(k) {
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
-    depthTest: false,
     uniforms: {
       time: clock,
       a: C(k.sky[0]),
@@ -101,7 +101,7 @@ export function makeSky(k) {
       disc: { value: k.disc },
       hills: { value: k.hills ?? 1 },
     },
-    vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);}',
+    vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=(projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.)).xyww;}',
     fragmentShader: `varying vec3 p;uniform vec3 a,b,c,k,cl,cs,rg,sun;uniform float time,night,cover,disc,hills;${N2}
     float den(vec2 q){return fbm(q)+.28*fbm(q*3.7+4.);}
     void main(){vec3 d=normalize(p);float h=d.y,az=atan(d.x,-d.z);
@@ -123,12 +123,14 @@ export function makeSky(k) {
       o=mix(o,c,smoothstep(.025,-.02,h));gl_FragColor=vec4(o,1.);}`,
   });
   const s = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 20), m);
-  s.renderOrder = -9;
+  s.name = 'sky';
+  s.renderOrder = 9; // last, behind everything: the sky costs the most to draw, so only the part you can see is worked out
   s.frustumCulled = false;
   return s;
 }
 
-export function makeWater(geo, k) {
+/** geos: the river in pieces, so the ones out of view are skipped. */
+export function makeWater(geos, k) {
   const C = (c) => ({ value: new THREE.Color(c) });
   const uniforms = {
     time: clock,
@@ -145,9 +147,7 @@ export function makeWater(geo, k) {
     fogC: C(k.fog),
     glit: { value: k.snow ? 0.7 : 1.5 },
   };
-  const m = new THREE.Mesh(
-    geo,
-    new THREE.ShaderMaterial({
+  const mat = new THREE.ShaderMaterial({
       uniforms,
       vertexShader:
         'attribute float aD;varying float d;varying vec3 w;varying vec4 r;uniform mat4 tm;void main(){d=aD;w=position;r=tm*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
@@ -165,9 +165,13 @@ export function makeWater(geo, k) {
       float wk=smoothstep(.24,.0,abs(arm+(n2(p*1.7)-.5)*.5)-.015*q.y)*trail*smoothstep(.36+q.y*.03,.5+q.y*.03,n2(p*vec2(4.2,2.6)+time*.5));wk=max(wk,step(abs(q.x),.42)*smoothstep(7.,1.4,q.y)*step(1.6,q.y)*step(.6,n2(p*4.+vec2(0.,time*2.))));
       c=mix(c,mix(vec3(1.),low,.25),max(foam*.62,wk*boat.w*.55));c=mix(c,fogC,smoothstep(${FOG[0]}.,${FOG[1]}.,l));gl_FragColor=vec4(c,1.);}`,
     }),
-  );
-  m.frustumCulled = false;
-  return m;
+    group = new THREE.Group();
+  for (const geo of geos) {
+    const m = new THREE.Mesh(geo, mat);
+    m.renderOrder = 8; // after the land and the boats that cover it
+    group.add(m);
+  }
+  return { group, uniforms };
 }
 
 /* ---------- drawing: mirror, scene, glow and light shafts, then the finished pixels ---------- */
@@ -235,9 +239,10 @@ export function makeView(canvas) {
     cw = 4,
     ch = 4,
     level = 0,
-    slow = 0,
     tick = 0,
     seen = null;
+  const pace = makePace(),
+    kept = new Set();
   const sp = new THREE.Vector3(),
     bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
   const apply = () => {
@@ -269,14 +274,17 @@ export function makeView(canvas) {
     },
     /** Steps the detail down on devices that cannot keep up. */
     watch(ms) {
-      slow = ms > 27 && ms < 300 ? slow + 1 : Math.max(0, slow - 0.6);
-      if (slow > 40 && level < 3) {
-        level++;
-        slow = 0;
-        quality.plants = [1, 0.6, 0.35, 0.15][level];
-        apply();
-        return true;
-      }
+      const to = pace.feed(ms);
+      if (to === level) return;
+      level = to;
+      quality.plants = [1, 0.6, 0.35, 0.15][level];
+      apply();
+    },
+    /** True when a material holds a drawing program no other kept material has. It is then not thrown away with its stretch, so the next stop does not have to build the program again. */
+    keep(m) {
+      const fresh = [...(gl.properties.get(m).programs?.keys() ?? [])].filter((k) => !kept.has(k));
+      fresh.forEach((k) => kept.add(k));
+      return fresh.length > 0;
     },
     /** lift and slide: how far up and to the left the picture moves to make room for a card, as shares of the screen. */
     draw(R, lift, aim, slide = 0) {
