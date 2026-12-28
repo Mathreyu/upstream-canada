@@ -11,10 +11,10 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 ## What you do
 
 - **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop.
-- **Guess.** 27 of the 48 stops ask you a question before they show the answer.
+- **Guess.** 30 of the 52 stops ask you a question before they show the answer.
 - **Read the catch.** Every fact comes with its figure, its sources, and what the figure does not tell you.
-- **Collect stickers.** There are 18 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
-- **Or just read.** A text version holds the same 71 facts, with no graphics.
+- **Collect stickers.** There are 19 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
+- **Or just read.** A text version holds the same 77 facts, with no graphics.
 
 ## The eight chapters
 
@@ -31,9 +31,9 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 
 ## The fact sheet in short
 
-**This part gives away some answers.** The trip shows 71 facts. All of them, with their catches and sources, are in [FACT-SHEET.md](FACT-SHEET.md).
+**This part gives away some answers.** The trip shows 77 facts. All of them, with their catches and sources, are in [FACT-SHEET.md](FACT-SHEET.md).
 
-Here are three from each chapter.
+Here are a few from each chapter.
 
 **1. Before the name** (6 facts)
 - In a word list from Jacques Cartier's voyage of 1535, "Canada" is the local word for a town.
@@ -65,33 +65,36 @@ Here are three from each chapter.
 - First Nations people with Indian status could not all vote in federal elections until 1960.
 - Canadian troops freed much of the Netherlands in 1944 and 1945.
 
-**7. Rewriting the rules** (8 facts)
+**7. Rewriting the rules** (11 facts)
 - Doctors in Saskatchewan went on strike against public insurance in 1962.
 - From 1967, Canada scored immigrants on things like education and skills, instead of where they came from.
+- In 1980, a federal energy program added taxes on oil and gas, and Alberta's oil was sold to the rest of Canada at a discount. Alberta's premier answered by cutting oil production.
 - In 1995, Quebec voted No to sovereignty by 54,288 votes.
+- In 2025, 83.1 in every 100 mothers of young children in Quebec had a job, against 73.0 in the rest of Canada.
 
-**8. Still being argued** (12 facts)
+**8. Still being argued** (15 facts)
 - In 2021, 23 in every 100 people in Canada were immigrants.
 - In 2025, $71.50 of every $100 of goods Canada exported went to the United States.
+- In 2025, the federal government raised about $14,900 per person in Alberta and spent about $10,800 per person there.
 - In October 2026, 74.9 in every 100 valid votes in Alberta were for staying a province of Canada.
 
 ### How the facts were checked
 
 | How | Facts |
 |---|---|
-| Worked out again from the published data | 12 |
-| Read in the full paper or report | 6 |
-| Read on the source page or in the abstract, not the full paper | 53 |
+| Worked out again from the published data | 14 |
+| Read in the full paper or report | 7 |
+| Read on the source page or in the abstract, not the full paper | 56 |
 
-Of the 71, 60 are measured or recorded and 11 are estimates. The trip labels the estimates. By the project's own labels, 16 facts show something getting better, 19 show something getting worse, and 36 are neither.
+Of the 77, 66 are measured or recorded and 11 are estimates. The trip labels the estimates. By the project's own labels, 16 facts show something getting better, 19 show something getting worse, and 42 are neither.
 
 Four more facts were seen only in search results. The fact sheet lists them, and the trip does not show them.
 
 ### What to be careful about
 
-- Choosing 71 facts from 500 years leaves a lot out. Someone else would choose differently.
+- Choosing 77 facts from 500 years leaves a lot out. Someone else would choose differently.
 - Many early figures were written down by colonists and missionaries. The catches say so.
-- The pictures are drawings, not records. They rest on sources where some were found. Clothes, weather and small details are often guesses. The river city in chapter 8 is invented.
+- The pictures are drawings, not records. They rest on sources where some were found. Clothes, weather and small details are often guesses. The Quebec town of 1997 in chapter 7 and the river city in chapter 8 are invented.
 - Chapter 8 was written in December 2026 and will go out of date.
 
 Found a mistake? [Open an issue](https://github.com/Mathreyu/upstream-canada/issues) with the fact and a source.

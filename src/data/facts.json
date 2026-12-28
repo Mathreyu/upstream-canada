@@ -1329,6 +1329,31 @@
     "checked": "2026-12-26"
   },
   {
+    "id": "expo-67",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "In 1967, Montreal held a world's fair, Expo 67. It counted more than 50 million paid admissions in six months. Canada had about 20 million people.",
+    "value": "More than 50 million paid admissions",
+    "year": "1967",
+    "region": "Montreal, Quebec",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "Admissions count visits, not people. The fair cost Canada, Quebec and Montreal $283 million. In one pavilion, First Nations artists showed problems that Indigenous peoples faced, which shocked some visitors.",
+    "evidence": "Encyclopedia article: 28 April to 27 October 1967, over 50 million paid admissions, $283 million, Indians of Canada Pavilion. Population: table 17-10-0009, 20.5 million in the last quarter of 1967",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "The Canadian Encyclopedia: Expo 67",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/expo-67"
+      },
+      {
+        "name": "Statistics Canada, Table 17-10-0009",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901"
+      }
+    ],
+    "checked": "2026-12-27"
+  },
+  {
     "id": "october-crisis-1970",
     "chapter": 7,
     "role": "stop",
@@ -1409,6 +1434,35 @@
     "checked": "2026-12-26"
   },
   {
+    "id": "energy-program-1980",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "In October 1980, Ottawa started the National Energy Program. It added federal taxes on oil and gas, and Alberta's oil was sold to the rest of Canada at a discount. Alberta's premier answered by cutting oil production to about 85 per cent of capacity.",
+    "value": "About 85 per cent of capacity",
+    "year": "1980",
+    "region": "Alberta",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "The program ended in 1985. Economist Robert Mansell estimates that it took about $100 billion out of Alberta. High interest rates and household debt also hurt Alberta in those years.",
+    "evidence": "CBC feature, 2020: the taxes, the discount, 85 per cent, the $100 billion estimate, interest rates and debt. Trudeau biography: a price below the world price, in the 1980 budget. Alberta history site: the production cut, and the end in June 1985",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "CBC: Lougheed, Trudeau and the notorious NEP",
+        "url": "https://newsinteractives.cbc.ca/longform/notorious-nep"
+      },
+      {
+        "name": "Dictionary of Canadian Biography: Pierre Elliott Trudeau",
+        "url": "https://www.biographi.ca/en/bio/trudeau_pierre_elliott_22E.html"
+      },
+      {
+        "name": "Alberta's Energy Heritage: National Energy Program",
+        "url": "https://history.alberta.ca/EnergyHeritage/gas/transformation/west-vs-east/nep.aspx"
+      }
+    ],
+    "checked": "2026-12-27"
+  },
+  {
     "id": "charter-1982",
     "chapter": 7,
     "role": "stop",
@@ -1461,6 +1515,36 @@
       }
     ],
     "checked": "2026-12-26"
+  },
+  {
+    "id": "quebec-child-care",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "In 1997, Quebec began to offer low-cost child care to all families, starting with 4-year-olds. That year, 60.5 in every 100 mothers of children under 6 had a job, against 63.8 in the rest of Canada. In 2025 it was 83.1, against 73.0.",
+    "value": "60.5 to 83.1 in 100",
+    "year": "1997 to 2025",
+    "region": "Quebec and the rest of Canada",
+    "basis": "measured",
+    "direction": "neutral",
+    "between": "Quebec passed the rest of Canada in 2000 and has stayed ahead every year since.",
+    "catch": "These are women aged 25 to 54. The figures do not show how much of the change came from child care. A 2008 study found that it did help mothers to work, but that children did worse on measures from aggression to illness.",
+    "evidence": "Table 14-10-0396: employment divided by population, women 25 to 54, youngest child 0 to 5 years. The rest of Canada is Canada minus Quebec. MIT News for the 1997 start; the abstract of the 2008 study for its findings",
+    "checkedBy": "data",
+    "sources": [
+      {
+        "name": "Statistics Canada, Table 14-10-0396",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410039601"
+      },
+      {
+        "name": "MIT News, 2008",
+        "url": "https://news.mit.edu/2008/econ-childcare-0502"
+      },
+      {
+        "name": "Baker, Gruber and Milligan 2008, Journal of Political Economy (abstract)",
+        "url": "https://ideas.repec.org/a/ucp/jpolec/v116y2008i4p709-745.html"
+      }
+    ],
+    "checked": "2026-12-27"
   },
   {
     "id": "population-2026",
@@ -1719,6 +1803,85 @@
       }
     ],
     "checked": "2026-12-26"
+  },
+  {
+    "id": "alberta-federal-money",
+    "chapter": 8,
+    "role": "stop",
+    "claim": "In 2025, the federal government raised about $14,900 per person in Alberta and spent about $10,800 per person there. In no other province did it raise that much more than it spent.",
+    "value": "About $14,900 raised and $10,800 spent per person",
+    "year": "2025",
+    "region": "Alberta",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "Ontario and British Columbia also paid in more than they got back. Average incomes in Alberta are the highest of the four largest provinces. In 2020, the first year of COVID-19, Ottawa spent $16.9 billion more in Alberta than it raised there.",
+    "evidence": "Table 36-10-0450, federal general government: revenue $74,696 million, expenditure $54,152 million; 2020: $16,856 million more spent. Divided by 5,024,631 people (17-10-0005). Average income 2024 (11-10-0239): Alberta $66,100, British Columbia $63,300, Ontario $63,200, Quebec $58,700",
+    "checkedBy": "data",
+    "sources": [
+      {
+        "name": "Statistics Canada, Table 36-10-0450",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610045001"
+      },
+      {
+        "name": "Statistics Canada, Table 17-10-0005",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501"
+      },
+      {
+        "name": "Statistics Canada, Table 11-10-0239",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110023901"
+      }
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "alberta-petition-2026",
+    "chapter": 8,
+    "role": "stop",
+    "claim": "In 2026, 222,597 confirmed signatures backed a petition for a vote on Alberta's independence. It needed 177,732. In May, a court had struck the petition down because First Nations were not consulted. Premier Danielle Smith then put a different question on the ballot.",
+    "value": "222,597 confirmed signatures",
+    "year": "2026",
+    "region": "Alberta",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "Smith said that she would vote to stay in Canada. A petition to stay in Canada had more than 400,000 signatures. Treaty 6 First Nations said that any vote on separation breaks their treaty.",
+    "evidence": "Elections Alberta, 24 July 2026: 222,597 verified signatures by a sampling method at 95 per cent confidence, counted after an appeal court order. CP24, 21 May 2026: the ruling, the new question, how Smith would vote, the other petition, the Treaty 6 statement",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "Elections Alberta, petition results",
+        "url": "https://www.elections.ab.ca/resources/media/news-releases/ci-results-announced-sylvestre/"
+      },
+      {
+        "name": "CP24, 21 May 2026",
+        "url": "https://www.cp24.com/news/canada/2026/05/22/alberta-government-adds-separation-related-question-to-fall-referendum/"
+      }
+    ],
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "alberta-reasons-2026",
+    "chapter": 8,
+    "role": "stop",
+    "claim": "In August 2026, a poll asked Albertans who would vote to leave Canada what mattered more to them. 59 per cent said becoming a separate country. 41 per cent said sending a message to Ottawa.",
+    "value": "59 and 41 per cent",
+    "year": "2026",
+    "region": "Alberta",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "The poll offered only these two answers. In a June poll with other choices, 61 per cent said Alberta's future would be better outside Canada, and 39 per cent said Alberta had been mistreated in the past.",
+    "evidence": "Angus Reid Institute, 10 to 13 August 2026, 1,017 Albertans online, page 6. Ipsos for Global News, 28 May to 1 June 2026, 600 Albertans online",
+    "checkedBy": "full",
+    "sources": [
+      {
+        "name": "Angus Reid Institute, August 2026",
+        "url": "https://angusreid.org/wp-content/uploads/2026/08/2026.08.14_AB_Referendums_part_1.pdf"
+      },
+      {
+        "name": "Ipsos, June 2026",
+        "url": "https://www.ipsos.com/en-ca/limited-and-declining-support-separation-alberta"
+      }
+    ],
+    "checked": "2026-12-27"
   },
   {
     "id": "alberta-vote-2026",

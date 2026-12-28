@@ -373,6 +373,12 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **Checked:** page, 2026-12-26 (Biography of Jean Lesage; encyclopedia article on the Quiet Revolution)
 - **Sources:** [Dictionary of Canadian Biography: Jean Lesage](https://www.biographi.ca/en/bio/lesage_jean_20E.html); [The Canadian Encyclopedia: Quiet Revolution](https://www.thecanadianencyclopedia.ca/en/article/quiet-revolution)
 
+### In 1967, Montreal held a world's fair, Expo 67. It counted more than 50 million paid admissions in six months. Canada had about 20 million people.
+- **Figure:** More than 50 million paid admissions (1967; Montreal, Quebec)
+- **The catch:** Admissions count visits, not people. The fair cost Canada, Quebec and Montreal $283 million. In one pavilion, First Nations artists showed problems that Indigenous peoples faced, which shocked some visitors.
+- **Checked:** page, 2026-12-27 (Encyclopedia article: 28 April to 27 October 1967, over 50 million paid admissions, $283 million, Indians of Canada Pavilion. Population: table 17-10-0009, 20.5 million in the last quarter of 1967)
+- **Sources:** [The Canadian Encyclopedia: Expo 67](https://www.thecanadianencyclopedia.ca/en/article/expo-67); [Statistics Canada, Table 17-10-0009](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901)
+
 ### In October 1970, a group that wanted Quebec independence kidnapped two men and killed one, minister Pierre Laporte. Ottawa used wartime powers, and police arrested more than 250 people within 48 hours.
 - **Figure:** More than 250 arrests (1970; Quebec)
 - **The catch:** Polls showed a clear majority supported the special powers. A biography of the prime minister, Pierre Trudeau, says many innocent people were arrested.
@@ -392,6 +398,12 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **Checked:** page, 2026-12-26 (University of British Columbia pages on the Calder case and Aboriginal title)
 - **Sources:** [Indigenous Foundations, University of British Columbia](https://indigenousfoundations.arts.ubc.ca/calder_case/); [Indigenous Foundations, Aboriginal title](https://indigenousfoundations.arts.ubc.ca/aboriginal_title/)
 
+### In October 1980, Ottawa started the National Energy Program. It added federal taxes on oil and gas, and Alberta's oil was sold to the rest of Canada at a discount. Alberta's premier answered by cutting oil production to about 85 per cent of capacity.
+- **Figure:** About 85 per cent of capacity (1980; Alberta)
+- **The catch:** The program ended in 1985. Economist Robert Mansell estimates that it took about $100 billion out of Alberta. High interest rates and household debt also hurt Alberta in those years.
+- **Checked:** page, 2026-12-27 (CBC feature, 2020: the taxes, the discount, 85 per cent, the $100 billion estimate, interest rates and debt. Trudeau biography: a price below the world price, in the 1980 budget. Alberta history site: the production cut, and the end in June 1985)
+- **Sources:** [CBC: Lougheed, Trudeau and the notorious NEP](https://newsinteractives.cbc.ca/longform/notorious-nep); [Dictionary of Canadian Biography: Pierre Elliott Trudeau](https://www.biographi.ca/en/bio/trudeau_pierre_elliott_22E.html); [Alberta's Energy Heritage: National Energy Program](https://history.alberta.ca/EnergyHeritage/gas/transformation/west-vs-east/nep.aspx)
+
 ### In 1982, the constitution gained a Charter of Rights and Freedoms. It also recognized "existing aboriginal and treaty rights". Ottawa and nine provinces agreed to the deal, and Quebec did not.
 - **Figure:** 9 of 10 provinces (1982; Canada)
 - **The catch:** Governments can set aside some Charter rights for up to five years at a time, by using the "notwithstanding" clause. Provinces had asked for that clause. The 1982 constitution applies in Quebec even though its government did not agree.
@@ -403,6 +415,13 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **The catch:** The question also mentioned an offer of partnership with Canada. After the vote, people argued over the 86,501 rejected ballots. In an earlier vote in 1980, No had 59.56 per cent.
 - **Checked:** page, 2026-12-26 (Official results pages for 1995 and 1980)
 - **Sources:** [Élections Québec, 1995](https://www.electionsquebec.qc.ca/en/results-and-statistics/1995-referendum-on-quebecs-accession-to-sovereignty/); [Élections Québec, 1980](https://www.electionsquebec.qc.ca/en/results-and-statistics/referendum-on-the-1980-sovereignty-association-proposal-for-quebec/); [The Canadian Encyclopedia: Quebec Referendum (1995)](https://www.thecanadianencyclopedia.ca/en/article/quebec-referendum-1995)
+
+### In 1997, Quebec began to offer low-cost child care to all families, starting with 4-year-olds. That year, 60.5 in every 100 mothers of children under 6 had a job, against 63.8 in the rest of Canada. In 2025 it was 83.1, against 73.0.
+- **Figure:** 60.5 to 83.1 in 100 (1997 to 2025; Quebec and the rest of Canada)
+- **The catch:** These are women aged 25 to 54. The figures do not show how much of the change came from child care. A 2008 study found that it did help mothers to work, but that children did worse on measures from aggression to illness.
+- **In between:** Quebec passed the rest of Canada in 2000 and has stayed ahead every year since.
+- **Checked:** data, 2026-12-27 (Table 14-10-0396: employment divided by population, women 25 to 54, youngest child 0 to 5 years. The rest of Canada is Canada minus Quebec. MIT News for the 1997 start; the abstract of the 2008 study for its findings)
+- **Sources:** [Statistics Canada, Table 14-10-0396](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410039601); [MIT News, 2008](https://news.mit.edu/2008/econ-childcare-0502); [Baker, Gruber and Milligan 2008, Journal of Political Economy (abstract)](https://ideas.repec.org/a/ucp/jpolec/v116y2008i4p709-745.html)
 
 ## Chapter 8: Still being argued
 
@@ -477,6 +496,24 @@ Generated from `src/data/facts.json`. Edit that file, then run `npm run facts`.
 - **The catch:** Quebec had used the "notwithstanding" clause to protect the law. Supporters say it keeps the state neutral on religion. Opponents say it shuts out religious minorities. The court also said judges can still declare that such a law goes against Charter rights.
 - **Checked:** page, 2026-12-26 (News report of 27 November 2026 and legal commentary)
 - **Sources:** [CBC News](https://www.cbc.ca/news/canada/montreal/livestory/quebec-bill-21-supreme-court-of-canada-ruling-9.7434446); [Policy Magazine](https://www.policymagazine.ca/the-major-takeaways-from-novembers-quebec-court-rulings/)
+
+### In 2025, the federal government raised about $14,900 per person in Alberta and spent about $10,800 per person there. In no other province did it raise that much more than it spent.
+- **Figure:** About $14,900 raised and $10,800 spent per person (2025; Alberta)
+- **The catch:** Ontario and British Columbia also paid in more than they got back. Average incomes in Alberta are the highest of the four largest provinces. In 2020, the first year of COVID-19, Ottawa spent $16.9 billion more in Alberta than it raised there.
+- **Checked:** data, 2026-12-27 (Table 36-10-0450, federal general government: revenue $74,696 million, expenditure $54,152 million; 2020: $16,856 million more spent. Divided by 5,024,631 people (17-10-0005). Average income 2024 (11-10-0239): Alberta $66,100, British Columbia $63,300, Ontario $63,200, Quebec $58,700)
+- **Sources:** [Statistics Canada, Table 36-10-0450](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610045001); [Statistics Canada, Table 17-10-0005](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000501); [Statistics Canada, Table 11-10-0239](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110023901)
+
+### In 2026, 222,597 confirmed signatures backed a petition for a vote on Alberta's independence. It needed 177,732. In May, a court had struck the petition down because First Nations were not consulted. Premier Danielle Smith then put a different question on the ballot.
+- **Figure:** 222,597 confirmed signatures (2026; Alberta)
+- **The catch:** Smith said that she would vote to stay in Canada. A petition to stay in Canada had more than 400,000 signatures. Treaty 6 First Nations said that any vote on separation breaks their treaty.
+- **Checked:** page, 2026-12-27 (Elections Alberta, 24 July 2026: 222,597 verified signatures by a sampling method at 95 per cent confidence, counted after an appeal court order. CP24, 21 May 2026: the ruling, the new question, how Smith would vote, the other petition, the Treaty 6 statement)
+- **Sources:** [Elections Alberta, petition results](https://www.elections.ab.ca/resources/media/news-releases/ci-results-announced-sylvestre/); [CP24, 21 May 2026](https://www.cp24.com/news/canada/2026/05/22/alberta-government-adds-separation-related-question-to-fall-referendum/)
+
+### In August 2026, a poll asked Albertans who would vote to leave Canada what mattered more to them. 59 per cent said becoming a separate country. 41 per cent said sending a message to Ottawa.
+- **Figure:** 59 and 41 per cent (2026; Alberta)
+- **The catch:** The poll offered only these two answers. In a June poll with other choices, 61 per cent said Alberta's future would be better outside Canada, and 39 per cent said Alberta had been mistreated in the past.
+- **Checked:** full, 2026-12-27 (Angus Reid Institute, 10 to 13 August 2026, 1,017 Albertans online, page 6. Ipsos for Global News, 28 May to 1 June 2026, 600 Albertans online)
+- **Sources:** [Angus Reid Institute, August 2026](https://angusreid.org/wp-content/uploads/2026/08/2026.08.14_AB_Referendums_part_1.pdf); [Ipsos, June 2026](https://www.ipsos.com/en-ca/limited-and-declining-support-separation-alberta)
 
 ### On 19 October 2026, 74.9 in every 100 valid votes in Alberta were for staying a province of Canada. The other 25.1 were for starting the legal steps toward a binding vote on leaving.
 - **Figure:** 74.9 in 100 (1,556,316 votes) (2026; Alberta)

@@ -18,11 +18,11 @@ test('every fact of the chapter is at exactly one stop, in the order of the text
   const ids = STOPS.flatMap((s) => s.factIds);
   expect(ids).toEqual(PLACES.flatMap((p) => p.factIds));
   expect([...ids].sort()).toEqual(facts.filter((f) => f.chapter === 8 && f.role !== 'reserve').map((f) => f.id).sort());
-  expect(ids).toHaveLength(12);
+  expect(ids).toHaveLength(15);
   for (const s of STOPS) { expect(s.chapter).toBe(8); expect(s.factIds.length).toBeLessThanOrEqual(3); expect(Boolean(s.factIds[1])).toBe(Boolean(s.second)); expect(Boolean(s.factIds[2])).toBe(Boolean(s.third)); }
 });
-test('six stops, years never go back, and every name starts with c8-', () => {
-  expect(STOPS.map((s) => s.year)).toEqual([2021, 2023, 2025, 2025, 2026, 2026]);
+test('seven stops, years never go back, and every name starts with c8-', () => {
+  expect(STOPS.map((s) => s.year)).toEqual([2021, 2023, 2025, 2025, 2026, 2026, 2026]);
   for (const s of STOPS) { expect(s.reach).toMatch(/^c8-/); if (s.sticker) expect(s.sticker).toMatch(/^c8-/); }
 });
 test('the four approved guesses, and no other, each about the first fact of its stop', () => {
@@ -61,6 +61,7 @@ test('the chapter wording', () => {
     ['Windsor, on the Detroit River', undefined, undefined, undefined],
     ['Chilcotin country, British Columbia', 'Two court rulings about who holds title to land', 'Across Canada: drinking water on reserves', undefined],
     ['Iqaluit, on Frobisher Bay', 'In 1999, in the North', undefined, undefined],
+    ['Calgary, on the Bow River', 'In October 2026, Alberta held a vote. First, three facts from before it.', 'How the question came to a vote', 'A poll two months before the vote'],
     ['Edmonton, on the North Saskatchewan', undefined, 'In Quebec, two weeks before the Alberta vote', 'A court ruling on a Quebec law, November 2026'],
   ]);
   expect(PLACES.map((p) => [p.title, p.hint])).toEqual([
@@ -69,13 +70,14 @@ test('the chapter wording', () => {
     ['Trade with one neighbour', 'People disagree about how much Canada should rely on the United States.'],
     ['Land and water', 'Questions about land, and about water on reserves, are not settled.'],
     ['Nunavut', 'Inuit worked for a territory with its own assembly.'],
+    ['Alberta before the vote', 'People in Alberta disagree about whether the province gets a fair deal from Canada.'],
     ['Quebec, Alberta and Canada', 'Some people in Quebec and Alberta want more power for their province, or a country of their own.'],
   ]);
 });
 test('a line shown at a stop is also in the text version, which holds every fact and four questions', () => {
   const root = document.createElement('div'); renderFallback(root, facts, PLACES);
   for (const s of STOPS) if (s.line) expect(root.textContent).toContain(s.line);
-  expect(root.querySelectorAll('.fact')).toHaveLength(12); expect(root.querySelectorAll('.question')).toHaveLength(4);
+  expect(root.querySelectorAll('.fact')).toHaveLength(15); expect(root.querySelectorAll('.question')).toHaveLength(4);
 });
 test('no alarm words, and nothing that praises, blames or tells the reader what to do', () => {
   const all = JSON.stringify([STOPS, PLACES]);
