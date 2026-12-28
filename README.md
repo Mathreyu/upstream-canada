@@ -33,16 +33,47 @@ It is not a study guide for the citizenship test. It covers what people in Canad
 
 **This part gives away some answers.** The trip shows 71 facts. All of them, with their catches and sources, are in [FACT-SHEET.md](FACT-SHEET.md).
 
-| Chapter | Facts | Three of them |
-|---|---|---|
-| 1. Before the name | 6 | In a word list from Jacques Cartier's voyage of 1535, "Canada" is the local word for a town.<br>Historians estimate that 350,000 to 500,000 people lived here before lasting contact with Europeans.<br>In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit. |
-| 2. Newcomers and allies | 6 | A census of New France in 1666 listed 3,215 colonists.<br>In 1701, New France, the Haudenosaunee and more than 20 other nations agreed to peace at Montreal.<br>One historian found records of about 4,200 enslaved people in the St. Lawrence valley. |
-| 3. One Crown, two peoples, many nations | 5 | British officials forced about 10,000 Acadians from their homes between 1755 and 1763.<br>In 1763, a royal order reserved land that Indigenous nations had not given up or sold to the Crown.<br>The Quebec Act of 1774 let Catholics practise their religion freely. |
-| 4. Who gets to govern | 6 | Two uprisings in Lower Canada, in 1837 and 1838, left 325 people dead.<br>In March 1848, a government chosen by the elected majority took office.<br>In 1867, a British law joined three colonies into one country. |
-| 5. The West | 10 | Canada paid the Hudson's Bay Company £300,000 for its claim to Rupert's Land.<br>At least 150,000 First Nations, Métis and Inuit children went to residential schools. A national commission found records of 3,201 deaths.<br>The population of the three prairie provinces more than tripled between 1901 and 1911. |
-| 6. War, vote and hunger | 18 | About 620,000 people joined Canada's army in the First World War, and more than one million Canadians served full-time in the Second.<br>First Nations people with Indian status could not all vote in federal elections until 1960.<br>Canadian troops freed much of the Netherlands in 1944 and 1945. |
-| 7. Rewriting the rules | 8 | Doctors in Saskatchewan went on strike against public insurance in 1962.<br>From 1967, Canada scored immigrants on things like education and skills, instead of where they came from.<br>In 1995, Quebec voted No to sovereignty by 54,288 votes. |
-| 8. Still being argued | 12 | In 2021, 23 in every 100 people in Canada were immigrants.<br>In 2025, $71.50 of every $100 of goods Canada exported went to the United States.<br>In October 2026, 74.9 in every 100 valid votes in Alberta were for staying a province of Canada. |
+Here are three from each chapter.
+
+**1. Before the name** (6 facts)
+- In a word list from Jacques Cartier's voyage of 1535, "Canada" is the local word for a town.
+- Historians estimate that 350,000 to 500,000 people lived here before lasting contact with Europeans.
+- In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit.
+
+**2. Newcomers and allies** (6 facts)
+- A census of New France in 1666 listed 3,215 colonists.
+- In 1701, New France, the Haudenosaunee and more than 20 other nations agreed to peace at Montreal.
+- One historian found records of about 4,200 enslaved people in the St. Lawrence valley.
+
+**3. One Crown, two peoples, many nations** (5 facts)
+- British officials forced about 10,000 Acadians from their homes between 1755 and 1763.
+- In 1763, a royal order reserved land that Indigenous nations had not given up or sold to the Crown.
+- The Quebec Act of 1774 let Catholics practise their religion freely.
+
+**4. Who gets to govern** (6 facts)
+- Two uprisings in Lower Canada, in 1837 and 1838, left 325 people dead.
+- In March 1848, a government chosen by the elected majority took office.
+- In 1867, a British law joined three colonies into one country.
+
+**5. The West** (10 facts)
+- Canada paid the Hudson's Bay Company £300,000 for its claim to Rupert's Land.
+- At least 150,000 First Nations, Métis and Inuit children went to residential schools. A national commission found records of 3,201 deaths.
+- The population of the three prairie provinces more than tripled between 1901 and 1911.
+
+**6. War, vote and hunger** (18 facts)
+- About 620,000 people joined Canada's army in the First World War, and more than one million Canadians served full-time in the Second.
+- First Nations people with Indian status could not all vote in federal elections until 1960.
+- Canadian troops freed much of the Netherlands in 1944 and 1945.
+
+**7. Rewriting the rules** (8 facts)
+- Doctors in Saskatchewan went on strike against public insurance in 1962.
+- From 1967, Canada scored immigrants on things like education and skills, instead of where they came from.
+- In 1995, Quebec voted No to sovereignty by 54,288 votes.
+
+**8. Still being argued** (12 facts)
+- In 2021, 23 in every 100 people in Canada were immigrants.
+- In 2025, $71.50 of every $100 of goods Canada exported went to the United States.
+- In October 2026, 74.9 in every 100 valid votes in Alberta were for staying a province of Canada.
 
 ### How the facts were checked
 
