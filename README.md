@@ -10,7 +10,7 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 
 ## What you do
 
-- **Choose a trip.** The short trip has 14 stops from every chapter and takes about 12 minutes. The full trip has all 55 and takes about an hour. The address with `?short` at the end opens on that choice.
+- **Choose a trip.** The short trip has 15 stops from every chapter and takes about 13 minutes. The full trip has all 55 and takes about an hour. The address with `?short` at the end opens on that choice.
 - **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop. Something passes by on each stretch: a fox, a ferry, a kite.
 - **Guess.** 32 of the 55 stops ask you a question before they show the answer. At 15 of them you can answer by steering the canoe.
 - **Read the catch.** Every fact comes with its figure, its sources, and what the figure does not tell you.
@@ -107,7 +107,7 @@ Found a mistake? [Open an issue](https://github.com/Mathreyu/upstream-canada/iss
 - **Keyboard:** the whole trip works without a mouse: Tab, Enter, and the arrow keys for sliders.
 - **Reduced motion:** the trip follows your device's setting.
 - **Sound:** the music and river sounds are made in code, with no recordings. The sound button turns them off.
-- **Privacy:** no accounts, tracking or adverts. Fonts and graphics come from the site itself.
+- **Privacy:** no accounts, tracking or adverts. Your trip is saved only in your own browser. Fonts and graphics come from the site itself.
 
 The whole trip was played through on a simulated iPhone and a simulated Android phone. It has not yet been tested with a screen reader or on a wide range of real phones.
 

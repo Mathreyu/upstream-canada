@@ -29,7 +29,7 @@ export const arrival = () => [el('p', 'tag', 'Your canoe comes to rest.'), el('p
 /** things: what is in the suitcase, already drawn. */
 export const bagCard = (things, onNext) => card('bag', 'Your suitcase', ...things, button('go', 'Next', onNext));
 
-/** More rows than this are folded by chapter. */
+/** More rows than this are folded by chapter; fewer are folded as one list. */
 const OPEN = 10;
 export function recapCard(rows, onNext) {
   const line = (r) => {
@@ -39,8 +39,9 @@ export function recapCard(rows, onNext) {
   };
   const list = (part) => { const ul = el('ul', 'guesses'); ul.append(...part.map(line)); return ul; };
   const fold = (n) => { const part = rows.filter((r) => r.chapter === n), d = el('details'), s = el('summary'); s.append(el('span', '', `Chapter ${n}: ${STORY.chapters[n - 1].title}`), ' ', el('small', '', plural(part.length, 'question'))); d.append(s, list(part)); return d; };
+  const whole = () => { const d = el('details'); d.append(el('summary', '', `See ${plural(rows.length, 'question')} and answer${rows.length === 1 ? '' : 's'}`), list(rows)); return d; };
   const aside = rows.filter((r) => r.you !== null && !r.counted).map((r) => r.year);
-  return card('recap', sum(rows), ...(rows.length > OPEN ? [...new Set(rows.map((r) => r.chapter))].map(fold) : [list(rows)]), ...(aside.length ? [el('p', 'small', `The guess${aside.length > 1 ? 'es' : ''} in ${aside.join(' and ')} ${aside.length > 1 ? 'are' : 'is'} listed but not counted.`)] : []), button('go', 'Next', onNext));
+  return card('recap', sum(rows), ...(rows.length > OPEN ? [...new Set(rows.map((r) => r.chapter))].map(fold) : [whole()]), ...(aside.length ? [el('p', 'small', `The guess${aside.length > 1 ? 'es' : ''} in ${aside.join(' and ')} ${aside.length > 1 ? 'are' : 'is'} listed but not counted.`)] : []), button('go', 'Next', onNext));
 }
 
 /** Practical pages, each with one plain line. */

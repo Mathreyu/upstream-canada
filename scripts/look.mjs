@@ -111,7 +111,7 @@ try {
   if (mode === 'title') {
     const saved = { version: 2, route: 'short', reach: 'c4-1867', ended: false, stickers: [], tiles: {}, guesses: {} };
     const FIT = "(() => { const all = [...document.querySelectorAll('#title > *, #title button')].filter((e) => e.checkVisibility()).map((e) => [e.id || e.className || e.tagName, e.getBoundingClientRect()]), out = all.filter(([, b]) => b.top < -1 || b.bottom > innerHeight + 1 || b.left < -1 || b.right > innerWidth + 1).map(([n]) => n); return { off: out, buttons: [...document.querySelectorAll('#title button')].filter((e) => e.checkVisibility()).map((e) => `${e.innerText.replace(/\\n/g, ' / ')} (${Math.round(e.getBoundingClientRect().height)})`) }; })()";
-    for (const [w, h] of sizes) for (const [name, s] of [['first', null], ['saved', saved], ['ended', { ...saved, reach: 'c8-chilcotin', ended: true }]]) {
+    for (const [w, h] of sizes) for (const [name, s] of [['first', null], ['saved', saved], ['ended', { ...saved, reach: 'c8-edmonton', ended: true }]]) {
       await open(w, h, '', s); await wait(500); report.push({ size: `${w}x${h}`, name, ...(await js(FIT)), focus: await js('document.activeElement?.id'), file: await shot(`title-${w}x${h}-${name}`) });
       if (name === 'saved') { await js("document.querySelector('#other').click()"); await wait(200); report.push({ size: `${w}x${h}`, name: 'again', ...(await js(FIT)), focus: await js('document.activeElement?.id'), file: await shot(`title-${w}x${h}-again`) }); }
     }
@@ -119,7 +119,7 @@ try {
   if (mode === 'ending') for (const [w, h] of sizes) {
     const asked = STOPS.filter((s) => s.guess), n = { many: asked.length, few: 5, none: 0 }[opt.guesses ?? 'many'], some = asked.slice(0, n), full = opt.trip !== 'short', found = n ? STOPS.filter((s) => s.sticker).slice(0, full ? 14 : 2) : [];
     const guess = ({ guess: g }, i) => (i % 5 === 4 ? null : g.options ? g.options[(g.right + (i % 3 ? 0 : 1)) % 3] : i % 2 ? g.answer : g.start);
-    await open(w, h, '', { version: 2, route: full ? 'full' : 'short', ended: true, reach: full ? STOPS.at(-1).reach : 'c8-chilcotin', stickers: found.map((s) => s.reach), tiles: n ? { 1535: ['Coda', 'Azista', 'Canisa'] } : {}, guesses: Object.fromEntries(some.map((s, i) => [s.reach, guess(s, i)])) });
+    await open(w, h, '', { version: 2, route: full ? 'full' : 'short', ended: true, reach: full ? STOPS.at(-1).reach : 'c8-edmonton', stickers: found.map((s) => s.reach), tiles: n ? { 1535: ['Coda', 'Azista', 'Canisa'] } : {}, guesses: Object.fromEntries(some.map((s, i) => [s.reach, guess(s, i)])) });
     const tag = `end-${opt.guesses ?? 'many'}-${full ? 'full' : 'short'}-${w}x${h}`; await js("document.querySelector('#start').click()"); await until("['arrive', 'stop'].includes(document.body.dataset.phase)", 'the last river');
     if (!opt.calm) { await wait(2500); report.push({ size: `${w}x${h}`, phase: 'arrive', ...(await js(G)), file: await shot(`${tag}-0arrive`) }); await wait(4300); await shot(`${tag}-0rest`); }
     await until("!document.querySelector('#talk').hidden", 'the suitcase'); await wait(opt.calm ? 300 : 2400);

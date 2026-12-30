@@ -64,6 +64,7 @@ test('a saved trip is carried on, on its own route, and the choice comes back wi
   expect([shown(start), shown(other), shown(back)]).toEqual(['Continue from 1867 Short trip', 'Start again', null]); start.click(); expect(on).toEqual([{}]);
   other.click(); expect([shown(start), shown(other), shown(back)]).toEqual([`Short trip ${lengthOf('short', STOPS)}`, `Full trip ${lengthOf('full', STOPS)}`, 'Continue from 1867']); expect(on).toHaveLength(1); back.click(); expect(on[1]).toEqual({});
   showTitle({ saved: { reach: 'c4-1867', route: 'full' }, ready: true }); expect(shown(start)).toBe('Continue from 1867 Full trip');
-  showTitle({ saved: { reach: 'c8-chilcotin', route: 'short', ended: true }, ready: true }); expect(shown(start)).toBe('Back to the end of your trip Short trip');
+  showTitle({ saved: { reach: 'c8-edmonton', route: 'short', ended: true }, ready: true }); expect(shown(start)).toBe('Back to the end of your trip Short trip');
   showTitle({ saved: { reach: 'c4-1867', route: 'full' }, ready: true, choose: true }); expect([shown(start), shown(back)]).toEqual([`Short trip ${lengthOf('short', STOPS)}`, 'Continue from 1867']); // the address ?short
+  expect(text(back.previousElementSibling)).toMatch(/^A new trip empties your suitcase\./);
 });

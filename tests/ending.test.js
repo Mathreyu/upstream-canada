@@ -33,10 +33,10 @@ test('the count is plain and gives no praise, score or rank', () => {
   expect(say({ 1535: null, 1701: null })).toBe('The questions you saw, with their answers'); expect(say({ 1639: 32 })).toBe('The questions you saw, with their answers');
   for (const g of [all((x) => x.right ?? x.answer), all(() => null), all((x) => (x.options ? 0 : x.max))]) expect(text(recapCard(recap(g, STOPS), nop))).not.toMatch(/\b(score|points? out|grade|rank|well done|great job|excellent|perfect|congratulations|sorry|wrong|failed|missed)\b/i);
 });
-test('a long list is folded by chapter, a short one is open', () => {
+test('a long list is folded by chapter, a short one as one list', () => {
   const long = recapCard(recap(all(() => null), STOPS), nop), folds = [...long.querySelectorAll('details')]; expect(folds.map((d) => d.open)).toEqual(folds.map(() => false));
   expect(folds.map((d) => Number(text(d.querySelector('summary')).match(/Chapter (\d)/)[1]))).toEqual([...new Set(STOPS.filter((s) => s.guess).map((s) => s.chapter))]); expect(long.querySelectorAll('li')).toHaveLength(STOPS.filter((s) => s.guess).length);
-  const short = recapCard(rows({ 1535: 1, 1666: null }), nop); expect(short.querySelector('details')).toBeNull(); expect(short.querySelectorAll('li')).toHaveLength(2);
+  const short = recapCard(rows({ 1535: 1, 1666: null }), nop); expect(short.querySelectorAll('details')).toHaveLength(1); expect(text(short.querySelector('summary'))).toBe('See 2 questions and answers'); expect(short.querySelectorAll('li')).toHaveLength(2);
 });
 test('the suitcase opens with what is there, and an empty one is not scolded', () => {
   const things = document.createElement('p'); things.textContent = 'Things'; const on = vi.fn(), card = bagCard([things], on);
