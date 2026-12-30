@@ -29,7 +29,7 @@ export const STOPS = [
   { chapter: 7, reach: 'c7-1982', year: 1982, place: 'Ottawa, on the Ottawa River', factIds: ['charter-1982', 'two-languages'], second: 'English and French, from 1961 to 2021' },
   {
     chapter: 7, reach: 'c7-1988', year: 1988, place: 'The Welland Canal, Ontario', factIds: ['free-trade-1988'], sticker: 'c7-laker', stickerName: 'Lake ship',
-    guess: { question: 'Free trade means few or no taxes on goods that cross a border. In 1988, one large party wanted it with the United States, and it won the election. Of every 100 votes, how many did it get?', label: 'in every 100 votes', min: 0, max: 100, step: 1, start: 60, answer: 43, near: 4, better: 0 },
+    guess: { question: 'Free trade means few or no taxes on goods that cross a border. In 1988, the party that wanted it with the United States won. Of every 100 votes, how many did it get?', label: 'in every 100 votes', min: 0, max: 100, step: 1, start: 60, answer: 43, near: 4, measured: true, better: 0 },
   },
   {
     chapter: 7, reach: 'c7-1995', year: 1995, place: 'A village on the St. Lawrence, Quebec', factIds: ['quebec-referendum-1995'],

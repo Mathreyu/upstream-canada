@@ -63,7 +63,7 @@ test('chapter 7 keeps its wording', () => {
     ['Montreal, by the Lachine Canal', undefined, undefined, undefined], ['A Nisga’a village on the Nass River', undefined, undefined, undefined],
     ['Oil country, Alberta', 'In October 1980, Ottawa put new taxes on oil and gas, and Alberta’s oil was sold to the rest of Canada at a discount. What did Alberta’s premier do?', ['He raised the price of gas', 'He closed the border', 'He cut oil production'], undefined],
     ['Ottawa, on the Ottawa River', undefined, undefined, 'English and French, from 1961 to 2021'],
-    ['The Welland Canal, Ontario', 'Free trade means few or no taxes on goods that cross a border. In 1988, one large party wanted it with the United States, and it won the election. Of every 100 votes, how many did it get?', [0, 60, 100], undefined],
+    ['The Welland Canal, Ontario', 'Free trade means few or no taxes on goods that cross a border. In 1988, the party that wanted it with the United States won. Of every 100 votes, how many did it get?', [0, 60, 100], undefined],
     ['A village on the St. Lawrence, Quebec', 'On 30 October 1995, Quebec voted on becoming sovereign. How many votes separated Yes and No?', [0, 200000, 400000], undefined],
     ['A river town in Quebec', 'In 1997, about 60 in every 100 mothers of children under 6 in Quebec had a job. What was it in 2025?', [0, 60, 100], undefined],
   ]);
