@@ -5,8 +5,6 @@ import { STOPS, WORDS } from '../src/data/stops.js';
 import { PLACES } from '../src/places.js';
 import { STORY } from '../src/story.js';
 import { chapterStart, endCard, firstCard, guessCard, laterCard } from '../src/ui/stopCards.js';
-import { showTitle } from '../src/ui/title.js';
-import { readFileSync } from 'node:fs';
 import { drive, nextStep, safeDt } from '../src/journey/steps.js';
 
 const fact = (id) => facts.find((f) => f.id === id);
@@ -111,14 +109,6 @@ test('each chapter is introduced: the first on the way, the others at the end of
     expect(all.indexOf(STORY.chapters[n].intro)).toBeGreaterThan(-1); expect(all[all.indexOf(STORY.chapters[n].intro) + 1]).toBe(`${of(n + 1).length} more stops, from ${of(n + 1)[0].year} to ${of(n + 1).at(-1).year}.`);
   }
 });
-test('the title card says how long the trip is, and offers to carry on a saved one', () => {
-  document.body.innerHTML = readFileSync('index.html', 'utf8').split(/<body[^>]*>/)[1].split('<script')[0];
-  const start = document.querySelector('#start'), fresh = document.querySelector('#fresh');
-  showTitle({ saved: null, ready: false }); expect(text(document.querySelector('#length'))).toBe(`${STOPS.length} stops, about 45 minutes. You can stop and come back later.`); expect(STOPS).toHaveLength(52);
-  expect([start.disabled, text(start), fresh.hidden]).toEqual([true, 'Loading the river…', true]);
-  showTitle({ saved: null, ready: true }); expect([start.disabled, text(start), fresh.hidden]).toEqual([false, 'Get in the canoe', true]);
-  showTitle({ saved: 'c4-1867', ready: true }); expect([text(start), fresh.hidden, text(fresh)]).toEqual(['Carry on from 1867', false, 'Start from the beginning']);
-});
 test('hard stops have no guess, no sticker and nothing floating', () => {
   for (const id of ['wendat-epidemics', 'slavery-new-france']) { const s = STOPS.find((x) => x.factIds.includes(id)); expect([s.guess, s.sticker, s.floating]).toEqual([undefined, undefined, undefined]); expect(s.quiet).toBe(true); }
   const peace = STOPS.find((x) => x.year === 1701); expect([peace.sticker, peace.floating]).toEqual([undefined, undefined]);
@@ -138,7 +128,6 @@ test('the end card leads into the next chapter, or says it is not built', () => 
   expect(text(one)).toContain('End of chapter 1'); expect(text(one)).toContain(STORY.chapters[1].title); expect(text(one.querySelector('.go'))).toBe('Paddle on to 1640'); one.querySelector('.go').click(); expect(on).toHaveBeenCalledTimes(1);
   const two = endCard({ chapter: 2, stops: [], onNext: nop, onAgain: nop, onText: nop });
   expect(text(two)).toContain('End of chapter 2'); expect(text(two)).toContain(STORY.chapters[2].title); expect(text(two)).toMatch(/not built yet/);
-  const again = vi.fn(); const end = endCard({ chapter: 8, stops: [], onNext: nop, onAgain: nop, onStart: again, onText: nop }); expect(text(end)).toContain(STORY.quizClosing); end.querySelector('.go').click(); expect(again).toHaveBeenCalledTimes(1);
 });
 test('no trip text uses alarm wording', () => {
   const all = [JSON.stringify(STOPS), JSON.stringify(WORDS), text(endCard({ chapter: 2, stops: [], onNext: nop, onAgain: nop, onText: nop }))].join(' ');
@@ -158,8 +147,8 @@ test('the canoe reaches every stop by itself, whatever the visitor steers, and s
 test('with reduced motion the canoe is at the stop at once', () => { const b = boat(); expect(drive(b, { go: true, goal: 150, dir: 0, room: 8, side: 1, calm: true }, 0)).toBe(true); expect(b.s).toBe(150); });
 test('following the steps shows every card of every stop once, chapter by chapter', () => {
   let step = { phase: 'title', i: 0 }; const seen = [], ends = [];
-  for (let n = 0; n < 999 && ends.length < CHAPTERS.length; n++) { step = nextStep(step, STOPS); if (['guess', 'first', 'second', 'third'].includes(step.phase)) seen.push(`${STOPS[step.i].year} ${step.phase}`); if (step.phase === 'end') ends.push(STOPS[step.i].chapter); }
-  expect(ends).toEqual(CHAPTERS); expect(seen).toEqual(STOPS.flatMap((s) => [...(s.guess ? ['guess'] : []), ...['first', 'second', 'third'].slice(0, s.factIds.length)].map((p) => `${s.year} ${p}`)));
+  for (let n = 0; n < 999 && step.phase !== 'after'; n++) { step = nextStep(step, STOPS); if (['guess', 'first', 'second', 'third'].includes(step.phase)) seen.push(`${STOPS[step.i].year} ${step.phase}`); if (step.phase === 'end') ends.push(STOPS[step.i].chapter); }
+  expect(ends).toEqual(CHAPTERS.slice(0, -1)); expect(seen).toEqual(STOPS.flatMap((s) => [...(s.guess ? ['guess'] : []), ...['first', 'second', 'third'].slice(0, s.factIds.length)].map((p) => `${s.year} ${p}`)));
 });
 test('every floating word and sticker has a picture, and a tile picked up shows its word', async () => {
   await import('../src/journey/scenes.js'); const { ICON } = await import('../src/journey/kit.js'); const { wordAt } = await import('../src/journey/steps.js');

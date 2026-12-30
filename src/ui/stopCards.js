@@ -32,15 +32,16 @@ export function guessCard(stop, onDone, { steer = false } = {}) {
 }
 
 const low = (s) => s[0].toLowerCase() + s.slice(1);
+/** A slider's number with its unit. */
+export const amount = (g, n) => `${num(n)} ${n === 1 && g.one ? g.one : g.label}`;
 /** The guess and the answer, above the answer card. It never judges them, and it gives the answer first because the fact may headline another figure. */
 function said({ guess: g }, guess, basis) {
   if (!g) return '';
   if (g.options && guess === g.right) return `Yes: ${low(g.options[guess])}.`;
-  const amount = (n) => `${num(n)} ${n === 1 && g.one ? g.one : g.label}`;
-  const real = `${basis === 'estimate' ? 'The estimate' : 'The answer'}: ${g.options ? low(g.options[g.right]) : amount(g.answer)}.`;
+  const real = `${basis === 'estimate' ? 'The estimate' : 'The answer'}: ${g.options ? low(g.options[g.right]) : amount(g, g.answer)}.`;
   if (guess === null) return real;
   if (g.options) return `You guessed “${g.options[guess]}”. ${real}`;
-  return `${verdict(g, guess) === 'close' ? 'Close. ' : ''}You guessed ${amount(guess)}. ${real}`;
+  return `${verdict(g, guess) === 'close' ? 'Close. ' : ''}You guessed ${amount(g, guess)}. ${real}`;
 }
 function answer(tag, fact, button) {
   const card = factCard(fact); card.classList.add('card'); card.querySelector('.claim').tabIndex = -1;
@@ -56,13 +57,12 @@ export function firstCard(stop, guess, fact, onNext) {
 /** The second card (n = 1) or the third (n = 2). */
 export const laterCard = (stop, n, fact, onNext) => answer(n === 1 ? stop.second : stop.third, fact, go(stop.factIds[n + 1] ? 'Next' : onward(stop), onNext));
 
-/** The words that open chapter 1, which has no end card before it. */
-export function chapterStart() { const c = STORY.chapters[0]; return [el('p', 'tag', `Chapter ${c.n}: ${c.title}`), el('p', '', c.intro)]; }
+/** The words that open a chapter without an end card before it: chapter 1, and every chapter of the short trip. */
+export function chapterStart(n = 1) { const c = STORY.chapters[n - 1]; return [el('p', 'tag', `Chapter ${c.n}: ${c.title}`), el('p', '', c.intro)]; }
 
-/** stops: the stops of the next chapter, or none when it is not built. */
-export function endCard({ chapter, stops, onNext, onAgain, onStart, onText }) {
+/** Between two chapters. stops: the stops of the next chapter, or none when it is not built. The end of the whole trip is in ending.js. */
+export function endCard({ chapter, stops, onNext, onAgain, onText }) {
   const card = el('article', 'card end'), next = STORY.chapters[chapter]; const link = (text, fn) => { const b = el('button', 'link', text, { type: 'button' }); b.addEventListener('click', fn); return b; };
-  if (!next) { card.append(el('p', 'tag', 'The end of the trip'), heading(STORY.quizClosing), go('Start again from the first stop', onStart), link('Travel this chapter again', onAgain), link('Read it as text', onText)); return card; }
   card.append(el('p', 'tag', `End of chapter ${chapter}`), heading(`Next: ${next.title}`), el('p', '', next.intro));
   if (stops.length) card.append(el('p', '', `${stops.length} more stops, from ${stops[0].year} to ${stops.at(-1).year}.`), go(`Paddle on to ${stops[0].year}`, onNext), link('Travel this chapter again', onAgain), link('Read it as text', onText));
   else card.append(el('p', '', 'This chapter is not built yet. You can already read all of its facts as text.'), go('Read it as text', onText), link('Travel this chapter again', onAgain));

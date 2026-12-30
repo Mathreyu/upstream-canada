@@ -1,6 +1,7 @@
 import { factCard } from './factCard.js';
 import { guessFor } from '../data/guesses.js';
 import { STORY } from '../story.js';
+import { furtherList } from './ending.js';
 import { labelFor, mixParts, mixTitle } from './timeline.js';
 
 const el = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
@@ -27,6 +28,6 @@ export function renderFallback(root, facts, places, { stills = {}, notice = '' }
   const about = el('p', 'about', `Facts were last checked in ${when}.`);
   // the links appear once the project has a public address
   if (!STORY.repo.includes('OWNER')) about.append(' All facts, sources and code are on ', Object.assign(el('a', '', 'GitHub'), { href: STORY.repo }), '. Found a mistake? ', Object.assign(el('a', '', 'Tell us'), { href: `${STORY.repo}/issues` }), '.');
-  page.append(about);
+  page.append(el('p', 'takeaway', STORY.takeaway), el('h2', 'chapter', 'If you want to go further'), furtherList(), about);
   root.replaceChildren(page);
 }

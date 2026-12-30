@@ -26,6 +26,16 @@ export const STORY = {
   baselineFactId: 'population-2026',
   /** The last line of the quiz: the plain state of things, not a slogan. */
   quizClosing: 'People in Canada disagree about what these figures mean.',
+  /** The thought at the end of the trip, before quizClosing. It says how things came about, never what to feel about them. */
+  takeaway: 'Canada was made by people who argued over it. Much of what is here today can be traced to a decision that someone made, opposed or changed.',
+  /** Practical pages for the end of the trip, no accounts of history. Each was opened and read on 2026-12-29. */
+  further: [
+    { name: 'Who can vote', about: 'Elections Canada answers common questions about voting in federal elections.', url: 'https://www.elections.ca/content.aspx?section=vot&dir=faq&document=faqvoting&lang=e' },
+    { name: 'How to become a citizen', about: 'Who can apply, how to apply, and what happens after that.', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor.html' },
+    { name: 'Free help for newcomers', about: 'A search for language classes, job help and other services near you. The page says who can use them, and links to Quebec’s own list.', url: 'https://ircc.canada.ca/english/newcomers/services/index.asp' },
+    { name: 'The fact sheet', about: 'Every fact in this story, with its catch and its sources.', url: 'https://github.com/Mathreyu/upstream-canada/blob/main/FACT-SHEET.md' },
+    { name: 'Report a mistake', about: 'Tell us what is wrong and where. It needs a free GitHub account.', url: 'https://github.com/Mathreyu/upstream-canada/issues' },
+  ],
   /**
    * Words visitor text must not contain. Alarm words are the usual starting list. If one of them is the correct term
    * for something in this subject, take it out and say why here.

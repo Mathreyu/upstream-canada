@@ -21,18 +21,23 @@ export const SETTLE = 1.4;
 /**
  * title, travel, guess, first card, second and third card, then mist to the next stop, or the end of the chapter and mist to the next one.
  * A stop without a guess, a second fact or a third fact skips that card. steer: the visitor can steer, so some questions are asked on the water.
+ * light: the short trip, with no card between chapters. After the last stop: mist (close), the canoe comes to rest (arrive), the suitcase (bag), the guesses (recap, left out when there are none) and the last card (after).
  */
-export function nextStep({ phase, i }, stops, steer = false) {
-  const at = (p) => ({ phase: p, i }), last = stops[i + 1]?.chapter !== stops[i]?.chapter;
+export function nextStep({ phase, i }, stops, steer = false, { light = false, recap = true } = {}) {
+  const at = (p) => ({ phase: p, i }), final = i === stops.length - 1, last = stops[i + 1]?.chapter !== stops[i]?.chapter;
   switch (phase) {
     case 'title': return at('travel');
     case 'travel': return at(!stops[i].guess ? 'first' : steer && steers(stops[i]) ? 'ask' : 'guess');
     case 'ask': case 'guess': return at('first');
     case 'first': if (stops[i].factIds[1]) return at('second'); // falls through
     case 'second': if (stops[i].factIds[2]) return at('third'); // falls through
-    case 'third': return at(last ? 'end' : 'leave');
+    case 'third': return at(last && !final && !light ? 'end' : 'leave');
     case 'mist': return { phase: 'travel', i: i + 1 };
-    default: return at('mist'); // leave, end
+    case 'close': return at('arrive');
+    case 'arrive': return at('bag');
+    case 'bag': return at(recap ? 'recap' : 'after');
+    case 'recap': return at('after');
+    default: return at(phase === 'leave' && final ? 'close' : 'mist'); // leave, end
   }
 }
 

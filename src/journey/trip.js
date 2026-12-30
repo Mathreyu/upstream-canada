@@ -1,6 +1,6 @@
 /**
  * The canoe trip: one reach at a time, a card at each stop, mist and a counting year between stops.
- * The rules it follows are in steps.js, the words in data/stops.js and chapters/, the pictures in scenes.js.
+ * The rules it follows are in steps.js, the words in data/stops.js and chapters/, the two routes in data/route.js, the pictures in scenes.js, the cards at the end in ui/ending.js.
  */
 import { THREE, clock, LITE, makeView } from './view.js';
 import { ICON, answerTiles, makeCanoe, mix, smooth, stickOn } from './kit.js';
@@ -9,16 +9,21 @@ import { READING, calmEnough } from './pace.js';
 import { LANES, SETTLE, answersAt, askAt, drive, laneOf, nextStep, safeDt, startAt, steerHint, steers, waitAt, wordAt } from './steps.js';
 import { hush, setMood, setSound, setThin, sfx, soundOn, startSound } from './sound.js';
 import { STOPS } from '../data/stops.js';
+import { lengthOf, tripOf } from '../data/route.js';
 import facts from '../data/facts.json';
 import { STORY } from '../story.js';
 import { clear, empty, furthest, load, save } from './progress.js';
 import { chapterStart, endCard, firstCard, guessCard, laterCard } from '../ui/stopCards.js';
+import { afterCard, arrival, bagCard, recap, recapCard } from '../ui/ending.js';
 import { REACHES } from './scenes.js';
+import closing from './reaches/closing.js';
 import { addMoment } from './moments.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const fact = (id) => facts.find((f) => f.id === id);
+/** The river at the end of the trip. It is no stop: it has no year and no fact. */
+const CLOSING = { reach: 'closing', year: 'Today', place: 'A river in our time', chapter: 0 };
 const icon = (k, w) => el('img', { alt: '', width: w, height: w, decoding: 'sync', src: ICON[k]().toDataURL() }); // sync: Safari otherwise shows a new sign before its picture
 
 /** Returns null when this device cannot draw 3D. onLost runs when the picture fails later. onText opens the text version. */
@@ -31,47 +36,47 @@ export function makeTrip({ onLost, onText }) {
   const canoe = stickOn(makeCanoe(), STOPS.flatMap((s) => s.sticker ?? [])), cam = view.camera;
   const b = { s: 4, lat: 0, v: 0, vx: 0 };
   const eye = new THREE.Vector3(), aim = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3();
-  const saved = load(STOPS), tiles = new Map(STOPS.filter((s) => s.floating).map((s) => [s, new Set()])), keysDown = new Set();
+  const saved = load(STOPS), tiles = new Map(STOPS.filter((s) => s.floating).map((s) => [s.reach, new Set()])), floats = (reach) => STOPS.find((s) => s.reach === reach).floating, keysDown = new Set();
   const got = new Set(), guesses = new Map(saved.guesses); // guesses: reach → the answer chosen, or null when skipped
   for (const s of STOPS) if (saved.stickers.has(s.reach)) { got.add(s.sticker); canoe.userData.stickers[s.sticker].visible = true; }
-  for (const [s, taken] of tiles) s.floating.items.forEach((w, i) => { if (saved.tiles.get(s.reach)?.has(w.word)) taken.add(i); });
-  let reached = saved.reach, riding = false, introduce = false; // introduce: chapter 1's words go on the first card, when there is no first stretch to show them on
-  const keep = () => save({ reach: reached, stickers: new Set(STOPS.filter((s) => got.has(s.sticker)).map((s) => s.reach)), tiles: new Map([...tiles].filter(([, t]) => t.size).map(([s, t]) => [s.reach, new Set([...t].map((i) => s.floating.items[i].word))])), guesses });
-  const arrived = (i) => { reached = furthest(STOPS, reached, i); keep(); };
+  for (const [reach, taken] of tiles) floats(reach).items.forEach((w, i) => { if (saved.tiles.get(reach)?.has(w.word)) taken.add(i); });
+  let { route, ended, reach: reached } = saved, stops = tripOf(route, STOPS, reached), riding = false, introduce = null; // stops: the trip being travelled. introduce: words that go on the next card, when there is no stretch to show them on
+  const keep = () => save({ route, ended, reach: reached, stickers: new Set(STOPS.filter((s) => got.has(s.sticker)).map((s) => s.reach)), tiles: new Map([...tiles].filter(([, t]) => t.size).map(([k, t]) => [k, new Set([...t].map((i) => floats(k).items[i].word))])), guesses }, STOPS);
+  const arrived = (i) => { reached = furthest(STOPS, reached, STOPS.findIndex((s) => s.reach === stops[i].reach)); keep(); };
   const uncaption = () => $('#intro').replaceChildren();
-  let here = STOPS[0]; // the stop whose reach is drawn: step moves on while the mist still shows the old one
+  let here = stops[0]; // the stop whose reach is drawn: step moves on while the mist still shows the old one
   let R, step = { phase: 'title', i: 0 }, time = 0, stroke = 0, lift = 0, slide = 0, hold = 0, paused = false, fast = false, snap = true, raf = 0, last = 0, from = 0;
   let ask = null; // while a question floats on the river: { gates, lane, moved, held, pick }. pick: the chosen lane, or null for "show me"; undefined until then
 
   /* ---------- places ---------- */
+  /** i: the stop, or -1 for the river at the end. */
   function enter(i, at = 0) {
     if (R) { R.scene.remove(canoe); R.free(view.keep); }
-    here = STOPS[i]; R = makeReach(REACHES[here.reach]); if (!calm.matches) addMoment(here.reach, R); R.scene.add(canoe); canoe.userData.lamp.intensity = R.lamp;
+    here = stops[i] ?? CLOSING; $('#hud').classList.toggle('last', i < 0); R = makeReach(REACHES[here.reach] ?? closing); if (!calm.matches) addMoment(here.reach, R); R.scene.add(canoe); canoe.userData.lamp.intensity = R.lamp;
     ask = null; from = at; Object.assign(b, { s: at, lat: 0, v: 0, vx: 0 }); snap = true; fast = false; paused = false; showPause();
-    $('#year').textContent = STOPS[i].year; $('#place').textContent = STOPS[i].place; setMood(STOPS[i].reach); setThin(false); bag();
-    if (riding) arrived(i);
+    $('#year').textContent = here.year; $('#place').textContent = here.place; setMood(here.reach); setThin(false); bag();
+    if (riding && i >= 0) arrived(i);
   }
   let since = 0; // when the current phase began
   const phase = (p) => { if (document.body.dataset.phase !== p) since = performance.now(); document.body.dataset.phase = p; };
-  function next() { step = nextStep(step, STOPS, !calm.matches); ({ travel, ask: question, guess, first, second, third, leave, mist, end })[step.phase]?.(); }
+  function next() { step = nextStep(step, stops, !calm.matches, { light: route === 'short', recap: guesses.size > 0 }); ({ travel, ask: question, guess, first, second, third, leave, mist, end, close: toEnd, arrive, bag: bagged, recap: recapped, after })[step.phase]?.(); }
 
   /* ---------- cards ---------- */
   function show(node, name) {
-    uncaption(); box.replaceChildren(node); box.hidden = false; box.scrollTop = 0; box.setAttribute('aria-label', name); node.querySelector('h2')?.focus({ preventScroll: true }); more();
+    uncaption(); if (introduce) { node.prepend(el('div', { id: 'chapter-start' }, ...introduce)); node.querySelector('h2').setAttribute('aria-describedby', 'chapter-start'); introduce = null; }
+    box.replaceChildren(node); box.hidden = false; box.scrollTop = 0; box.setAttribute('aria-label', name); node.querySelector('h2')?.focus({ preventScroll: true }); more();
   }
   /** Says so when part of a card is still below the button. */
   function more() { box.classList.toggle('more', box.scrollHeight - box.clientHeight - box.scrollTop > 12); }
   box.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
   const close = () => { box.hidden = true; box.replaceChildren(); };
   let answer = null;
-  function travel() { close(); phase('travel'); canvas.focus({ preventScroll: true }); const f = STOPS[step.i].floating; if (f?.toast && b.s < f.items[0].s && !calm.matches) toast(f.toast); }
-  function guess() { phase('stop'); b.v = 0; const stop = STOPS[step.i]; const card = guessCard(stop, (v) => { guessed(v); sfx.reveal(); next(); });
-    if (introduce) { introduce = false; card.prepend(el('div', { id: 'chapter-start' }, ...chapterStart())); card.querySelector('h2').setAttribute('aria-describedby', 'chapter-start'); }
-    show(card, 'Guess'); arrived(step.i); }
-  function guessed(v) { answer = v; guesses.set(STOPS[step.i].reach, v); keep(); }
+  function travel() { close(); phase('travel'); canvas.focus({ preventScroll: true }); const f = stops[step.i].floating; if (f?.toast && b.s < f.items[0].s && !calm.matches) toast(f.toast); }
+  function guess() { phase('stop'); b.v = 0; show(guessCard(stops[step.i], (v) => { guessed(v); sfx.reveal(); next(); }), 'Guess'); arrived(step.i); }
+  function guessed(v) { answer = v; guesses.set(stops[step.i].reach, v); keep(); }
   /** The question on the water: the canoe waits in front of three answers until the visitor steers into one, or presses one. */
   function question() {
-    phase('ask'); const stop = STOPS[step.i]; ask = { gates: answerTiles(R, answersAt(R.stop), LANES), lane: 1, moved: false, held: 0, pick: undefined };
+    phase('ask'); const stop = stops[step.i]; ask = { gates: answerTiles(R, answersAt(R.stop), LANES), lane: 1, moved: false, held: 0, pick: undefined };
     show(guessCard(stop, choose, { steer: true }), 'Guess'); arrived(step.i); ask.up = box.offsetHeight > innerHeight * 0.55; // a tall card: lift the picture so the canoe stays in sight
   }
   function choose(v) { if (!ask || ask.pick !== undefined) return; ask.pick = v; ask.held = 0; guessed(v); close(); canvas.focus({ preventScroll: true }); if (v === null) ask.gates.forEach((g) => { g.visible = false; }); else { ask.lane = v; sfx.word(v); } }
@@ -92,59 +97,76 @@ export function makeTrip({ onLost, onText }) {
   }
   /** Every card after the guess. The last one of a stop gives its sticker; on a quiet stop it thins the music. */
   function card(n) {
-    const stop = STOPS[step.i], f = fact(stop.factIds[n]), final = n === stop.factIds.length - 1;
+    const stop = stops[step.i], f = fact(stop.factIds[n]), final = n === stop.factIds.length - 1;
     const on = () => { if (final && stop.sticker) stick(stop.sticker); else sfx.tap(); next(); };
     if (stop.quiet && (final || !stop.guess)) setThin(true);
     if (n === 0) { ask = null; phase('stop'); b.v = 0; if (!stop.guess) answer = null; show(firstCard(stop, answer, f, on), 'Answer'); arrived(step.i); } else { const line = [stop.second, stop.third][n - 1]; show(laterCard(stop, n, f, on), line); }
   }
   const first = () => card(0), second = () => card(1), third = () => card(2);
   function stick(k) { got.add(k); canoe.userData.stickers[k].visible = true; sfx.stick(); bag(); keep(); }
-  let away = 0;
+  let away = 0, rested = 0; // seconds since the canoe paddled off, or came to rest at the end
   function leave() { close(); phase('leave'); away = 0; canvas.focus({ preventScroll: true }); if (calm.matches) next(); }
-  function mist() { roll(STOPS[step.i].year, step.i + 1, next); }
+  function mist() { const from = stops[step.i], to = stops[step.i + 1]; roll(from.year, step.i + 1, next, { line: route === 'short' && to.chapter !== from.chapter ? chapterStart(to.chapter) : null }); }
   function end() {
-    phase('stop'); const { chapter, year } = STOPS[step.i], start = STOPS.findIndex((s) => s.chapter === chapter), to = (i) => { step = { phase: 'mist', i: i - 1 }; roll(year, i, next); };
-    show(endCard({ chapter, stops: STOPS.filter((s) => s.chapter === chapter + 1), onNext: () => { sfx.tap(); next(); }, onAgain: () => to(start), onStart: () => to(0), onText }), `End of chapter ${chapter}`);
+    phase('stop'); const { chapter, year } = stops[step.i], start = stops.findIndex((s) => s.chapter === chapter);
+    show(endCard({ chapter, stops: stops.filter((s) => s.chapter === chapter + 1), onNext: () => { sfx.tap(); next(); }, onAgain: () => { step = { phase: 'mist', i: start - 1 }; roll(year, start, next); }, onText }), `End of chapter ${chapter}`);
   }
 
-  /** Mist closes, the year counts over, the next reach is built behind it, and the mist opens again. */
-  function roll(year, to, then, at = setOff(to)) {
-    close(); uncaption(); phase('mist'); const m = $('#mist'), o = $('#count'); m.classList.add('on'); sfx.mist(); o.textContent = year;
+  /* ---------- the end of the trip ---------- */
+  function toEnd() { ended = true; keep(); roll(stops[step.i].year, -1, next, { line: arrival() }); }
+  function arrive() { phase('arrive'); rested = 0; canvas.focus({ preventScroll: true }); }
+  function bagged() { phase('stop'); b.v = 0; show(bagCard([el('div', { className: 'case' }, ...stickers('')), ...[...tiles].filter(([, t]) => t.size).flatMap(words)], () => { sfx.tap(); next(); }), 'Your suitcase'); }
+  function recapped() { show(recapCard(recap(guesses, STOPS), () => { sfx.tap(); next(); }), 'Your guesses'); }
+  function after() { show(afterCard({ route, length: lengthOf('full', STOPS), onFull: () => again('full'), onAgain: () => again(route), onText }), 'The end of the trip'); }
+  /** From the first stop again. The suitcase and the guesses stay. */
+  function again(way) { const { year } = stops.at(-1); route = way; ended = false; reached = null; stops = tripOf(route, STOPS); step = { phase: 'mist', i: -1 }; sfx.tap(); roll(year, 0, next, { line: chapterStart(stops[0].chapter) }); }
+
+  /** Mist closes, the year counts over, the next reach is built behind it, and the mist opens again. to: a stop, or -1 for the end. line: words that stay over the mist and the river until the next card. */
+  function roll(year, to, then, { at = setOff(to), line = null } = {}) {
+    close(); uncaption(); phase('mist'); const m = $('#mist'), o = $('#count'), goal = stops[to]?.year; m.classList.add('on'); sfx.mist(); o.textContent = year;
+    introduce = line && calm.matches ? line : null; if (line && !calm.matches) $('#intro').replaceChildren(...line);
     const t0 = performance.now(), ms = calm.matches ? 200 : 1500;
     const count = () => {
-      const k = Math.max(0, Math.min(1, (performance.now() - t0 - 400) / ms)); o.textContent = Math.round(mix(year, STOPS[to].year, smooth(0, 1, k)));
+      const k = Math.max(0, Math.min(1, (performance.now() - t0 - 400) / ms)); o.textContent = goal ? Math.round(mix(year, goal, smooth(0, 1, k))) : k < 0.4 ? year : CLOSING.year;
       if (k < 1) return void requestAnimationFrame(count);
       guard(() => enter(to, at)); setTimeout(() => { m.classList.remove('on'); then(); }, 350);
     };
     count();
   }
   function toast(node, ms = 3400) { const p = el('p', {}, ...[node].flat()); $('#toasts').replaceChildren(p); clearTimeout(toast.k); toast.k = setTimeout(() => p.remove(), ms); }
-  const setOff = (i) => startAt(STOPS[i], REACHES[STOPS[i].reach].stop);
+  const setOff = (i) => (stops[i] ? startAt(stops[i], REACHES[stops[i].reach].stop) : closing.stop - 34);
 
   /* ---------- the suitcase ---------- */
-  const kinds = STOPS.filter((x) => x.sticker);
+  /** The stickers of this trip, and any others already found. */
+  const kinds = () => STOPS.filter((x) => x.sticker && (got.has(x.sticker) || stops.some((s) => s.reach === x.reach)));
   /** The bar shows the stickers of the chapter you are in, so it stays narrow. The suitcase shows them all. */
-  function bag() { $('#stickers').replaceChildren(...kinds.filter((x) => x.chapter === here.chapter).map((x) => (got.has(x.sticker) ? icon(x.sticker, 22) : el('i')))); $('#bag').setAttribute('aria-label', `Open my suitcase: ${got.size} of ${kinds.length} stickers`); }
+  function bag() { $('#stickers').replaceChildren(...kinds().filter((x) => x.chapter === here.chapter).map((x) => (got.has(x.sticker) ? icon(x.sticker, 22) : el('i')))); $('#bag').setAttribute('aria-label', `Open my suitcase: ${got.size} of ${kinds().length} stickers`); }
+  /** missing: what an empty place says. */
+  const stickers = (missing) => kinds().map((x) => el('figure', {}, got.has(x.sticker) ? icon(x.sticker, 84) : el('i'), el('figcaption', { textContent: got.has(x.sticker) ? `${x.stickerName}, ${x.year}` : missing || x.year })));
+  function words([reach, taken]) {
+    const f = floats(reach), found = f.items.filter((_, i) => taken.has(i));
+    return [
+      el('h3', { textContent: `${f.title} (${found.length} of ${f.items.length})` }),
+      found.length ? el('ul', { className: 'words' }, ...found.map((w) => el('li', {}, icon(w.icon, 32), el('span', {}, el('b', { textContent: w.word }), ` ${w.means}`)))) : el('p', { textContent: f.none }),
+      el('p', { className: 'small' }, `${f.note}Source: `, el('a', { href: f.source.url, target: '_blank', rel: 'noopener', textContent: f.source.name })),
+    ];
+  }
   function openCase() {
-    const stickers = kinds.map((x) => el('figure', {}, got.has(x.sticker) ? icon(x.sticker, 84) : el('i'), el('figcaption', { textContent: got.has(x.sticker) ? `${x.stickerName}, ${x.year}` : 'Not yet' })));
-    const lists = [...tiles].flatMap(([{ floating: f }, taken]) => {
-      const found = f.items.filter((_, i) => taken.has(i));
-      return [
-        el('h3', { textContent: `${f.title} (${found.length} of ${f.items.length})` }),
-        found.length ? el('ul', { className: 'words' }, ...found.map((w) => el('li', {}, icon(w.icon, 32), el('span', {}, el('b', { textContent: w.word }), ` ${w.means}`)))) : el('p', { textContent: f.none }),
-        el('p', { className: 'small' }, `${f.note}Source: `, el('a', { href: f.source.url, target: '_blank', rel: 'noopener', textContent: f.source.name })),
-      ];
-    });
-    const jump = (x, i) => { const twin = STOPS.some((o) => o !== x && o.year === x.year); const y = el('button', { type: 'button', textContent: twin ? `${x.year}, ${x.place}` : x.year }); y.setAttribute('aria-label', `Go to ${x.year}, ${x.place}`); y.onclick = () => { dialog.close(); goTo(i); }; return y; };
-    const jumps = [...new Set(STOPS.map((x) => x.chapter))].flatMap((n) => [el('h4', { textContent: `Chapter ${n}: ${STORY.chapters[n - 1].title}` }), el('div', { className: 'picks' }, ...STOPS.map((x, i) => [x, i]).filter(([x]) => x.chapter === n).map(([x, i]) => jump(x, i)))]);
+    const lists = [...tiles].filter(([reach, t]) => t.size || stops.some((s) => s.reach === reach)).flatMap(words);
+    const jump = (x) => { const twin = STOPS.some((o) => o !== x && o.year === x.year); const y = el('button', { type: 'button', textContent: twin ? `${x.year}, ${x.place}` : x.year }); y.setAttribute('aria-label', `Go to ${x.year}, ${x.place}`); y.onclick = () => { dialog.close(); goTo(x.reach); }; return y; };
+    const jumps = [...new Set(STOPS.map((x) => x.chapter))].flatMap((n) => [el('h4', { textContent: `Chapter ${n}: ${STORY.chapters[n - 1].title}` }), el('div', { className: 'picks' }, ...STOPS.filter((x) => x.chapter === n).map(jump))]);
     dialog.replaceChildren(
-      el('div', { className: 'top' }, el('h2', { textContent: 'My suitcase', tabIndex: -1 }), el('button', { type: 'button', className: 'link', textContent: 'Close', onclick: () => dialog.close() })), el('div', { className: 'case' }, ...stickers),
-      ...lists, el('h3', { textContent: 'Go to a stop' }), ...jumps,
+      el('div', { className: 'top' }, el('h2', { textContent: 'My suitcase', tabIndex: -1 }), el('button', { type: 'button', className: 'link', textContent: 'Close', onclick: () => dialog.close() })), el('div', { className: 'case' }, ...stickers('Not yet')),
+      ...lists, el('h3', { textContent: 'Go to a stop' }), ...(route === 'short' ? [el('p', { textContent: 'Any stop is open. After it, your short trip goes on from there.' })] : []), ...jumps,
       el('div', { className: 'row' }, el('button', { type: 'button', className: 'go', textContent: 'Close', onclick: () => dialog.close() }), el('button', { type: 'button', className: 'link', textContent: 'Read it as text', onclick: () => { dialog.close(); onText(); } })),
     );
     dialog.showModal(); dialog.querySelector('h2').focus();
   }
-  function goTo(i, at) { if (step.phase === 'mist') return; const year = STOPS[Math.max(0, step.i)].year, goal = REACHES[STOPS[i].reach].stop; step = { phase: 'mist', i: i - 1 }; roll(year, i, next, at ?? (!calm.matches && steers(STOPS[i]) ? waitAt(goal) - 10 : goal - 14)); }
+  /** Jumps to any stop. One outside the short trip is added to it, and the trip goes on from there. */
+  function goTo(reach, at) {
+    if (step.phase === 'mist' || step.phase === 'close') return; const { year } = stops[Math.max(0, step.i)]; stops = tripOf(route, STOPS, reach);
+    const i = stops.findIndex((s) => s.reach === reach), goal = REACHES[reach].stop; step = { phase: 'mist', i: i - 1 }; roll(year, i, next, { at: at ?? (!calm.matches && steers(stops[i]) ? waitAt(goal) - 10 : goal - 14) });
+  }
 
   /* ---------- controls ---------- */
   const DIR = { ArrowLeft: -1, a: -1, ArrowRight: 1, d: 1 };
@@ -185,10 +207,10 @@ export function makeTrip({ onLost, onText }) {
     if (!calm.matches) time += dt; clock.value = time;
     const on = step.phase === 'travel', asked = step.phase === 'ask' && ask, dir = hold || Math.max(-1, Math.min(1, [...keysDown].reduce((a, k) => a + DIR[k], 0)));
     const speed = step.phase === 'title' ? 0.9 : step.phase === 'leave' ? 7 : 0;
-    const room = R.w(b.s) - 2.1, wet = on && !calm.matches && steers(here); // wet: a question will be asked on the water
-    const there = asked ? answering(dt, dir, room) : drive(b, { go: on && !paused, goal: wet ? waitAt(R.stop) : R.stop, dir, fast, speed, room, side: R.side, calm: calm.matches, free: wet }, dt) || (wet && b.s >= askAt(here, R.stop));
+    const room = R.w(b.s) - 2.1, wet = on && !calm.matches && steers(here), ending = step.phase === 'arrive', told = $('#intro').childElementCount > 0 && here.chapter > 1; // wet: a question will be asked on the water. told: a new chapter's line is up, so the question waits a little
+    const there = asked ? answering(dt, dir, room) : drive(b, { go: (on && !paused) || ending, goal: wet ? waitAt(R.stop) : R.stop, dir: ending ? 0 : dir, fast, speed, room, side: R.side, calm: calm.matches, free: wet }, dt) || (wet && b.s >= (told ? waitAt(R.stop) - 2 : askAt(here, R.stop)));
     if (step.phase === 'title' && b.s > 26) b.s = 26;
-    if (step.phase === 'leave' && (away += dt) > 3) next(); else if (there && (asked || (on && !paused))) next();
+    if (step.phase === 'leave' && (away += dt) > 3) next(); else if (there && (asked || (on && !paused) || (ending && (calm.matches || (rested += dt) > 3.2)))) next();
 
     const x = R.c(b.s) + b.lat, z = -b.s, turn = (R.c(b.s + 2) - R.c(b.s - 2)) / 4 + b.vx * 0.045;
     canoe.position.set(x, 0.12 + Math.sin(time * 1.7) * 0.05, z); canoe.rotation.set(Math.sin(time * 1.1) * 0.012, -turn, -b.vx * 0.018 + Math.sin(time * 1.3) * 0.022);
@@ -196,7 +218,7 @@ export function makeTrip({ onLost, onText }) {
     const arm = canoe.userData.arm; arm.rotation.x = b.v > 1 ? Math.sin(stroke) * 0.55 : 0.5; arm.position.y = 0.72 + (b.v > 1 ? Math.max(0, Math.cos(stroke)) * 0.28 : 0.2);
     R.water.boat.value.set(x, z, -turn, smooth(0.8, 4, b.v));
     if (R.tiles) {
-      const { items } = here.floating, taken = tiles.get(here), i = on ? wordAt(items, taken, b) : -1;
+      const { items } = here.floating, taken = tiles.get(here.reach), i = on ? wordAt(items, taken, b) : -1;
       if (i >= 0) { const w = items[i]; taken.add(i); keep(); sfx.word(taken.size - 1); toast([icon(w.icon, 40), el('span', {}, el('b', { textContent: w.word }), el('br'), w.means)]); }
       R.tiles.forEach((t, k) => { t.visible = !taken.has(k); });
     }
@@ -219,16 +241,17 @@ export function makeTrip({ onLost, onText }) {
   addEventListener('resize', size); document.addEventListener('visibilitychange', () => hush(document.hidden || !raf));
 
   enter(0, 6); size(); phase('title');
-  if (import.meta.env.DEV) window.__trip = { ride: (i) => goTo(i, setOff(i)), gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo, next, reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, reach: () => R, camera: cam, get: () => ({ ...step, s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
+  if (import.meta.env.DEV) window.__trip = { ride: (i) => goTo(STOPS[i].reach, startAt(STOPS[i], REACHES[STOPS[i].reach].stop)), gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo: (i) => goTo(STOPS[i].reach), next, route: () => ({ route, ended, reached, stops: stops.map((s) => s.reach) }), reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, reach: () => R, camera: cam, get: () => ({ ...step, i: STOPS.findIndex((s) => s.reach === stops[step.i]?.reach), s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
   return {
     run, stop,
-    /** Gets in: at the furthest stop of the saved trip, or from the first stop. fresh: forget the saved trip first. */
-    start({ fresh = false } = {}) {
-      if (fresh) { clear(); ({ reach: reached } = empty()); got.clear(); guesses.clear(); tiles.forEach((t) => t.clear()); Object.values(canoe.userData.stickers).forEach((m) => { m.visible = false; }); bag(); }
-      const i = Math.max(0, STOPS.findIndex((s) => s.reach === reached));
-      startSound(); setMood(STOPS[i].reach); sfx.stick(); riding = true;
-      if (i) { step = { phase: 'mist', i: i - 1 }; return roll(STOPS[0].year, i, next, setOff(i)); }
-      if (calm.matches) introduce = true; else $('#intro').replaceChildren(...chapterStart());
+    /** Gets in: where the saved trip was, also at its end, or from the first stop. fresh: forget the saved trip first and travel this route. */
+    start({ route: way = route, fresh = false } = {}) {
+      if (fresh) { clear(); ({ reach: reached, ended } = empty()); route = way; stops = tripOf(route, STOPS); got.clear(); guesses.clear(); tiles.forEach((t) => t.clear()); Object.values(canoe.userData.stickers).forEach((m) => { m.visible = false; }); bag(); }
+      const i = Math.max(0, stops.findIndex((s) => s.reach === reached));
+      startSound(); setMood(stops[i].reach); sfx.stick(); riding = true;
+      if (ended) { step = { phase: 'close', i: stops.length - 1 }; return toEnd(); }
+      if (i) { step = { phase: 'mist', i: i - 1 }; return roll(stops[0].year, i, next); }
+      if (calm.matches) introduce = chapterStart(); else $('#intro').replaceChildren(...chapterStart());
       next();
       // the steering line is not for reduced motion: there the canoe goes straight to each stop and cannot be steered
       if (!calm.matches) toast(steerHint(matchMedia('(pointer: coarse)').matches), 6500);
