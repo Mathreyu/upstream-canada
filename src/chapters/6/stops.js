@@ -18,7 +18,7 @@ export const STOPS = [
   },
   {
     chapter: 6, reach: 'c6-1922', year: 1922, place: 'Toronto harbour, on Lake Ontario', factIds: ['insulin-1922'], sticker: 'c6-vial', stickerName: 'Medicine bottle',
-    guess: { question: 'Three researchers signed the patent on a new medicine over to their university. What did the paper say they were paid?', options: ['A million dollars', 'One dollar', 'Ten thousand dollars'], right: 1 },
+    guess: { question: 'Three researchers gave their university the patent (legal rights) to a new medicine. What price did the agreement name?', options: ['A million dollars', 'One dollar', 'Ten thousand dollars'], right: 1 },
   },
   {
     chapter: 6, reach: 'c6-1931', year: 1931, place: 'The Ottawa River below Parliament', factIds: ['westminster-1931', 'depression-1933', 'unemployment-insurance-1940'], second: 'Two years later', third: 'Nine years later, in 1940',

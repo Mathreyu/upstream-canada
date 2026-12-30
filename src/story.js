@@ -15,7 +15,7 @@ export const STORY = {
     { n: 4, title: 'Who gets to govern', kind: 'walk', intro: 'People in the colonies fought and bargained over who should make the decisions.' },
     { n: 5, title: 'The West', kind: 'walk', intro: 'Canada grew to the Pacific in a few years. Settlers and a railway company got land where First Nations and Métis already lived.' },
     { n: 6, title: 'War, vote and hunger', kind: 'walk', intro: 'Canadians fought in two world wars and helped to win both. In the same years, the law on who could vote changed several times.' },
-    { n: 7, title: 'Rewriting the rules', kind: 'walk', intro: 'In the 1950s, Canada and the United States remade a great river. From the 1960s, Canada changed its rules on health care, immigration, language and rights.' },
+    { n: 7, title: 'Rewriting the rules', kind: 'walk', intro: 'In the 1950s, Canada and the United States changed the St. Lawrence River. From the 1960s, Canada changed its rules on health care, immigration, language and rights.' },
     { n: 8, title: 'Still being argued', kind: 'quiz', intro: 'These questions are open today. Some of them ask you to guess before you see the answer.' },
   ],
   /** Up to three figures that change from place to place in "walk" chapters. full: the value that fills the bar. */
@@ -27,7 +27,7 @@ export const STORY = {
   /** The last line of the quiz: the plain state of things, not a slogan. */
   quizClosing: 'People in Canada disagree about what these figures mean.',
   /** The thought at the end of the trip, before quizClosing. It says how things came about, never what to feel about them. */
-  takeaway: 'Canada was made by people who argued over it. Much of what is here today can be traced to a decision that someone made, opposed or changed.',
+  takeaway: 'People argued over what kind of country Canada would be, and some had no say. Much of what is here today can be traced to a decision that someone made, opposed or changed.',
   /** Practical pages for the end of the trip, no accounts of history. Each was opened and read on 2026-12-29. */
   further: [
     { name: 'Who can vote', about: 'Elections Canada answers common questions about voting in federal elections.', url: 'https://www.elections.ca/content.aspx?section=vot&dir=faq&document=faqvoting&lang=e' },

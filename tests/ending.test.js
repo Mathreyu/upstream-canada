@@ -30,7 +30,7 @@ test('the count is plain and gives no praise, score or rank', () => {
   const say = (g) => text(recapCard(rows(g), nop).querySelector('h2'));
   expect(say({ 1535: 1, 1666: 3000, 1701: 0 })).toBe('2 of your 3 guesses were right or close.'); expect(say({ 1535: 1, 1701: 0 })).toBe('1 of your 2 guesses was right or close.');
   expect(say({ 1535: 1 })).toBe('Your guess was right or close.'); expect(say({ 1535: 0 })).toBe('You made 1 guess.'); expect(say({ 1535: 0, 1701: 0 })).toBe('You made 2 guesses.');
-  expect(say({ 1535: null, 1701: null })).toBe('The questions you met, with their answers'); expect(say({ 1639: 32 })).toBe('The questions you met, with their answers');
+  expect(say({ 1535: null, 1701: null })).toBe('The questions you saw, with their answers'); expect(say({ 1639: 32 })).toBe('The questions you saw, with their answers');
   for (const g of [all((x) => x.right ?? x.answer), all(() => null), all((x) => (x.options ? 0 : x.max))]) expect(text(recapCard(recap(g, STOPS), nop))).not.toMatch(/\b(score|points? out|grade|rank|well done|great job|excellent|perfect|congratulations|sorry|wrong|failed|missed)\b/i);
 });
 test('a long list is folded by chapter, a short one is open', () => {

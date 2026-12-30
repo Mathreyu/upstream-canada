@@ -19,7 +19,7 @@ export function recap(guesses, stops) {
 export const count = (rows) => { const made = rows.filter((r) => r.counted); return { made: made.length, good: made.filter((r) => ['right', 'close'].includes(r.result)).length }; };
 function sum(rows) {
   const { made, good } = count(rows);
-  if (!made) return 'The questions you met, with their answers';
+  if (!made) return 'The questions you saw, with their answers';
   if (!good) return `You made ${plural(made, 'guess', 'guesses')}.`;
   return made === 1 ? 'Your guess was right or close.' : `${good} of your ${made} guesses ${good === 1 ? 'was' : 'were'} right or close.`;
 }

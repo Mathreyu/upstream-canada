@@ -61,9 +61,9 @@ test('the title card offers two trips with their real length, the short one firs
 });
 test('a saved trip is carried on, on its own route, and the choice comes back with "Start again"', () => {
   const { start, other, back } = page(), on = []; showTitle({ saved: { reach: 'c4-1867', route: 'short' }, ready: true, onGo: (h) => on.push(h) });
-  expect([shown(start), shown(other), shown(back)]).toEqual(['Carry on from 1867 Short trip', 'Start again', null]); start.click(); expect(on).toEqual([{}]);
-  other.click(); expect([shown(start), shown(other), shown(back)]).toEqual([`Short trip ${lengthOf('short', STOPS)}`, `Full trip ${lengthOf('full', STOPS)}`, 'Carry on from 1867']); expect(on).toHaveLength(1); back.click(); expect(on[1]).toEqual({});
-  showTitle({ saved: { reach: 'c4-1867', route: 'full' }, ready: true }); expect(shown(start)).toBe('Carry on from 1867 Full trip');
+  expect([shown(start), shown(other), shown(back)]).toEqual(['Continue from 1867 Short trip', 'Start again', null]); start.click(); expect(on).toEqual([{}]);
+  other.click(); expect([shown(start), shown(other), shown(back)]).toEqual([`Short trip ${lengthOf('short', STOPS)}`, `Full trip ${lengthOf('full', STOPS)}`, 'Continue from 1867']); expect(on).toHaveLength(1); back.click(); expect(on[1]).toEqual({});
+  showTitle({ saved: { reach: 'c4-1867', route: 'full' }, ready: true }); expect(shown(start)).toBe('Continue from 1867 Full trip');
   showTitle({ saved: { reach: 'c8-chilcotin', route: 'short', ended: true }, ready: true }); expect(shown(start)).toBe('Back to the end of your trip Short trip');
-  showTitle({ saved: { reach: 'c4-1867', route: 'full' }, ready: true, choose: true }); expect([shown(start), shown(back)]).toEqual([`Short trip ${lengthOf('short', STOPS)}`, 'Carry on from 1867']); // the address ?short
+  showTitle({ saved: { reach: 'c4-1867', route: 'full' }, ready: true, choose: true }); expect([shown(start), shown(back)]).toEqual([`Short trip ${lengthOf('short', STOPS)}`, 'Continue from 1867']); // the address ?short
 });

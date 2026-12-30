@@ -28,7 +28,7 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 | ![A snowy Montreal quay with horses and sleighs](pictures/chapter-4.jpg) | **4. Who gets to govern**<br>People in the colonies fought and bargained over who should make the decisions. |
 | ![Grain elevators and a train beside a field of wheat](pictures/chapter-5.jpg) | **5. The West**<br>Canada grew to the Pacific in a few years. Settlers and a railway company got land where First Nations and Métis already lived. |
 | ![Crowds on a Dutch canal greet Canadian soldiers in 1945](pictures/chapter-6.jpg) | **6. War, vote and hunger**<br>Canadians fought in two world wars and helped to win both. In the same years, the law on who could vote changed several times. |
-| ![People walk from a jet at Vancouver airport in 1967](pictures/chapter-7.jpg) | **7. Rewriting the rules**<br>In the 1950s, Canada and the United States remade a great river. From the 1960s, Canada changed its rules on health care, immigration, language and rights. |
+| ![People walk from a jet at Vancouver airport in 1967](pictures/chapter-7.jpg) | **7. Rewriting the rules**<br>In the 1950s, Canada and the United States changed the St. Lawrence River. From the 1960s, Canada changed its rules on health care, immigration, language and rights. |
 | ![Bright houses in Iqaluit under northern lights](pictures/chapter-8.jpg) | **8. Still being argued**<br>These questions are open today. Some of them ask you to guess before you see the answer. |
 
 ## The fact sheet in short
