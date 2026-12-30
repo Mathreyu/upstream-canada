@@ -13,7 +13,7 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 export function recap(guesses, stops) {
   return stops.filter((s) => s.guess && guesses.has(s.reach)).map(({ guess: g, reach, year, chapter, quiet, factIds }) => {
     const v = guesses.get(reach), show = (x) => (g.options ? g.options[x] : amount(g, x)), good = v === (g.right ?? g.answer) ? 'right' : !g.options && verdict(g, v) === 'close' && 'close';
-    return { reach, year, chapter, question: g.question, you: v === null ? null : show(v), answer: show(g.right ?? g.answer), label: facts.find((f) => f.id === factIds[0]).basis === 'estimate' ? 'Estimate' : 'Answer', result: v === null ? 'skipped' : good || 'off', counted: v !== null && !quiet };
+    return { reach, year, chapter, question: g.question, you: v === null ? null : show(v), answer: show(g.right ?? g.answer), label: !g.measured && facts.find((f) => f.id === factIds[0]).basis === 'estimate' ? 'Estimate' : 'Answer', result: v === null ? 'skipped' : good || 'off', counted: v !== null && !quiet };
   });
 }
 export const count = (rows) => { const made = rows.filter((r) => r.counted); return { made: made.length, good: made.filter((r) => ['right', 'close'].includes(r.result)).length }; };

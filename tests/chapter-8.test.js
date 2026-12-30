@@ -18,7 +18,7 @@ test('every fact of the chapter is at exactly one stop, in the order of the text
   const ids = STOPS.flatMap((s) => s.factIds);
   expect(ids).toEqual(PLACES.flatMap((p) => p.factIds));
   expect([...ids].sort()).toEqual(facts.filter((f) => f.chapter === 8 && f.role !== 'reserve').map((f) => f.id).sort());
-  expect(ids).toHaveLength(17);
+  expect(ids).toHaveLength(18);
   for (const s of STOPS) { expect(s.chapter).toBe(8); expect(s.factIds.length).toBeLessThanOrEqual(3); expect(Boolean(s.factIds[1])).toBe(Boolean(s.second)); expect(Boolean(s.factIds[2])).toBe(Boolean(s.third)); }
 });
 test('eight stops, years never go back, and every new name starts with c8-', () => {
@@ -60,7 +60,7 @@ test('the chapter wording', () => {
     ['A river town in our time', undefined, 'The languages', undefined],
     ['Toronto, on Lake Ontario', undefined, 'Everyone, in 2026', 'New permanent residents, and people on temporary permits'],
     ['A river city', undefined, 'A year later: homes', undefined],
-    ['Windsor, on the Detroit River', undefined, undefined, undefined],
+    ['Windsor, on the Detroit River', undefined, 'The same year: tariffs', undefined],
     ['Chilcotin country, British Columbia', 'Two court rulings about who holds title to land', 'Across Canada: drinking water on reserves', undefined],
     ['Iqaluit, on Frobisher Bay', 'In 1999, in the North', undefined, undefined],
     ['Calgary, on the Bow River', 'In October 2026, Alberta held a vote. First, three facts from before it.', 'How the question came to a vote', 'A poll two months before the vote'],
@@ -80,7 +80,7 @@ test('the chapter wording', () => {
 test('a line shown at a stop is also in the text version, which holds every fact and four questions', () => {
   const root = document.createElement('div'); renderFallback(root, facts, PLACES);
   for (const s of STOPS) if (s.line) expect(root.textContent).toContain(s.line);
-  expect(root.querySelectorAll('.fact')).toHaveLength(17); expect(root.querySelectorAll('.question')).toHaveLength(4);
+  expect(root.querySelectorAll('.fact')).toHaveLength(18); expect(root.querySelectorAll('.question')).toHaveLength(4);
 });
 test('no alarm words, and nothing that praises, blames or tells the reader what to do', () => {
   const all = JSON.stringify([STOPS, PLACES]);

@@ -50,7 +50,7 @@ function answer(tag, fact, button) {
 }
 const onward = (stop) => (stop.sticker ? 'Take the sticker and paddle on' : 'Paddle on');
 export function firstCard(stop, guess, fact, onNext) {
-  const result = said(stop, guess, fact.basis), card = answer(result || stop.line || `${stop.year} · ${stop.place}`, fact, go(stop.factIds[1] ? 'Next' : onward(stop), onNext));
+  const result = said(stop, guess, stop.guess?.measured ? 'measured' : fact.basis), card = answer(result || stop.line || `${stop.year} · ${stop.place}`, fact, go(stop.factIds[1] ? 'Next' : onward(stop), onNext));
   if (result && stop.line) card.querySelector('.said').after(el('p', 'tag', stop.line)); // a stop with a guess and a line shows both
   return card;
 }

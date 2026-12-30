@@ -22,7 +22,7 @@ test('hard stops are quiet, with no guess, sticker or floating thing', () => {
 });
 test('no guess is about deaths, and no sticker follows a card about a battle', () => {
   for (const s of STOPS) if (s.guess) expect(s.guess.question).not.toMatch(/\b(die|died|dead|deaths?|killed|wounded)\b/i);
-  expect(STOPS.filter((s) => s.sticker).map((s) => [s.year, s.sticker])).toEqual([[1945, 'c6-tulip'], [1948, 'c6-dory']]);
+  expect(STOPS.filter((s) => s.sticker).map((s) => [s.year, s.sticker])).toEqual([[1922, 'c6-vial'], [1945, 'c6-tulip'], [1948, 'c6-dory']]);
 });
 test('the cards on the wars show the dead, and the text version keeps every line', () => {
   for (const id of ['ww1-served', 'vimy-1917', 'hundred-days-1918', 'ww2-served', 'juno-1944', 'netherlands-1945']) { const f = fact(id); expect(`${f.value} ${f.catch}`).toMatch(/killed|died/); }
@@ -40,6 +40,11 @@ test('guess cards ask without telling, and answer cards show their fact under th
     s.factIds.slice(1).forEach((id, i) => { const t = laterCard(s, i + 1, fact(id), () => {}).textContent; expect(t).toContain([s.second, s.third][i]); expect(t).toContain(fact(id).claim); });
   }
 });
+test('the stop about insulin gives its answer only after the guess, and its picture shows the harbour, not the answer', () => {
+  const s = stopOf('insulin-1922'), f = fact('insulin-1922'), place = PLACES.find((p) => p.id === 'insulin-1922'), ask = guessCard(s, () => {}).textContent;
+  expect([s.year, s.quiet, s.stickerName]).toEqual([1922, undefined, 'Medicine bottle']); expect(ask).not.toMatch(/insulin|diabetes/i);
+  expect(place.alt).not.toMatch(/dollar|insulin|patent|medicine/i); expect(place.alt).toMatch(/January/); const card = firstCard(s, 0, f, () => {}).textContent; expect(card).toContain(f.claim); expect(card).toContain(f.catch);
+});
 test('no scene draws the maple leaf flag, which dates from 1965', () => {
   for (const f of readdirSync('src/chapters/6')) expect(readFileSync(`src/chapters/6/${f}`, 'utf8'), f).not.toMatch(/ICON\.flag|LEAF\b/);
 });
@@ -55,6 +60,7 @@ test('the new wording of chapter 6 is what the plan lists', () => {
     [1915, 'Halifax, Nova Scotia', undefined, 'Think of 100 people in Canada’s army when the First World War ended. How many of them had been born in Canada?', [0, 80, 100], 'Two years later, in France', 'The last months of the war, 1918'],
     [1916, 'Pictou, Nova Scotia', 'The battalion for Black soldiers was formed here in 1916.', undefined, undefined, 'A soldier from Ontario', undefined],
     [1917, 'Quebec City', undefined, 'Most women could vote in federal elections from 1918. From which year could all adult First Nations people with Indian status vote?', ['From 1953', 'From 1960', 'From 1982'], 'The main issue in the election of December 1917', undefined],
+    [1922, 'Toronto harbour, on Lake Ontario', undefined, 'Three researchers signed the patent on a new medicine over to their university. What did the paper say they were paid?', ['A million dollars', 'One dollar', 'Ten thousand dollars'], undefined, undefined],
     [1931, 'The Ottawa River below Parliament', undefined, undefined, undefined, 'Two years later', 'Nine years later, in 1940'],
     [1939, 'The Atlantic coast, Nova Scotia', 'On this voyage, the ship never reached Canada’s coast.', undefined, undefined, undefined, undefined],
     [1941, 'Bedford Basin, Halifax', undefined, 'Supply ships met here before they crossed the Atlantic together. How many fighting ships did Canada’s navy run in this war?', [0, 60, 800], 'Training air crews in Canada', 'Three years later, in France'],

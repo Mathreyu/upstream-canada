@@ -91,7 +91,7 @@ test('the line above the answer card gives the answer, whatever was guessed', ()
 });
 test('every question has its answer in that line, with its own unit or words', () => {
   for (const s of STOPS) {
-    if (!s.guess) continue; const g = s.guess, lead = fact(s.factIds[0]).basis === 'estimate' ? 'The estimate' : 'The answer';
+    if (!s.guess) continue; const g = s.guess, lead = !g.measured && fact(s.factIds[0]).basis === 'estimate' ? 'The estimate' : 'The answer';
     const right = g.options ? g.options[g.right][0].toLowerCase() + g.options[g.right].slice(1) : `${g.answer.toLocaleString('en-CA')} ${g.label}`;
     expect(said(s, null)).toBe(`${lead}: ${right}.`);
   }

@@ -27,7 +27,7 @@ export const FARM_SOURCE = { name: 'Canada’s History: Making it Count', url: '
 
 /**
  * The stops the canoe visits, in order, chapter by chapter. Chapters 3 to 8 are in src/chapters/. factIds: one card each, up to three.
- * guess: options with right (an index), or a slider with min, max, step, start, answer and near (how far off still counts as close). A stop may have none.
+ * guess: options with right (an index), or a slider with min, max, step, start, answer and near (how far off still counts as close). measured: the answer is a count although the fact also holds an estimate. A stop may have none.
  * line: a sentence above the first card; after a guess it comes under what the visitor guessed. second, third: a short line above that card.
  * sticker: what the suitcase gets, and stickerName: its short plain name. floating: tiles to steer into. quiet: the music thins at the last card and nothing is collected.
  */

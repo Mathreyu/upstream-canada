@@ -9,12 +9,12 @@
  * - c5-1907: residential schools. The first card has the schools, the recorded deaths and what is not known;
  * - c6-1914: a ship sent back, when origin decided who could land. 1967 answers it;
  * - c6-1917: who got the vote, and when. Its first card has every group's date;
- * (c6-1922, insulin, goes here when that stop is built)
  * - c6-1945: the Second World War, through one country's memory, with the dead counted;
  * - c7-1967: points instead of country of birth: how many readers came in;
  * - c7-1982: the Charter, Indigenous rights in the constitution, and Quebec's "no" to the deal;
  * - c8-toronto: 2021, how many people in Canada are immigrants;
  * - c8-chilcotin: who holds title to land: still in court, and it picks up 1763 and 1876.
+ * c6-1922, insulin, stays on the full trip: a fifteenth stop would make this one longer and tilt it toward good news.
  * A test compares the share of good, hard and neutral cards with the whole trip: tests/route.test.js.
  */
 export const SHORT = ['1535', '1701', '1709', 'c3-1763', 'c4-1867', 'c5-1876', 'c5-1907', 'c6-1914', 'c6-1917', 'c6-1945', 'c7-1967', 'c7-1982', 'c8-toronto', 'c8-chilcotin'];

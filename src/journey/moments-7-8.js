@@ -1,5 +1,6 @@
 /**
  * One thing to notice on each stretch of chapters 7 and 8. The hard stop, 1970, gets something quiet. What each one rests on:
+ * - 1958, a man and a girl row over the drowned street and rest their oars there: some people came back every day to see how far the water had come: The Canadian Encyclopedia, "The Lost Villages" (search text). The boat and the two people are invented;
  * - 1962, a child flies a kite: an ordinary summer thing, drawn from general knowledge. (No pelicans: they came to Saskatoon only in the late 1970s);
  * - 1963, logs drift down: logs were floated down the Saint-Maurice until the 1990s; a photograph shows them at Shawinigan in 1994: Wikipedia, "Saint-Maurice River";
  * - 1967 Expo, a hovercraft: two of the type SR.N6 carried visitors between the fair and the city: Wikipedia, "SR.N6". Its paint is a guess;
@@ -8,6 +9,7 @@
  * - 1973, two otters slide down the snow: river otters live along the coast of British Columbia and slide on snow: The Canadian Encyclopedia, "Otter"; CTV News (search text). Not recorded on the Nass that day;
  * - 1980, a moose swims to the bank: a strong swimmer, with full antlers from September to about November: Hinterland Who's Who, "Moose";
  * - 1982, Canada geese come in to land: they come back in flocks in spring: Hinterland Who's Who, "Canada Goose";
+ * - 1988, the road is lifted and the lake ship comes out under it, with gulls behind her: that is how the lift bridges of this canal work: Historical Marker Project, "Vertical Lift Bridges, St. Catharines" (see chapters/7/1988.js);
  * - 1995, snow geese rise from the water: thousands rest along this shore in autumn (see chapters/7/1995.js);
  * - 1997, a child is pulled on a sled: an ordinary winter thing, drawn from general knowledge;
  * - 2021 river town, painted turtles slide off a log: they bask for hours on logs: Wikipedia, "Painted turtle";
@@ -22,9 +24,11 @@
  */
 import { THREE, MAT, LITE } from './view.js';
 import { Bag, dark, few, hull, mix, smooth, wrap } from './kit.js';
-import { bank, beast, bird, fish, flock, heading, leaps, once, pace, sailBy, sealHead, splash, upright } from './moment-kit.js';
+import { bank, beast, bird, fish, flock, giveWay, heading, leaps, once, pace, sailBy, sealHead, splash, upright, wake } from './moment-kit.js';
 import { steamer } from '../chapters/6/parts.js';
 import { standAt } from '../chapters/7/parts.js';
+import { rowboat } from '../chapters/7/1958.js';
+import { BRIDGE, SHIP, laker as lakeShip, span } from '../chapters/7/1988.js';
 
 const { sin, cos, PI } = Math;
 
@@ -151,5 +155,22 @@ function goldLeaves(r) {
   once(r, { at: g - 50, secs: 10 }, [m], (p, t, b) => { for (let i = 0; i < n; i++) { const a = (i * 0.618) % 1, d = (i * 0.7549) % 1, e = (i * 0.5698) % 1, q = (p * 1.35 - a * 0.35) / 1, on = q > 0 && q < 1, s = b.s + 7 + d * 40, x = r.c(s) + 22 - q * 46, y = 1.2 + e * 7.5 + sin(q * 9 + i) * 1.5 + sin(q * PI) * 1.6; o.position.set(x, on ? y : -9, -s); o.rotation.set(t * (2 + e * 3) + i, t * (1.4 + a * 2), t * 2 + d * 6); o.scale.setScalar(0.8 + e * 0.7); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; });
 }
 
-export const SEVEN = { 'c7-1962': kite, 'c7-1963': logs, 'c7-1967expo': hovercraft, 'c7-1967': takeOff, 'c7-1970': windows, 'c7-1973': otters, 'c7-1980': moose, 'c7-1982': geeseLand, 'c7-1995': geeseRise, 'c7-1997': sled };
+function overTheStreet(r) {
+  const g = r.stop, m = rowboat(), near = upright(), v = wake(4, 1.3), a = [g - 9, near ? -2.6 : -4.6], z = [g + 5.2, near ? 9 : 16]; v.position.z = 1.6; m.add(v); let lat = a[1];
+  once(r, { at: g - 50, secs: 15, hide: false }, [m], (p, t, b, dt) => {
+    const q = Math.min(1, p / 0.86), k = 1 - (1 - q) ** 1.5, s = mix(a[0], z[0], k), pull = 1 - smooth(0.7, 0.86, p); lat = mix(a[1], z[1], k);
+    m.position.set(r.c(s) + lat, 0.02 + sin(t * 1.1) * 0.03, -s); m.rotation.set(0, -Math.atan2(z[1] - a[1], z[0] - a[0]) + heading(r, s), sin(t * 0.9) * 0.02); m.userData.row(t * 2.3, pull); v.visible = pull > 0.2; giveWay(b, dt, s, lat, 1.2, 1.4);
+  });
+}
+
+function bridgeUp(r) {
+  const g = r.stop, m = lakeShip(), deck = span(), up = BRIDGE.s - 106 + g, to = SHIP.to - 106 + g, from = SHIP.from - 106 + g, foam = wake(14, 7), birds = flock(r.scene, 6, { back: '#a4acb2', front: '#ffffff', tip: '#3a3c42', size: 1.15 }); foam.position.set(0, 0.07, -SHIP.long + 2); foam.rotation.y = PI; m.add(foam); birds.m.visible = true;
+  once(r, { at: g - 51, secs: 17, hide: false }, [deck, m], (p, t, b, dt) => {
+    const k = 1 - (1 - smooth(0, 1, p) * 0.35 - p * 0.65) ** 1.5, s = mix(from, to, k), x = r.c(s) + SHIP.lat; deck.position.set(r.c(up), mix(BRIDGE.low, BRIDGE.high, smooth(0, 0.2, p)), -up);
+    m.position.set(x, sin(t * 0.6) * 0.03, -s); m.rotation.y = heading(r, s); foam.visible = p < 0.97; giveWay(b, dt, s, SHIP.lat, SHIP.half, SHIP.long);
+    for (let i = 0; i < 6; i++) { const a = t * (0.5 + (i % 3) * 0.12) + i * 1.9; birds.put(i, x + cos(a) * (6 + i), 12 + (i % 3) * 2 + sin(t * 0.8 + i), -s + 14 + sin(a) * (7 + i), -a, 0.7 + sin(t * 7 + i * 2) * 0.6); } birds.done();
+  });
+}
+
+export const SEVEN = { 'c7-1958': overTheStreet, 'c7-1962': kite, 'c7-1963': logs, 'c7-1967expo': hovercraft, 'c7-1967': takeOff, 'c7-1970': windows, 'c7-1973': otters, 'c7-1980': moose, 'c7-1982': geeseLand, 'c7-1988': bridgeUp, 'c7-1995': geeseRise, 'c7-1997': sled };
 export const EIGHT = { today: turtles, 'c8-toronto': dragonBoat, 'c8-homes': raccoon, 'c8-windsor': laker, 'c8-chilcotin': sockeye, 'c8-iqaluit': ringedSeal, 'c8-calgary': surfer, 'c8-edmonton': goldLeaves };
