@@ -146,11 +146,11 @@ body[data-view='text'] { background: #fff; }
   .steer .tag { display: none; } .steer .picks { gap: 7px; } .steer .picks button { padding: 7px 8px; font-size: 17px; }
   #talk { left: auto; right: var(--right); top: var(--top); bottom: var(--bottom); transform: none; width: min(47%, 460px); max-height: none; padding: 10px 14px; font-size: 16px; } #talk:has(.long) { width: min(62%, 560px); max-height: none; }
   .slide { grid-template-columns: 1fr; gap: 0; } .slide output { max-width: none; } .card > .go { bottom: -10px; }
-  body[data-phase='stop'] #tools { left: var(--left); right: auto; top: auto; bottom: var(--bottom); } body[data-phase='stop'] #stickers { display: none; }
+  body[data-phase='stop'] #tools { left: var(--left); right: auto; top: auto; bottom: var(--bottom); } body[data-phase='stop'] #stickers { display: none; } #hud:has(~ #talk .long) #when { right: calc(min(62%, 560px) + var(--right) + 8px); }
   #when { right: 50%; } #place { width: auto; right: 0; } .card h2, .fact.card h2 { font-size: 17px; margin-bottom: 6px; } .fact .figure strong { font-size: 19px; } .card .said { font-size: 14px; line-height: 1.3; } .card p { margin-bottom: 6px; line-height: 1.4; } .catch { padding: 6px 10px; }
   #notes { top: 92px; right: 40%; } #hud:has(#intro p) ~ #mist { align-items: end; } #hud:has(#intro p) ~ #mist #count { line-height: 1.1; } #intro { font-size: 15px; }
   #talk .case { gap: 8px; padding: 10px; } #talk .case figure { width: 74px; font-size: 13px; } #talk .case figure > :first-child { width: 56px !important; height: 56px !important; }
-  #title h1 { font-size: 80px; } #title { padding-block: 8px; } #title p { margin-top: 6px; padding-block: 3px; } #title .go { font-size: 20px; padding: 6px 20px; } #title #other { font-size: 18px; padding: 6px 16px; } #title .choices small { font-size: 14px; } #title .about { margin-top: 4px; }
+  #title h1 { font-size: 80px; } #title { padding-block: 8px; } #title p { margin-top: 6px; padding-block: 3px; } #title .go { font-size: 20px; padding: 6px 20px; } #title #other { font-size: 18px; padding: 6px 16px; } #title .choices small { font-size: 14px; } #title .about { margin-top: 4px; } #title .about .link { padding-block: 0; min-height: 0; } #title #later > * { display: inline; }
   #title .choices, #title .about { align-self: flex-end; max-width: 370px; }
 }
 @media (prefers-reduced-motion: reduce) { #mist { transition: none; } }
