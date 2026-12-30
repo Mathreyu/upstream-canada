@@ -4,6 +4,8 @@
 export const steers = (stop) => stop.guess?.options?.length === 3;
 /** How far before the stop the canoe sets off, how far before it the answers float, and how far before the answers it waits. */
 const RUN = 52, ANSWERS = 10, WAIT = 16;
+/** On the short trip a new chapter is a line over the river, so before a question on the water the canoe sets off this much earlier: about two more seconds to read. */
+export const EARLIER = 14;
 /** The line that says how to steer, for a finger or for the arrow keys. */
 export const steerHint = (touch) => `Your canoe paddles by itself. ${touch ? 'Hold a finger on the left or right of the river to steer.' : 'Steer with the arrow keys to pick up the words.'}`;
 /** Where the canoe sets off. A stretch with things to pick up keeps its full length. */

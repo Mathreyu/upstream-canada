@@ -6,7 +6,7 @@ import { THREE, clock, LITE, makeView } from './view.js';
 import { ICON, answerTiles, makeCanoe, mix, smooth, stickOn } from './kit.js';
 import { makeReach } from './land.js';
 import { READING, calmEnough } from './pace.js';
-import { LANES, SETTLE, answersAt, askAt, drive, laneOf, nextStep, safeDt, startAt, steerHint, steers, waitAt, wordAt } from './steps.js';
+import { EARLIER, LANES, SETTLE, answersAt, askAt, drive, laneOf, nextStep, safeDt, startAt, steerHint, steers, waitAt, wordAt } from './steps.js';
 import { hush, setMood, setSound, setThin, sfx, soundOn, startSound } from './sound.js';
 import { STOPS } from '../data/stops.js';
 import { lengthOf, tripOf } from '../data/route.js';
@@ -106,7 +106,7 @@ export function makeTrip({ onLost, onText }) {
   function stick(k) { got.add(k); canoe.userData.stickers[k].visible = true; sfx.stick(); bag(); keep(); }
   let away = 0, rested = 0; // seconds since the canoe paddled off, or came to rest at the end
   function leave() { close(); phase('leave'); away = 0; canvas.focus({ preventScroll: true }); if (calm.matches) next(); }
-  function mist() { const from = stops[step.i], to = stops[step.i + 1]; roll(from.year, step.i + 1, next, { line: route === 'short' && to.chapter !== from.chapter ? chapterStart(to.chapter) : null }); }
+  function mist() { const from = stops[step.i], to = stops[step.i + 1], fresh = route === 'short' && to.chapter !== from.chapter; roll(from.year, step.i + 1, next, { at: setOff(step.i + 1) - (fresh && steers(to) ? EARLIER : 0), line: fresh ? chapterStart(to.chapter) : null }); }
   function end() {
     phase('stop'); const { chapter, year } = stops[step.i], start = stops.findIndex((s) => s.chapter === chapter);
     show(endCard({ chapter, stops: stops.filter((s) => s.chapter === chapter + 1), onNext: () => { sfx.tap(); next(); }, onAgain: () => { step = { phase: 'mist', i: start - 1 }; roll(year, start, next); }, onText }), `End of chapter ${chapter}`);
@@ -140,7 +140,7 @@ export function makeTrip({ onLost, onText }) {
   /** The stickers of this trip, and any others already found. */
   const kinds = () => STOPS.filter((x) => x.sticker && (got.has(x.sticker) || stops.some((s) => s.reach === x.reach)));
   /** The bar shows the stickers of the chapter you are in, so it stays narrow. The suitcase shows them all. */
-  function bag() { $('#stickers').replaceChildren(...kinds().filter((x) => x.chapter === here.chapter).map((x) => (got.has(x.sticker) ? icon(x.sticker, 22) : el('i')))); $('#bag').setAttribute('aria-label', `Open my suitcase: ${got.size} of ${kinds().length} stickers`); }
+  function bag() { const mine = kinds().filter((x) => x.chapter === here.chapter); $('#stickers').replaceChildren(...mine.map((x) => (got.has(x.sticker) ? icon(x.sticker, 22) : el('i')))); $('#bag').classList.toggle('bare', !mine.length); $('#bag').setAttribute('aria-label', `Open my suitcase: ${got.size} of ${kinds().length} stickers`); }
   /** missing: what an empty place says. */
   const stickers = (missing) => kinds().map((x) => el('figure', {}, got.has(x.sticker) ? icon(x.sticker, 84) : el('i'), el('figcaption', { textContent: got.has(x.sticker) ? `${x.stickerName}, ${x.year}` : missing || x.year })));
   function words([reach, taken]) {
@@ -157,7 +157,7 @@ export function makeTrip({ onLost, onText }) {
     const jumps = [...new Set(STOPS.map((x) => x.chapter))].flatMap((n) => [el('h4', { textContent: `Chapter ${n}: ${STORY.chapters[n - 1].title}` }), el('div', { className: 'picks' }, ...STOPS.filter((x) => x.chapter === n).map(jump))]);
     dialog.replaceChildren(
       el('div', { className: 'top' }, el('h2', { textContent: 'My suitcase', tabIndex: -1 }), el('button', { type: 'button', className: 'link', textContent: 'Close', onclick: () => dialog.close() })), el('div', { className: 'case' }, ...stickers('Not yet')),
-      ...lists, el('h3', { textContent: 'Go to a stop' }), ...(route === 'short' ? [el('p', { textContent: 'Any stop is open. After it, your short trip goes on from there.' })] : []), ...jumps,
+      ...lists, el('h3', { textContent: 'Go to a stop' }), ...(route === 'short' ? [el('p', { textContent: 'You can go to any stop. Your short trip then goes on from there.' })] : []), ...jumps,
       el('div', { className: 'row' }, el('button', { type: 'button', className: 'go', textContent: 'Close', onclick: () => dialog.close() }), el('button', { type: 'button', className: 'link', textContent: 'Read it as text', onclick: () => { dialog.close(); onText(); } })),
     );
     dialog.showModal(); dialog.querySelector('h2').focus();

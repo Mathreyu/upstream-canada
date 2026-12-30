@@ -4,7 +4,7 @@
  */
 import facts from '../src/data/facts.json';
 import { REACHES } from '../src/journey/scenes.js';
-import { answersAt, askAt, drive, startAt, steers, waitAt } from '../src/journey/steps.js';
+import { EARLIER, askAt, drive, startAt, steers, waitAt } from '../src/journey/steps.js';
 import { afterCard, bagCard } from '../src/ui/ending.js';
 import { chapterStart, endCard, firstCard, guessCard, laterCard } from '../src/ui/stopCards.js';
 
@@ -19,7 +19,7 @@ export function seconds(stops, { light = false } = {}) {
   let t = 0;
   stops.forEach((s, i) => {
     const { stop } = REACHES[s.reach], wet = steers(s), fresh = s.chapter !== stops[i - 1]?.chapter, line = document.createElement('div'); if (fresh && light && i) line.append(...chapterStart(s.chapter));
-    const go = paddle(startAt(s, stop), wet ? waitAt(stop) : stop, wet ? { free: true, until: fresh && light && i ? waitAt(stop) - 2 : askAt(s, stop) } : {});
+    const go = paddle(startAt(s, stop) - (fresh && light && i && wet ? EARLIER : 0), wet ? waitAt(stop) : stop, wet ? { free: true, until: fresh && light && i ? waitAt(stop) - 2 : askAt(s, stop) } : {});
     t += (i ? MIST : 0) + Math.max(go, read(line) - MIST);
     if (s.guess) t += read(guessCard(s, nop, { steer: wet })) + (wet ? 4 + paddle(waitAt(stop), stop) : 6);
     t += read(firstCard(s, null, fact(s.factIds[0]), nop)); s.factIds.slice(1).forEach((id, n) => { t += read(laterCard(s, n + 1, fact(id), nop)); });
