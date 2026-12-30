@@ -11,10 +11,10 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 ## What you do
 
 - **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop. Something passes by on each stretch: a fox, a ferry, a kite.
-- **Guess.** 30 of the 52 stops ask you a question before they show the answer. At 14 of them you can answer by steering the canoe.
+- **Guess.** 32 of the 55 stops ask you a question before they show the answer. At 15 of them you can answer by steering the canoe.
 - **Read the catch.** Every fact comes with its figure, its sources, and what the figure does not tell you.
-- **Collect stickers.** There are 19 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
-- **Or just read.** A text version holds the same 77 facts, with no graphics.
+- **Collect stickers.** There are 21 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
+- **Or just read.** A text version holds the same 83 facts, with no graphics.
 
 ## The eight chapters
 
@@ -26,12 +26,12 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 | ![A snowy Montreal quay with horses and sleighs](pictures/chapter-4.jpg) | **4. Who gets to govern**<br>People in the colonies fought and bargained over who should make the decisions. |
 | ![Grain elevators and a train beside a field of wheat](pictures/chapter-5.jpg) | **5. The West**<br>Canada grew to the Pacific in a few years. Settlers and a railway company got land where First Nations and Métis already lived. |
 | ![Crowds on a Dutch canal greet Canadian soldiers in 1945](pictures/chapter-6.jpg) | **6. War, vote and hunger**<br>Canadians fought in two world wars and helped to win both. In the same years, the law on who could vote changed several times. |
-| ![People walk from a jet at Vancouver airport in 1967](pictures/chapter-7.jpg) | **7. Rewriting the rules**<br>From the 1960s, Canada changed its rules on health care, immigration, language and rights. |
+| ![People walk from a jet at Vancouver airport in 1967](pictures/chapter-7.jpg) | **7. Rewriting the rules**<br>In the 1950s, Canada and the United States remade a great river. From the 1960s, Canada changed its rules on health care, immigration, language and rights. |
 | ![Bright houses in Iqaluit under northern lights](pictures/chapter-8.jpg) | **8. Still being argued**<br>These questions are open today. Some of them ask you to guess before you see the answer. |
 
 ## The fact sheet in short
 
-**This part gives away some answers.** The trip shows 77 facts. All of them, with their catches and sources, are in [FACT-SHEET.md](FACT-SHEET.md).
+**This part gives away some answers.** The trip shows 83 facts. All of them, with their catches and sources, are in [FACT-SHEET.md](FACT-SHEET.md).
 
 Here are a few from each chapter.
 
@@ -59,19 +59,19 @@ Here are a few from each chapter.
 - At least 150,000 First Nations, Métis and Inuit children went to residential schools. A national commission found records of 3,201 deaths.
 - The population of the three prairie provinces more than tripled between 1901 and 1911.
 
-**6. War, vote and hunger** (18 facts)
+**6. War, vote and hunger** (19 facts)
 - About 620,000 people joined Canada's army in the First World War, and more than one million Canadians served full-time in the Second.
 - First Nations people with Indian status could not all vote in federal elections until 1960.
 - Canadian troops freed much of the Netherlands in 1944 and 1945.
 
-**7. Rewriting the rules** (11 facts)
+**7. Rewriting the rules** (15 facts)
 - Doctors in Saskatchewan went on strike against public insurance in 1962.
 - From 1967, Canada scored immigrants on things like education and skills, instead of where they came from.
 - In 1980, a federal energy program added taxes on oil and gas, and Alberta's oil was sold to the rest of Canada at a discount. Alberta's premier answered by cutting oil production.
 - In 1995, Quebec voted No to sovereignty by 54,288 votes.
 - In 2025, 83.1 in every 100 mothers of young children in Quebec had a job, against 73.0 in the rest of Canada.
 
-**8. Still being argued** (17 facts)
+**8. Still being argued** (18 facts)
 - In the 2021 census, 1,807,250 people said they were First Nations, Métis or Inuit.
 - In 2021, 23 in every 100 people in Canada were immigrants.
 - In 2025, $71.50 of every $100 of goods Canada exported went to the United States.
@@ -82,17 +82,17 @@ Here are a few from each chapter.
 
 | How | Facts |
 |---|---|
-| Worked out again from the published data | 14 |
+| Worked out again from the published data | 15 |
 | Read in the full paper or report | 7 |
-| Read on the source page or in the abstract, not the full paper | 56 |
+| Read on the source page or in the abstract, not the full paper | 61 |
 
-Of the 77, 66 are measured or recorded and 11 are estimates. The trip labels the estimates. By the project's own labels, 16 facts show something getting better, 19 show something getting worse, and 42 are neither.
+Of the 83, 71 are measured or recorded and 12 are estimates. The trip labels the estimates. By the project's own labels, 17 facts show something getting better, 19 show something getting worse, and 47 are neither.
 
 Four more facts were seen only in search results. The fact sheet lists them, and the trip does not show them.
 
 ### What to be careful about
 
-- Choosing 77 facts from 500 years leaves a lot out. Someone else would choose differently.
+- Choosing 83 facts from 500 years leaves a lot out. Someone else would choose differently.
 - Many early figures were written down by colonists and missionaries. The catches say so.
 - The pictures are drawings, not records. They rest on sources where some were found. Clothes, weather and small details are often guesses. So is what passes by between the stops: the animals live in those regions, but mostly nobody recorded them on that day, and a few everyday things have no source. The Quebec town of 1997 in chapter 7 and the river city in chapter 8 are invented.
 - Chapter 8 was written in December 2026 and will go out of date.

@@ -9,7 +9,7 @@ const boat = (s = 0) => ({ s, lat: 0, v: 0, vx: 0 });
 const paddle = (from, goal) => { const b = boat(from); let t = 0; while (t < 60 && !drive(b, { go: true, goal, dir: 0, room: 10, side: 1 }, 1 / 60)) t += 1 / 60; return t; };
 
 test('only questions with three answers are asked on the water, and never at a quiet stop', () => {
-  expect(STOPS.filter(steers).map((s) => s.year)).toEqual([1535, 1701, 1763, 1774, 1815, 1848, 1867, 1885, 1917, 1945, 1962, 1963, 1967, 1980]);
+  expect(STOPS.filter(steers).map((s) => s.year)).toEqual([1535, 1701, 1763, 1774, 1815, 1848, 1867, 1885, 1917, 1922, 1945, 1962, 1963, 1967, 1980]);
   for (const s of STOPS.filter(steers)) { expect(s.quiet).toBeUndefined(); expect(s.guess.options).toHaveLength(LANES.length); }
 });
 test('a stretch takes about half the time, unless there are things to pick up', () => {
@@ -41,7 +41,7 @@ test('the answers can be pressed as well, and have the letters that float on the
 });
 test('the right answer is A, B and C about as often, and never three times in a row', () => {
   const right = STOPS.filter(steers).map((s) => s.guess.right);
-  expect([0, 1, 2].map((n) => right.filter((r) => r === n).length)).toEqual([5, 4, 5]); expect(right.join('')).not.toMatch(/000|111|222/);
+  expect([0, 1, 2].map((n) => right.filter((r) => r === n).length)).toEqual([5, 5, 5]); expect(right.join('')).not.toMatch(/000|111|222/);
 });
 test('the start line says how to steer with keys, or with a finger', () => {
   expect(steerHint(false)).toBe('Your canoe paddles by itself. Steer with the arrow keys to pick up the words.');

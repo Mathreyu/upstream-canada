@@ -15,7 +15,7 @@ export const STORY = {
     { n: 4, title: 'Who gets to govern', kind: 'walk', intro: 'People in the colonies fought and bargained over who should make the decisions.' },
     { n: 5, title: 'The West', kind: 'walk', intro: 'Canada grew to the Pacific in a few years. Settlers and a railway company got land where First Nations and Métis already lived.' },
     { n: 6, title: 'War, vote and hunger', kind: 'walk', intro: 'Canadians fought in two world wars and helped to win both. In the same years, the law on who could vote changed several times.' },
-    { n: 7, title: 'Rewriting the rules', kind: 'walk', intro: 'From the 1960s, Canada changed its rules on health care, immigration, language and rights.' },
+    { n: 7, title: 'Rewriting the rules', kind: 'walk', intro: 'In the 1950s, Canada and the United States remade a great river. From the 1960s, Canada changed its rules on health care, immigration, language and rights.' },
     { n: 8, title: 'Still being argued', kind: 'quiz', intro: 'These questions are open today. Some of them ask you to guess before you see the answer.' },
   ],
   /** Up to three figures that change from place to place in "walk" chapters. full: the value that fills the bar. */

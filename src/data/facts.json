@@ -368,23 +368,31 @@
     "id": "rebellions-lower-canada",
     "chapter": 4,
     "role": "stop",
-    "claim": "Two armed uprisings in Lower Canada, now Quebec, left 325 people dead. Of 99 rebels sentenced to death, 12 were hanged and 58 were sent to Australia.",
+    "claim": "The elected assembly of Lower Canada, now Quebec, wanted more control of its government. After Britain refused its main demands in 1837, two armed uprisings left 325 people dead. Of 99 rebels sentenced to death, 12 were hanged and 58 were sent to Australia.",
     "value": "325 dead; 12 hanged; 58 sent to Australia",
     "year": "1837 to 1838",
     "region": "Lower Canada (Quebec)",
     "basis": "measured",
     "direction": "worse",
-    "between": "The first uprising came in 1837 and the second in 1838, after years of conflict between the French-speaking majority and the English-speaking minority.",
-    "catch": "Of the dead, 27 were British soldiers and the rest rebels. Upper Canada had its own rebellion, which is not counted here.",
-    "evidence": "Article text, results of the two campaigns",
+    "between": "The uprisings came in 1837 and 1838, after hard times in the countryside and years of conflict between the French-speaking majority and the English-speaking minority.",
+    "catch": "Of the dead, 27 were British soldiers and the rest rebels. Upper Canada had its own rebellion, not counted here.",
+    "evidence": "Encyclopedia article text, results of the two campaigns. Cause: Phillip Buckner's biography of Lord Gosford (the assembly's demands, and the British resolutions of March 1837); Fernand Ouellet's biography of Louis-Joseph Papineau (economic and social discontent in the countryside)",
     "checkedBy": "page",
     "sources": [
       {
         "name": "The Canadian Encyclopedia: Rebellion in Lower Canada",
         "url": "https://www.thecanadianencyclopedia.ca/en/article/rebellion-in-lower-canada"
+      },
+      {
+        "name": "Dictionary of Canadian Biography: Archibald Acheson, Lord Gosford",
+        "url": "https://www.biographi.ca/en/bio/acheson_archibald_7E.html"
+      },
+      {
+        "name": "Dictionary of Canadian Biography: Louis-Joseph Papineau",
+        "url": "https://www.biographi.ca/en/bio/papineau_louis_joseph_10E.html"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
   },
   {
     "id": "durham-report-1839",
@@ -446,8 +454,8 @@
     "region": "Province of Canada",
     "basis": "estimate",
     "direction": "worse",
-    "catch": "The doctor's biography says 17,300 people died across Canada, but not how they were counted. Some who came to help died too, including four of the 26 doctors.",
-    "evidence": "Biographies of Lord Elgin (70,000) and Dr. George Mellis Douglas (burials, doctors, total deaths)",
+    "catch": "A biography of George Douglas, the island's chief doctor, says 17,300 people died across Canada, but not how they were counted. Some who came to help died too, including four of the 26 doctors.",
+    "evidence": "Biographies of Lord Elgin (70,000) and Dr. George Mellis Douglas (medical superintendent of Grosse Île from 1836; burials, doctors, total deaths)",
     "checkedBy": "page",
     "sources": [
       {
@@ -459,7 +467,7 @@
         "url": "https://www.biographi.ca/en/bio/bruce_james_9E.html"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
   },
   {
     "id": "responsible-government-1848",
@@ -931,15 +939,15 @@
     "id": "conscription-1917",
     "chapter": 6,
     "role": "stop",
-    "claim": "In the First World War, just under 100,000 men were forced into the army. Easter 1918 brought riots against it in Quebec City.",
+    "claim": "In the First World War, just under 100,000 men were forced into the army. This is called conscription. Easter 1918 brought riots against it in Quebec City.",
     "value": "Just under 100,000 men",
     "year": "1917 to 1918",
     "region": "Canada",
     "basis": "measured",
     "direction": "neutral",
     "between": "The prime minister had said in December 1914 that there would be no forced service. The law was passed in 1917.",
-    "catch": "In 1942 the government asked voters to release it from a promise not to do this again. Most Canadians said yes, and over 70 per cent in Quebec said no.",
-    "evidence": "Biographies of Robert Borden and William Lyon Mackenzie King",
+    "catch": "In 1939 the government promised that no one would be forced to fight overseas. In 1942 it asked voters to release it from that promise. Most Canadians said yes, and over 70 per cent in Quebec said no.",
+    "evidence": "Biographies of Robert Borden (December 1914 speech, just under 100,000 conscripted, Easter riots) and William Lyon Mackenzie King (promises of March and September 1939, vote of 27 April 1942)",
     "checkedBy": "page",
     "sources": [
       {
@@ -951,7 +959,40 @@
         "url": "https://www.biographi.ca/en/bio/king_william_lyon_mackenzie_17E.html"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "insulin-1922",
+    "chapter": 6,
+    "role": "stop",
+    "claim": "In January 1922, a Toronto team gave insulin to a boy close to death from diabetes. He lived 13 more years. Three of the four researchers signed the patent over to their university for one dollar.",
+    "value": "13 more years; a patent for one dollar",
+    "year": "1922",
+    "region": "Toronto, Ontario",
+    "basis": "measured",
+    "direction": "better",
+    "catch": "Researchers abroad, such as Nicolae Paulescu in Romania, had already made similar extracts. James Collip made the extract that worked. The Nobel Prize went to Frederick Banting and John Macleod, who shared the money with Collip and Charles Best.",
+    "evidence": "Fisher Library, Leonard Thompson: admitted 2 December 1921, \"close to death\", injections on 11 and 23 January 1922, died 1935 after thirteen years on insulin. Fisher Library, Manufacture of Insulin: assignment of the patent by Banting, Best and Collip \"for the sum of one dollar\". Banting biography: the first extract did little, Collip's worked, Nobel Prize to Banting and Macleod, money shared with Best and Collip. Collip biography: earlier extracts by Paulescu and others.",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "University of Toronto, Fisher Library: Leonard Thompson",
+        "url": "https://fisherdigitus.library.utoronto.ca/exhibits/show/insulin100/early-patients/leonard-thompson"
+      },
+      {
+        "name": "University of Toronto, Fisher Library: The Manufacture of Insulin",
+        "url": "https://fisherdigitus.library.utoronto.ca/exhibits/show/insulin100/manufacture-of-insulin"
+      },
+      {
+        "name": "Michael Bliss, Dictionary of Canadian Biography: Banting",
+        "url": "https://www.biographi.ca/en/bio/banting_frederick_grant_17E.html"
+      },
+      {
+        "name": "Dictionary of Canadian Biography: Collip",
+        "url": "https://www.biographi.ca/en/bio/collip_james_bertram_19E.html"
+      }
+    ],
+    "checked": "2026-12-30"
   },
   {
     "id": "komagata-maru-1914",
@@ -1211,6 +1252,51 @@
     "checked": "2026-12-26"
   },
   {
+    "id": "seaway-1958",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "In 1958, Canada and the United States flooded land along the St. Lawrence for a power dam and a ship route. About 6,500 people on the Canadian side had to move. For the same project, Canada took more than 1,200 acres of Mohawk land at Kahnawake.",
+    "value": "About 6,500 people moved",
+    "year": "1958",
+    "region": "The St. Lawrence River, Ontario and Quebec",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "Kahnawake's council wrote, \"We never ceded\". Families elsewhere were offered a new house or the market price plus 10 per cent, and many said it was not enough. Historian Daniel Macfarlane sees economic benefits but calls the project a mistake. In 2025, ships carried about 37 million tonnes through the Seaway.",
+    "evidence": "Macfarlane, doctoral thesis, pages 345 to 354: flooding on 1 July 1958; 225 farms, seven villages, three hamlets and part of an eighth village moved; Kahnawake cut off from the river. Engineering News-Record and the Lost Villages Historical Society: 6,500 people (the society says over 6,500). CBC, 2020: 1,262 acres at Kahnawake; one journal article says over 1,300. Council resolution of 1956-57 quoted in the Mohawk Council's own history. Literary Review of Canada, 2014: Macfarlane's judgement and the lasting value of the dams. The Canadian Encyclopedia: a new house or market price plus 10 per cent. Seaway traffic report, 2025: 36.95 million tonnes, both sections",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "Daniel Macfarlane, thesis, University of Ottawa (PDF)",
+        "url": "https://ruor.uottawa.ca/bitstreams/eb213786-4393-478a-ba2b-bf5155d4b329/download"
+      },
+      {
+        "name": "Engineering News-Record",
+        "url": "https://www.enr.com/articles/61344-st-lawrence-seaway-remade-midcentury-shipping-routes"
+      },
+      {
+        "name": "CBC News: By the rapids",
+        "url": "https://newsinteractives.cbc.ca/longform/by-the-rapids"
+      },
+      {
+        "name": "Mohawk Council of Kahnawake: history (PDF)",
+        "url": "https://kahnawake.com/wp-content/uploads/2025/02/2020-06-10-MCK-History.pdf"
+      },
+      {
+        "name": "Literary Review of Canada: review of Macfarlane",
+        "url": "https://reviewcanada.ca/magazine/2014/12/a-mighty-project-reinterpreted/"
+      },
+      {
+        "name": "The Canadian Encyclopedia: The Lost Villages",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/the-lost-villages"
+      },
+      {
+        "name": "St. Lawrence Seaway: traffic in 2025 (PDF)",
+        "url": "https://greatlakes-seaway.com/wp-content/uploads/2026/03/tonnage2025Final_en.pdf"
+      }
+    ],
+    "checked": "2026-12-30"
+  },
+  {
     "id": "medicare-1962",
     "chapter": 7,
     "role": "stop",
@@ -1262,6 +1348,35 @@
     "checked": "2026-12-26"
   },
   {
+    "id": "immigrant-health-workers-2021",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "In 2021, immigrants were 34 in every 100 doctors in Canada, 26 in every 100 registered nurses and 40 in every 100 nurse aides.",
+    "value": "34, 26 and 40 in every 100",
+    "year": "2021",
+    "region": "Canada",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "Immigrants were 25.5 in every 100 workers of all ages. Of immigrants aged 25 to 64 with a foreign medical degree, 41 in every 100 worked as doctors. For people with a Canadian one, it was 90.",
+    "evidence": "Table 98-10-0660, Canada, all languages and places of birth. Doctors (codes 31100, 31101, 31102): 36,935 of 107,190 = 34.5. Registered nurses (31301): 83,090 of 319,760 = 26.0. Nurse aides, orderlies and patient service associates (33102): 131,205 of 331,790 = 39.5. Workers: table 98-10-0443, 25 to 64 years, all occupations: 4,511,870 of 16,406,360 = 27.5. The Daily, 30 November 2022: 41.1 and 90.1 per cent, ages 25 to 64. All ages: 5,259,500 of 20,630,520 in the labour force, table 98-10-0443",
+    "checkedBy": "data",
+    "sources": [
+      {
+        "name": "Statistics Canada, table 98-10-0660",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810066001"
+      },
+      {
+        "name": "Statistics Canada, table 98-10-0443",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810044301"
+      },
+      {
+        "name": "Statistics Canada, The Daily, 30 November 2022",
+        "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/221130/dq221130a-eng.htm"
+      }
+    ],
+    "checked": "2026-12-30"
+  },
+  {
     "id": "quiet-revolution",
     "chapter": 7,
     "role": "stop",
@@ -1296,8 +1411,8 @@
     "region": "Montreal, Quebec",
     "basis": "measured",
     "direction": "neutral",
-    "catch": "Admissions count visits, not people. The fair cost Canada, Quebec and Montreal $283 million. In one pavilion, First Nations artists showed problems that Indigenous peoples faced, which shocked some visitors.",
-    "evidence": "Encyclopedia article: 28 April to 27 October 1967, over 50 million paid admissions, $283 million, Indians of Canada Pavilion. Population: table 17-10-0009, 20.5 million in the last quarter of 1967",
+    "catch": "Admissions count visits, not people. The fair cost Canada, Quebec and Montreal $283 million. The Canadian Encyclopedia says studies put the return to taxpayers at almost double that, but does not name them. In one pavilion, First Nations artists showed problems that Indigenous peoples faced, which shocked some visitors.",
+    "evidence": "Encyclopedia article: 28 April to 27 October 1967, over 50 million paid admissions, $283 million, Indians of Canada Pavilion. Section on impacts: the return to federal, provincial and municipal taxpayers; the article does not name the studies. Population: table 17-10-0009, 20.5 million in the last quarter of 1967",
     "checkedBy": "page",
     "sources": [
       {
@@ -1309,7 +1424,36 @@
         "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901"
       }
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "habitat-67",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "Moshe Safdie moved to Montreal from Haifa with his family at 15. For the fair he designed Habitat 67, 158 homes made of stacked concrete boxes. It grew out of his student project at McGill University.",
+    "value": "158 homes",
+    "year": "1967",
+    "region": "Montreal, Quebec",
+    "basis": "measured",
+    "direction": "neutral",
+    "catch": "The aim was homes that many people could afford. About 1,000 were planned and costs ran over budget. Rents began at $1,000 a month and were soon cut to $450, still a high price. Versions planned for other cities were not built.",
+    "evidence": "McGill News: born in Haifa in 1938, family moved to Montreal in 1953 when he was 15. McGill archive: graduated 1961, Habitat adapted from his thesis. Encyclopedia article: 158 units, 1,000 planned, budget of $13.5 million overrun, rent of $1,000 a month in 1968, later $450, and later Habitats never built. Sources differ on the first plan, from 950 to 1,200 homes",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "McGill News",
+        "url": "https://mcgillnews.mcgill.ca/my-career-started-here/"
+      },
+      {
+        "name": "McGill University: Moshe Safdie Archive",
+        "url": "https://cac.mcgill.ca/moshesafdie/biography.html"
+      },
+      {
+        "name": "The Canadian Encyclopedia: Habitat 67",
+        "url": "https://thecanadianencyclopedia.ca/en/article/habitat-67"
+      }
+    ],
+    "checked": "2026-12-30"
   },
   {
     "id": "october-crisis-1970",
@@ -1395,14 +1539,14 @@
     "id": "energy-program-1980",
     "chapter": 7,
     "role": "stop",
-    "claim": "In October 1980, Ottawa started the National Energy Program. It added federal taxes on oil and gas, and Alberta's oil was sold to the rest of Canada at a discount. Alberta's premier answered by cutting oil production to about 85 per cent of capacity.",
+    "claim": "In October 1980, Ottawa started the National Energy Program. Its aims were secure oil supplies, more Canadian ownership, prices below the world price and a larger federal share of oil money. It added federal taxes on oil and gas, and Alberta's oil was sold to the rest of Canada at a discount. Alberta's premier answered by cutting oil production to about 85 per cent of capacity.",
     "value": "About 85 per cent of capacity",
     "year": "1980",
     "region": "Alberta",
     "basis": "measured",
     "direction": "neutral",
     "catch": "The program ended in 1985. Economist Robert Mansell estimates that it took about $100 billion out of Alberta. High interest rates and household debt also hurt Alberta in those years.",
-    "evidence": "CBC feature, 2020: the taxes, the discount, 85 per cent, the $100 billion estimate, interest rates and debt. Trudeau biography: a price below the world price, in the 1980 budget. Alberta history site: the production cut, and the end in June 1985",
+    "evidence": "CBC feature, 2020: the taxes, the discount, 85 per cent, the $100 billion estimate, interest rates and debt; the finance minister's promise of energy security and Canadian ownership. Trudeau biography: a price below the world price, securing supply, and a goal of 50 per cent Canadian ownership by 1990. Alberta history site: the production cut, and the end in June 1985",
     "checkedBy": "page",
     "sources": [
       {
@@ -1418,7 +1562,7 @@
         "url": "https://history.alberta.ca/EnergyHeritage/gas/transformation/west-vs-east/nep.aspx"
       }
     ],
-    "checked": "2026-12-27"
+    "checked": "2026-12-30"
   },
   {
     "id": "charter-1982",
@@ -1444,6 +1588,44 @@
       }
     ],
     "checked": "2026-12-26"
+  },
+  {
+    "id": "free-trade-1988",
+    "chapter": 7,
+    "role": "stop",
+    "claim": "In 1988, the party for free trade with the United States won with 43 of every 100 votes. One study found that in the industries that lost most protection, jobs fell by 12 per cent and output per worker rose by 15 per cent.",
+    "value": "43 of every 100 votes; 12 per cent fewer jobs in the most exposed industries",
+    "year": "1988 to 1999",
+    "region": "Canada",
+    "basis": "estimate",
+    "direction": "neutral",
+    "between": "The deal began on 1 January 1989. Factory jobs fell from 2.13 million in 1989 to 1.78 million in 1993, during a recession, and were at 2.19 million in 1999. From 1989 to 1993 they fell by 16 per cent in Canada and 7 per cent in the United States.",
+    "catch": "A 2024 study found that the tariff cuts had little effect on workers' total earnings over 16 years, as many moved to other jobs. The two main parties against the deal won 52 of every 100 votes together.",
+    "evidence": "Vote: Progressive Conservative 43.0, Liberal 31.9, New Democratic 20.4 per cent. Trefler, abstract: 12 per cent and 15 per cent, for industries with the deepest Canadian tariff cuts. Kovak and Morrow, abstract and pages 3 and 17. Factory jobs: Statistics Canada table 14-10-0355, unadjusted, mean of 12 months: 2,129.6 thousand (1989), 1,779.2 (1993), 2,186.2 (1999). United States: series MANEMP, mean of 12 months: 17,984 thousand (1989), 16,776 (1993)",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "Simon Fraser University: federal election results",
+        "url": "https://www.sfu.ca/~aheard/elections/1867-present.html"
+      },
+      {
+        "name": "Daniel Trefler, abstract, LSE",
+        "url": "https://researchonline.lse.ac.uk/id/eprint/6721"
+      },
+      {
+        "name": "Kovak and Morrow, Review of Economic Studies, 2024 (PDF)",
+        "url": "https://www.andrew.cmu.edu/user/bkovak/KM_CUSFTA_REStud.pdf"
+      },
+      {
+        "name": "Statistics Canada, table 14-10-0355",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410035501"
+      },
+      {
+        "name": "US manufacturing jobs, FRED",
+        "url": "https://fred.stlouisfed.org/series/MANEMP"
+      }
+    ],
+    "checked": "2026-12-30"
   },
   {
     "id": "quebec-referendum-1995",
@@ -1593,14 +1775,14 @@
     "id": "immigration-levels",
     "chapter": 8,
     "role": "stop",
-    "claim": "Canada admitted 435,551 permanent immigrants in 2024/2025, down from 493,236 in 2021/2022. The number of people on temporary permits rose by 703,206 in 2023/2024, then fell by 154,614 in 2025/2026.",
-    "value": "435,551 people",
-    "year": "July 2024 to June 2025",
+    "claim": "Canada admitted 368,224 permanent immigrants in 2025/2026, down from 493,236 in 2021/2022. The number of people on temporary permits rose by 703,206 in 2023/2024, then fell by 154,614 in 2025/2026.",
+    "value": "368,224 people",
+    "year": "July 2025 to June 2026",
     "region": "Canada",
     "basis": "estimate",
     "direction": "neutral",
     "catch": "The newest figures are early estimates. The government plans to admit 380,000 permanent immigrants a year from 2027 to 2029.",
-    "evidence": "Table 17-10-0014, Canada: immigrants, and net non-permanent residents",
+    "evidence": "Table 17-10-0014, Canada, all ages: immigrants 493,236, 468,913, 464,344, 435,551 and 368,224 from 2021/2022 to 2025/2026; net non-permanent residents 703,206, 34,305 and -154,614 from 2023/2024 to 2025/2026. Table notes 4 and 16: 2025/2026 is preliminary. Levels plan: 380,000 permanent residents in each of 2027, 2028 and 2029",
     "checkedBy": "data",
     "sources": [
       {
@@ -1608,11 +1790,11 @@
         "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710001401"
       },
       {
-        "name": "Summary of the 2027-2029 plan by an immigration law firm",
-        "url": "https://immigration.ca/2027-2029-immigration-levels-plan-budget-2026/"
+        "name": "Government of Canada, tables of the 2027-2029 Immigration Levels Plan",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels/supplementary-immigration-levels-2027-2029.html"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
   },
   {
     "id": "us-export-share",
@@ -1624,17 +1806,63 @@
     "region": "Canada",
     "basis": "measured",
     "direction": "neutral",
-    "between": "The share was 75.7 in 2015, 74.9 in 2019, 76.9 in 2023 and 75.7 in 2024.",
-    "catch": "This counts goods only, not services such as tourism or software. Some goods cross the border several times while they are being made and are counted each time.",
-    "evidence": "Table 12-10-0011, exports, balance of payments basis, unadjusted, sum of 12 months: 555,057 of 776,520 million dollars in 2025",
+    "between": "The share was 72.1 in 2011, 71.8 in 2020, the first year of COVID-19, and 76.9 in 2023.",
+    "catch": "This counts goods only, not services such as tourism. In 2024, before new United States tariffs (import taxes), the share was 75.7. 2002 was the highest year in this table, which starts in 1997.",
+    "evidence": "Table 12-10-0011, exports, balance of payments basis, unadjusted, sum of 12 months: 555,057 of 776,520 million dollars in 2025; 587,621 of 775,891 in 2024. Tariffs from March 2025: The Daily, 5 June 2025. 2002 is the highest yearly share from 1997 to 2025",
     "checkedBy": "data",
     "sources": [
       {
         "name": "Statistics Canada, table 12-10-0011",
         "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210001101"
+      },
+      {
+        "name": "Statistics Canada, The Daily, 19 February 2026",
+        "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260219/dq260219a-eng.htm"
+      },
+      {
+        "name": "Statistics Canada, The Daily, 5 June 2025",
+        "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250605/dq250605a-eng.htm"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "us-tariffs-2025",
+    "chapter": 8,
+    "role": "stop",
+    "claim": "In 2025, the United States put tariffs (taxes on imports) on Canadian steel, aluminum, cars and lumber, and Canada answered with its own. Canada's goods exports to the United States fell by 5.5 per cent from 2024.",
+    "value": "Down 5.5 per cent",
+    "year": "2024 to 2025",
+    "region": "Canada",
+    "basis": "measured",
+    "direction": "neutral",
+    "between": "Exports to the United States jumped to $58 billion in January 2025, before the tariffs. They fell to $41 billion in May and were $45 billion in December. From January to October 2026 they rose again, but their share of all exports fell to 68.6 per cent.",
+    "catch": "Most Canadian goods still entered tariff-free under a trade deal. Canada removed many of its own tariffs in September 2025. Exports to other countries rose 18 per cent, as sales of gold and silver grew. In late December 2026, the two countries were still negotiating.",
+    "evidence": "Tariffs and replies: Congressional Research Service, 5 December 2025, table 1 and page 2. Exports: table 12-10-0011, balance of payments basis, unadjusted, 12 months: to the United States 587,621 million dollars in 2024 and 555,057 in 2025; to all others 188,270 and 221,463; January to October 2026 511,855 against 467,099 a year before. Months in \"between\" are seasonally adjusted. Table 12-10-0163: gold, silver and platinum metals 49,113 in 2024 and 68,925 in 2025, to all countries. Talks: CBC, 2 December 2026. Congressional Research Service, page 2: Canada removed many tariffs on 1 September 2025. January to October 2026: table 12-10-0011",
+    "checkedBy": "page",
+    "sources": [
+      {
+        "name": "US Congressional Research Service, December 2025 (PDF)",
+        "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF12595/IF12595.26.pdf"
+      },
+      {
+        "name": "Statistics Canada, table 12-10-0011",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210001101"
+      },
+      {
+        "name": "Statistics Canada, table 12-10-0163",
+        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210016301"
+      },
+      {
+        "name": "CBC News, 2 December 2026",
+        "url": "https://www.cbc.ca/news/politics/trump-tariff-deal-canada-progress-9.7445269"
+      },
+      {
+        "name": "CBC News, December 2026",
+        "url": "https://www.cbc.ca/news/politics/carney-trump-trade-negotiations-interview-9.7467811"
+      }
+    ],
+    "checked": "2026-12-30"
   },
   {
     "id": "poverty-rate",
@@ -1714,8 +1942,8 @@
     "region": "British Columbia",
     "basis": "measured",
     "direction": "neutral",
-    "catch": "The 2014 case left out privately owned land. In the 2025 case some of the land is in private hands, and the judge said both titles exist at once until talks or a later case settle it. That ruling is being appealed.",
-    "evidence": "Supreme Court Reports [2014] 2 S.C.R. 257, summary; Cowichan Tribes v. Canada, 2025 BCSC 1490, executive summary",
+    "catch": "The 2014 case left out privately owned land. In the 2025 case, the judge called most federal and city titles there \"defective and invalid\", but delayed that for 18 months. The judge also found that the government grants behind private titles unjustifiably infringe Cowichan title. The Cowichan did not challenge the private titles, which stay valid until talks or a later case settle it. The ruling is being appealed.",
+    "evidence": "Supreme Court Reports [2014] 2 S.C.R. 257, summary. Cowichan Tribes v. Canada, 2025 BCSC 1490: paragraph 7 and declarations in paragraph 3724 (government titles), paragraphs 2188 to 2190 (both titles can exist together), paragraph 3588 (private titles not challenged, valid for now). Appeal: news report of 23 December 2026; paragraphs 3588, 3638 and 3724",
     "checkedBy": "page",
     "sources": [
       {
@@ -1727,11 +1955,11 @@
         "url": "https://www.bccourts.ca/jdb-txt/sc/25/14/2025BCSC1490cor1.htm"
       },
       {
-        "name": "Wikipedia, for the status of the appeal",
-        "url": "https://en.wikipedia.org/wiki/Cowichan_Tribes_v._Canada"
+        "name": "Global News, 23 December 2026, for the status of the appeal",
+        "url": "https://globalnews.ca/news/12204920/cowichan-nation-limit-private-property-sales-richmond-land-dispute/"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
   },
   {
     "id": "water-advisories",
@@ -1789,10 +2017,14 @@
     "region": "Quebec",
     "basis": "measured",
     "direction": "neutral",
-    "catch": "Quebec had used the \"notwithstanding\" clause to protect the law. Supporters say it keeps the state neutral on religion. Opponents say it shuts out religious minorities. The court also said judges can still declare that such a law goes against Charter rights.",
-    "evidence": "News report of 27 November 2026 and legal commentary",
+    "catch": "Quebec had used the \"notwithstanding\" clause to protect the law. Supporters say it keeps the state neutral on religion. Opponents say it shuts out religious minorities. By 4 judges to 3, the court also said judges can still declare that such a law goes against Charter rights. It made no such declaration in this case.",
+    "evidence": "Supreme Court of Canada, Case in Brief, 2026 SCC 41: summary, and \"Breakdown of the decision\" (Justices Karakatsanis, Kasirer, Martin and O'Bonsawin on declarations). News report of 27 November 2026 and legal commentary",
     "checkedBy": "page",
     "sources": [
+      {
+        "name": "Supreme Court of Canada, Case in Brief: English Montreal School Board v. Quebec, 2026 SCC 41 (PDF)",
+        "url": "https://www.scc-csc.ca/pdf/cb/2026/41231-eng.pdf"
+      },
       {
         "name": "CBC News",
         "url": "https://www.cbc.ca/news/canada/montreal/livestory/quebec-bill-21-supreme-court-of-canada-ruling-9.7434446"
@@ -1802,7 +2034,7 @@
         "url": "https://www.policymagazine.ca/the-major-takeaways-from-novembers-quebec-court-rulings/"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2026-12-30"
   },
   {
     "id": "alberta-federal-money",

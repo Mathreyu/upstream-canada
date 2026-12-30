@@ -114,7 +114,7 @@ test('each chapter is introduced: the first on the way, the others at the end of
 test('the title card says how long the trip is, and offers to carry on a saved one', () => {
   document.body.innerHTML = readFileSync('index.html', 'utf8').split(/<body[^>]*>/)[1].split('<script')[0];
   const start = document.querySelector('#start'), fresh = document.querySelector('#fresh');
-  showTitle({ saved: null, ready: false }); expect(text(document.querySelector('#length'))).toBe(`${STOPS.length} stops, about 45 minutes. You can stop and come back later.`); expect(STOPS).toHaveLength(52);
+  showTitle({ saved: null, ready: false }); expect(text(document.querySelector('#length'))).toBe(`${STOPS.length} stops, about 45 minutes. You can stop and come back later.`); expect(STOPS).toHaveLength(55);
   expect([start.disabled, text(start), fresh.hidden]).toEqual([true, 'Loading the river…', true]);
   showTitle({ saved: null, ready: true }); expect([start.disabled, text(start), fresh.hidden]).toEqual([false, 'Get in the canoe', true]);
   showTitle({ saved: 'c4-1867', ready: true }); expect([text(start), fresh.hidden, text(fresh)]).toEqual(['Carry on from 1867', false, 'Start from the beginning']);
