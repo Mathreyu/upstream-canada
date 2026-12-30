@@ -175,6 +175,12 @@ export function crates(B, [x, y, z], n, seed = 1, colours = ['#b08a5c', '#9a7448
   for (let i = 0; i < n; i++) { const a = hash(seed, i), k = 0.6 + hash(i, seed) * 0.35, lift = i > n * 0.6 ? 0.72 : 0, px = x + ((i % 3) - 1) * 0.95 + a * 0.15, pz = z + ((Math.floor(i / 3) % 3) - 1) * 0.95; B.box(k, 0.7, k, colours[i % colours.length], px, y + lift, pz, { ry: (a - 0.5) * 0.5 }).box(k + 0.04, 0.08, k + 0.04, dark(colours[i % colours.length], 0.7), px, y + lift + 0.3, pz, { ry: (a - 0.5) * 0.5 }); }
 }
 export const lamp = (B, G, [x, y, z], { h = 3.8, lit, post = '#2f3640' } = {}) => { B.rod([x, y, z], [x, y + h, z], 0.08, post, 0.05, 5).box(0.5, 0.08, 0.5, post, x, y + h + 0.5, z); (lit ? G : B).box(0.34, 0.48, 0.34, lit ? '#ffc873' : '#f4ecd4', x, y + h, z, { boost: lit ? 2 : 1 }); };
+/** Trees without leaves: a trunk that splits into thinner and thinner branches. list: [x, y, z, height]. All of them share one shape, turned and stretched. */
+export function bareTrees({ inst }, list, { colour = '#6f5a4c', reach = 150, seed = 3 } = {}) {
+  const b = new Bag(), grow = (from, dir, l, w, k) => { const to = from.map((v, i) => v + dir[i] * l); b.rod(from, to, w, '#ffffff', w * 0.62, k ? 5 : 3); if (!k) return; const n = LITE || k < 3 ? 2 : 3; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + hash(l * 31 + i, k * 7 + seed) * 2.4, lean = 0.42 + hash(k + i, l * 17 + seed) * 0.36, d = [dir[0] + Math.cos(a) * lean, dir[1] * 0.92 + 0.08, dir[2] + Math.sin(a) * lean], m = Math.hypot(...d); grow(i ? from.map((v, j) => v + dir[j] * l * (0.72 + i * 0.1)) : to, d.map((v) => v / m), l * (0.66 + hash(i, k + seed) * 0.14), w * 0.6, k - 1); } };
+  grow([0, 0, 0], [0, 1, 0], 0.34, 0.034, LITE ? 3 : 4); const m = b.mesh(MAT.wood);
+  inst(m.geometry, MAT.wood, list, (o, [x, y, z, h], c, i) => { o.position.set(x, y - 0.1, z); o.scale.set(h * 1.05, h, h * 1.05); o.rotation.y = i * 2.4; c.set(colour).offsetHSL(0, 0, ((i * 0.618) % 1) * 0.08 - 0.04); }, { reach });
+}
 /** Gulls: two bent wings each, circling. */
 export function gulls({ r, scene }, n, s, lat, y = 10, wide = 14) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -0.25, 0, 0, 0.25, -0.75, 0.22, 0.12, 0, 0, 0.25, 0, 0, -0.25, 0.75, 0.22, 0.12], 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Array(6).fill([0, 1, 0]).flat(), 3));

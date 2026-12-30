@@ -4,6 +4,7 @@
  * - 1915, a harbour tug passes: a working boat of any large port, drawn from general knowledge and not from a source about that day;
  * - 1916, an osprey takes a fish: it hovers at 10 to 30 m, then dives: Hinterland Who's Who, "Osprey"; the bird of Nova Scotia since 1994: Wikipedia, "Osprey". Not recorded at Pictou that evening;
  * - 1917, the ferry to Lévis comes through the ice: winter ferries built in 1910 linked Quebec and Lévis all year: Ville de Québec, "Traverse Québec-Lévis" (search text). How she looked is a choice;
+ * - 1922, long-tailed ducks dive one after another and come up again: great numbers of them winter on Lake Ontario, and they dive for their food: Sea Duck Joint Venture, "Atlas of Sea Duck Key Habitat Sites", western Lake Ontario; Toronto Field Naturalists, winter ducks. Not recorded in the harbour that week;
  * - 1931, a beaver swims home with a branch: beavers live on woody stems in winter: Hinterland Who's Who, "Beaver". That one lived below Parliament that year is not recorded;
  * - 1939, an eider with ducklings: eiders nest on the islands of Nova Scotia's Atlantic coast in May and June: FACETS, 2023; Nova Scotia Department of Natural Resources (search text);
  * - 1941, a Canso flying boat passes over: the air force's flying boats were based at Dartmouth, across the harbour: Wikipedia, "RCAF Station Dartmouth" and "Consolidated PBY Catalina". No marks, no bombs;
@@ -41,6 +42,17 @@ function ferry(r) {
   const g = r.stop, m = steamer({ len: 24, beam: 5.6, free: 2.1, sheer: 0.9, colour: '#2a2c34', boot: '#7a2f2a', line: '#e8dcc4', house: [{ z0: -0.6, z1: 0.62, w: 4.2, h: 2.4 }, { z0: -0.46, z1: -0.24, w: 2.4, h: 1.8, y: 2.5, colour: '#f2ead8' }], funnels: [{ z: 0.02, h: 5.6, r: 0.75, y: 2.4, colour: '#23242a' }], masts: [-0.72], mast: 6, ports: 8, lit: true }), smoke = puffs(r, '#6f6678');
   sailBy(r, m, { at: g - 50, secs: 17, from: g + 24, lat: upright() ? -9.4 : -10.6, half: 2.8, long: 12, bob: 0.02 }, (p, t, s, b) => { m.position.y -= 0.1; smoke(m.position.x, 10.4, m.position.z, t, -1, m.visible && p < 1 && s > b.s - 24); });
   r.updates.push((t) => { if (!m.visible) smoke(0, 0, 0, t, 0, false); });
+}
+
+/** Drakes in winter: white and dark brown, with a long thin tail. They cross in a loose group, dive in turn and come up a little further on. */
+function longTails(r) {
+  const g = r.stop, near = upright(), one = (i) => { const b = new Bag(), w = '#f4f1ea', d = '#4a342a'; b.ball(0.3, w, 0, 0.07, 0.04, [0.9, 0.72, 1.6]).ball(0.27, d, 0, 0.12, -0.24, [0.95, 0.76, 0.95]).box(0.2, 0.06, 0.72, d, 0, 0.27, 0.12).rod([0, 0.16, -0.38], [0, 0.44, -0.44], 0.11, w, 0.1).ball(0.165, w, 0, 0.52, -0.5, [0.9, 0.95, 1.15]).ball(0.08, '#6a4a3a', 0.1, 0.48, -0.44, [0.6, 1.1, 1.1]).ball(0.08, '#6a4a3a', -0.1, 0.48, -0.44, [0.6, 1.1, 1.1]).at(new THREE.ConeGeometry(0.06, 0.2, 5), '#d88a94', 0, 0.49, -0.74, { rx: -PI / 2 }).ball(0.022, '#1a1614', 0.12, 0.57, -0.58).ball(0.022, '#1a1614', -0.12, 0.57, -0.58); if (i % 3 !== 2) b.rod([0, 0.13, 0.44], [0, 0.42, 1.12], 0.04, d, 0.014, 4); const m = b.mesh(MAT.moving); m.scale.setScalar(1.5); return m; };
+  const n = 7, all = Array.from({ length: n }, (_, i) => one(i)), rings = all.map(() => splash(r, 0.55)), at = all.map(() => null);
+  once(r, { at: g - 48, secs: 13, hide: false }, all, (p, t, b) => all.forEach((m, i) => {
+    const s = g - 24 + p * 9 + i * 1.9, want = (near ? -3.3 : -5.8) - (i % 3) * (near ? 1.3 : 1.9), lat = Math.abs(s - b.s) < 5 ? Math.min(want, b.lat - 2.8) : want; at[i] = at[i] === null ? lat : at[i] + (lat - at[i]) * 0.06;
+    const q = p * 2.3 - 0.35 - i * 0.075, u = q - Math.floor(q), under = q > 0 && q < 2 ? smooth(0, 0.07, u) * (1 - smooth(0.4, 0.47, u)) : 0, X = r.c(s) + at[i];
+    m.visible = under < 0.97; m.position.set(X, 0.03 + sin(t * 2 + i) * 0.03 - under * 1.3, -s); m.rotation.set(u < 0.4 ? -under * 1.2 : under * 0.5, heading(r, s) - 0.35 + sin(i * 5) * 0.2, 0, 'YXZ'); rings[i](X, -s - 0.4, q > 0 && q < 2 ? (u < 0.4 ? u / 0.16 : (u - 0.41) / 0.16) : 0);
+  }));
 }
 
 function beaver(r) {
@@ -85,4 +97,4 @@ function humpback(r) {
   const m = b.mesh(MAT.moving); leaps(r, { at: g - 47, secs: 10, size: 3.4, wet: 0.2 }, m, [{ p: 0.03, d: 0.24, s: g - 6, lat: up ? -3.4 : -7, yaw: -0.9, high: 0.7, deep: 2.4, far: 9 }, { p: 0.36, d: 0.27, s: g + 9, lat: up ? -3 : -6.4, yaw: -1.15, high: 3.7, deep: 3.4, far: 6, roll: 1.5 }]);
 }
 
-export const SIX = { 'c6-1914': porpoises, 'c6-1915': tug, 'c6-1916': osprey, 'c6-1917': ferry, 'c6-1931': beaver, 'c6-1939': eiders, 'c6-1941': flyingBoat, 'c6-1942': cormorant, 'c6-1945': runners, 'c6-1948': humpback };
+export const SIX = { 'c6-1914': porpoises, 'c6-1915': tug, 'c6-1916': osprey, 'c6-1917': ferry, 'c6-1922': longTails, 'c6-1931': beaver, 'c6-1939': eiders, 'c6-1941': flyingBoat, 'c6-1942': cormorant, 'c6-1945': runners, 'c6-1948': humpback };
