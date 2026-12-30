@@ -5,16 +5,16 @@ export const STOPS = [
     guess: { question: 'Saskatchewan’s public insurance for doctors’ care was set to start on 1 July 1962. What did most doctors do that day?', options: ['They joined the plan', 'They lowered their fees', 'They went on strike'], right: 2 },
   },
   {
-    chapter: 7, reach: 'c7-1963', year: 1963, place: 'Shawinigan, Quebec', factIds: ['quiet-revolution'], sticker: 'c7-bulb',
+    chapter: 7, reach: 'c7-1963', year: 1963, place: 'Shawinigan, Quebec', factIds: ['quiet-revolution'], sticker: 'c7-bulb', stickerName: 'Light bulb',
     guess: { question: 'In Quebec’s 1962 election, the Liberals’ slogan was “Maîtres chez nous”. What did they mean?', options: ['We are our own masters', 'French is our language', 'Lower taxes for all'], right: 0 },
   },
   {
-    chapter: 7, reach: 'c7-1967expo', year: 1967, place: 'Expo 67, Montreal', factIds: ['expo-67'], sticker: 'c7-dome',
+    chapter: 7, reach: 'c7-1967expo', year: 1967, place: 'Expo 67, Montreal', factIds: ['expo-67'], sticker: 'c7-dome', stickerName: 'Dome',
     guess: { question: 'In 1967, about 20 million people lived in Canada. How many paid admissions did the world’s fair in Montreal count in six months?', label: 'million admissions', min: 0, max: 100, step: 1, start: 10, answer: 50, near: 8, better: 0 },
   },
   {
-    chapter: 7, reach: 'c7-1967', year: 1967, place: 'Vancouver airport, on the Fraser River', factIds: ['points-system-1967'], sticker: 'c7-plane',
-    guess: { question: 'From October 1967, Canada gave points to people who wanted to immigrate. Which of these gave points?', options: ['Their religion', 'Their work skills', 'Their country of birth'], right: 1 },
+    chapter: 7, reach: 'c7-1967', year: 1967, place: 'Vancouver airport, on the Fraser River', factIds: ['points-system-1967'], sticker: 'c7-plane', stickerName: 'Airplane',
+    guess: { question: 'From October 1967, Canada gave points to people who wanted to immigrate. Which of these gave points?', options: ['Their work skills', 'Their religion', 'Their country of birth'], right: 0 },
   },
   { chapter: 7, reach: 'c7-1970', year: 1970, place: 'Montreal, by the Lachine Canal', factIds: ['october-crisis-1970'], quiet: true },
   { chapter: 7, reach: 'c7-1973', year: 1973, place: 'A Nisga’a village on the Nass River', factIds: ['nisgaa-1973'] },

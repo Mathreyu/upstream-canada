@@ -6,19 +6,19 @@ const SCHOOL = 'A national commission said these schools were created to separat
 
 export const STOPS = [
   {
-    chapter: 5, reach: 'c5-1870', year: 1870, place: 'Red River, today Winnipeg', factIds: ['ruperts-land', 'manitoba-act-1870'], second: 'The same year, at Red River', sticker: 'c5-steamer',
+    chapter: 5, reach: 'c5-1870', year: 1870, place: 'Red River, today Winnipeg', factIds: ['ruperts-land', 'manitoba-act-1870'], second: 'The same year, at Red River', sticker: 'c5-steamer', stickerName: 'Steamboat',
     guess: { question: 'The Hudson’s Bay Company claimed a huge part of today’s West and North. How much did Canada pay for this claim?', label: 'British pounds', min: 0, max: 2000000, step: 10000, start: 1000000, answer: 300000, near: 100000, better: 0 },
   },
   { chapter: 5, reach: 'c5-1876', year: 1876, place: 'Fort Carlton, Saskatchewan', factIds: ['treaty-6-1876'], line: TREATY },
   { chapter: 5, reach: 'c5-batoche', year: 1885, place: 'Batoche, today Saskatchewan', factIds: ['resistance-1885', 'indian-act-bans'], line: BATOCHE, second: 'A ban made law one year earlier', quiet: true },
   {
-    chapter: 5, reach: 'c5-1885', year: 1885, place: 'Fraser Canyon, British Columbia', factIds: ['railway-1885'], sticker: 'c5-train',
+    chapter: 5, reach: 'c5-1885', year: 1885, place: 'Fraser Canyon, British Columbia', factIds: ['railway-1885'], sticker: 'c5-train', stickerName: 'Train',
     guess: { question: 'Canada wanted a railway to the Pacific. What did it give a private company to get one?', options: ['Money, but no land', 'Land, but no money', 'Money, land and finished track'], right: 2 },
   },
   { chapter: 5, reach: 'c5-1904', year: 1904, place: 'Vancouver harbour', factIds: ['head-tax'], line: TAX, quiet: true },
   { chapter: 5, reach: 'c5-1907', year: 1907, place: 'A residential school on the prairies', factIds: ['residential-schools', 'bryce-1907'], line: SCHOOL, second: 'A doctor’s report from this year', quiet: true },
   {
-    chapter: 5, reach: 'c5-1911', year: 1911, place: 'Farm country on the prairies', factIds: ['prairie-growth'], sticker: 'c5-elevator',
+    chapter: 5, reach: 'c5-1911', year: 1911, place: 'Farm country on the prairies', factIds: ['prairie-growth'], sticker: 'c5-elevator', stickerName: 'Grain elevator',
     guess: { question: 'In 1901, Manitoba, Saskatchewan and Alberta had 419,512 people. How many did they have in 1911?', label: 'people', min: 0, max: 3000000, step: 10000, start: 600000, answer: 1328121, near: 150000, better: 0 },
   },
 ];

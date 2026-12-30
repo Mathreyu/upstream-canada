@@ -59,7 +59,7 @@ test('the new wording of chapter 6 is what the plan lists', () => {
     [1939, 'The Atlantic coast, Nova Scotia', 'On this voyage, the ship never reached Canada’s coast.', undefined, undefined, undefined, undefined],
     [1941, 'Bedford Basin, Halifax', undefined, 'Supply ships met here before they crossed the Atlantic together. How many fighting ships did Canada’s navy run in this war?', [0, 60, 800], 'Training air crews in Canada', 'Three years later, in France'],
     [1942, 'Steveston, on the Fraser River', 'These boats belonged to Japanese Canadian fishermen. The navy took them.', undefined, undefined, undefined, undefined],
-    [1945, 'A canal town in the Netherlands', undefined, 'People in the Netherlands still send something to Ottawa every year. What do they send?', ['Thousands of candles', 'Thousands of tulips', 'Thousands of letters'], undefined, undefined],
+    [1945, 'A canal town in the Netherlands', undefined, 'People in the Netherlands still send something to Ottawa every year. What do they send?', ['Thousands of tulips', 'Thousands of candles', 'Thousands of letters'], undefined, undefined],
     [1948, 'A fishing village in Newfoundland', undefined, 'In July 1948 the people of Newfoundland voted on joining Canada. Of every 100 votes, how many were for joining?', [0, 75, 100], undefined, undefined],
   ]);
 });

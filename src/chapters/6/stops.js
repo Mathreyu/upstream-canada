@@ -32,11 +32,11 @@ export const STOPS = [
     line: 'These boats belonged to Japanese Canadian fishermen. The navy took them.',
   },
   {
-    chapter: 6, reach: 'c6-1945', year: 1945, place: 'A canal town in the Netherlands', factIds: ['netherlands-1945'], sticker: 'c6-tulip',
-    guess: { question: 'People in the Netherlands still send something to Ottawa every year. What do they send?', options: ['Thousands of candles', 'Thousands of tulips', 'Thousands of letters'], right: 1 },
+    chapter: 6, reach: 'c6-1945', year: 1945, place: 'A canal town in the Netherlands', factIds: ['netherlands-1945'], sticker: 'c6-tulip', stickerName: 'Tulip',
+    guess: { question: 'People in the Netherlands still send something to Ottawa every year. What do they send?', options: ['Thousands of tulips', 'Thousands of candles', 'Thousands of letters'], right: 0 },
   },
   {
-    chapter: 6, reach: 'c6-1948', year: 1948, place: 'A fishing village in Newfoundland', factIds: ['newfoundland-1948'], sticker: 'c6-dory',
+    chapter: 6, reach: 'c6-1948', year: 1948, place: 'A fishing village in Newfoundland', factIds: ['newfoundland-1948'], sticker: 'c6-dory', stickerName: 'Fishing boat',
     guess: { question: 'In July 1948 the people of Newfoundland voted on joining Canada. Of every 100 votes, how many were for joining?', label: 'in every 100 votes', min: 0, max: 100, start: 75, answer: 52, near: 4, better: 0 },
   },
 ];

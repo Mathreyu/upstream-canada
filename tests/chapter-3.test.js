@@ -34,7 +34,7 @@ test('no answer is given away earlier in the chapter, not even in the text on th
 test('the wording for the user to approve', () => {
   expect(STOPS.map((s) => [s.place, s.line ?? s.guess.question, s.guess?.options, s.sticker])).toEqual([
     ['Grand-Pré, today Nova Scotia', 'On 5 September 1755 the men of Grand-Pré were told that they and their families would be removed.', undefined, undefined],
-    ['Bawating, today Sault Ste. Marie', 'In 1763 the King ordered that only the Crown, his government, could buy land from Indigenous nations inside his colonies. Where did the sale have to happen?', ['In a London court', 'At a public meeting', 'At a trading post'], 'c3-fish'],
+    ['Bawating, today Sault Ste. Marie', 'In 1763 the King ordered that only the Crown, his government, could buy land from Indigenous nations inside his colonies. Where did the sale have to happen?', ['At a public meeting', 'In a London court', 'At a trading post'], 'c3-fish'],
     ['Quebec City', 'Britain now ruled Quebec. Which French law did it keep in 1774?', ['All French law', 'The law on crime', 'The law on property'], 'c3-spire'],
     ['Halifax harbour, Nova Scotia', 'On 15 January 1792, 15 ships left Halifax for West Africa.', undefined, undefined],
     ['Queenston, on the Niagara River', 'In March 1793 Chloe Cooley was taken across this river by force, to be sold. In July, Upper Canada passed a law on slavery.', undefined, undefined],

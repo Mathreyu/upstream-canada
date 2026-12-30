@@ -6,16 +6,16 @@ const approved = (factId, label) => { const { question, min, max, step, start, a
 
 export const STOPS = [
   {
-    chapter: 8, reach: 'today', year: 2021, place: 'A river town in our time', factIds: ['indigenous-people-2021', 'indigenous-languages-2021'], second: 'The languages', sticker: 'canoe',
+    chapter: 8, reach: 'today', year: 2021, place: 'A river town in our time', factIds: ['indigenous-people-2021', 'indigenous-languages-2021'], second: 'The languages', sticker: 'canoe', stickerName: 'Canoe',
     guess: { question: 'Think of 100 people in Canada in 2021. How many said they were First Nations, Métis or Inuit?', label: 'in every 100 people', min: 0, max: 40, start: 20, answer: 5, near: 2, better: 0 },
   },
-  { chapter: 8, reach: 'c8-toronto', year: 2021, place: 'Toronto, on Lake Ontario', factIds: ['immigrant-share', 'population-2026', 'immigration-levels'], second: 'Everyone, in 2026', third: 'New permanent residents, and people on temporary permits', sticker: 'c8-ferry', guess: approved('immigrant-share', 'in every 100 people') },
+  { chapter: 8, reach: 'c8-toronto', year: 2021, place: 'Toronto, on Lake Ontario', factIds: ['immigrant-share', 'population-2026', 'immigration-levels'], second: 'Everyone, in 2026', third: 'New permanent residents, and people on temporary permits', sticker: 'c8-ferry', stickerName: 'Ferry', guess: approved('immigrant-share', 'in every 100 people') },
   { chapter: 8, reach: 'c8-homes', year: 2023, place: 'A river city', factIds: ['poverty-rate', 'housing-need'], second: 'A year later: homes', guess: approved('poverty-rate', 'in every 100 people') },
-  { chapter: 8, reach: 'c8-windsor', year: 2025, place: 'Windsor, on the Detroit River', factIds: ['us-export-share'], sticker: 'c8-lorry', guess: approved('us-export-share', 'of every 100 dollars') },
+  { chapter: 8, reach: 'c8-windsor', year: 2025, place: 'Windsor, on the Detroit River', factIds: ['us-export-share'], sticker: 'c8-lorry', stickerName: 'Truck', guess: approved('us-export-share', 'of every 100 dollars') },
   { chapter: 8, reach: 'c8-chilcotin', year: 2025, place: 'Chilcotin country, British Columbia', factIds: ['land-title-rulings', 'water-advisories'], line: 'Two court rulings about who holds title to land', second: 'Across Canada: drinking water on reserves' },
   { chapter: 8, reach: 'c8-iqaluit', year: 2026, place: 'Iqaluit, on Frobisher Bay', factIds: ['nunavut-1999'], line: 'In 1999, in the North' },
   { chapter: 8, reach: 'c8-calgary', year: 2026, place: 'Calgary, on the Bow River', factIds: ['alberta-federal-money', 'alberta-petition-2026', 'alberta-reasons-2026'], line: 'In October 2026, Alberta held a vote. First, three facts from before it.', second: 'How the question came to a vote', third: 'A poll two months before the vote' },
-  { chapter: 8, reach: 'c8-edmonton', year: 2026, place: 'Edmonton, on the North Saskatchewan', factIds: ['alberta-vote-2026', 'quebec-election-2026', 'bill-21-ruling'], second: 'In Quebec, two weeks before the Alberta vote', third: 'A court ruling on a Quebec law, November 2026', sticker: 'c8-leaf', guess: approved('alberta-vote-2026', 'in every 100 votes') },
+  { chapter: 8, reach: 'c8-edmonton', year: 2026, place: 'Edmonton, on the North Saskatchewan', factIds: ['alberta-vote-2026', 'quebec-election-2026', 'bill-21-ruling'], second: 'In Quebec, two weeks before the Alberta vote', third: 'A court ruling on a Quebec law, November 2026', sticker: 'c8-leaf', stickerName: 'Yellow leaf', guess: approved('alberta-vote-2026', 'in every 100 votes') },
 ];
 
 /** The part of the text version that goes with one stop: the same facts in the same order, and the same line. */

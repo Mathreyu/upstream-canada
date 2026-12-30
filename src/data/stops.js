@@ -29,22 +29,22 @@ export const FARM_SOURCE = { name: 'Canada’s History: Making it Count', url: '
  * The stops the canoe visits, in order, chapter by chapter. Chapters 3 to 8 are in src/chapters/. factIds: one card each, up to three.
  * guess: options with right (an index), or a slider with min, max, step, start, answer and near (how far off still counts as close). A stop may have none.
  * line: a sentence above the first card; after a guess it comes under what the visitor guessed. second, third: a short line above that card.
- * sticker: what the suitcase gets. floating: tiles to steer into. quiet: the music thins at the last card and nothing is collected.
+ * sticker: what the suitcase gets, and stickerName: its short plain name. floating: tiles to steer into. quiet: the music thins at the last card and nothing is collected.
  */
 export const STOPS = [
   {
-    chapter: 1, reach: '1535', year: 1535, place: 'Stadacona, today Quebec City', factIds: ['word-canada', 'norse-1021'], second: 'About 500 years earlier', sticker: 'town', floating: { title: 'Words from 1535', none: 'Steer into the floating tiles in 1535 to collect them.', note: 'Spelled as French visitors wrote them. ', items: WORDS, source: WORDS_SOURCE },
+    chapter: 1, reach: '1535', year: 1535, place: 'Stadacona, today Quebec City', factIds: ['word-canada', 'norse-1021'], second: 'About 500 years earlier', sticker: 'town', stickerName: 'Town', floating: { title: 'Words from 1535', none: 'Steer into the floating tiles in 1535 to collect them.', note: 'Spelled as French visitors wrote them. ', items: WORDS, source: WORDS_SOURCE },
     guess: { question: 'The people who lived here used the word “Canada”. What did it mean?', options: ['A great river', 'A town', 'Our land'], right: 1 },
   },
   {
     chapter: 1, reach: '1639', year: 1639, place: 'Wendat country, today Ontario', factIds: ['wendat-villages', 'population-before-contact'], second: 'Across all of today’s Canada', quiet: true,
-    guess: { question: 'French missionaries counted the villages and hamlets in this country. How many did they count?', label: 'villages and hamlets', min: 1, max: 60, start: 10, answer: 32, near: 4, better: 0 },
+    guess: { question: 'French missionaries counted the villages and hamlets in this country. How many did they count?', label: 'villages and hamlets', one: 'village or hamlet', min: 1, max: 60, start: 10, answer: 32, near: 4, better: 0 },
   },
   {
     chapter: 2, reach: '1640', year: 1640, place: 'Wendat country, today Ontario', factIds: ['wendat-epidemics', 'wendat-dispersal-1649'], second: 'Nine years later', quiet: true,
   },
   {
-    chapter: 2, reach: '1666', year: 1666, place: 'Farms near Quebec City', factIds: ['census-1666'], sticker: 'wheat',
+    chapter: 2, reach: '1666', year: 1666, place: 'Farms near Quebec City', factIds: ['census-1666'], sticker: 'wheat', stickerName: 'Wheat',
     floating: { title: 'On the farms in 1666', none: 'Steer into the floating tiles in 1666 to collect them.', note: '', toast: 'Steer to pick up what was on the farms.', items: FARM, source: FARM_SOURCE },
     guess: { question: 'How many colonists did the census list?', label: 'colonists', min: 0, max: 20000, step: 50, start: 10000, answer: 3215, near: 1000, better: 0 },
   },

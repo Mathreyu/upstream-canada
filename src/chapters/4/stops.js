@@ -6,17 +6,17 @@ const ISLAND = 'Ships had to stop at this island, so that doctors could look for
 export const STOPS = [
   { chapter: 4, reach: 'c4-1837', year: 1837, place: 'Saint-Denis, in today’s Quebec', factIds: ['rebellions-lower-canada', 'durham-report-1839'], line: VILLAGE, second: 'Early in 1839, after both uprisings', quiet: true },
   {
-    chapter: 4, reach: '1840', year: 1840, place: 'Red River, today Winnipeg', factIds: ['metis-2021'], line: DESCENDANTS, sticker: 'cart',
+    chapter: 4, reach: '1840', year: 1840, place: 'Red River, today Winnipeg', factIds: ['metis-2021'], line: DESCENDANTS, sticker: 'cart', stickerName: 'Red River cart',
     guess: { question: 'In the 2021 census, how many people in Canada said they were Métis?', label: 'people', min: 0, max: 1800000, step: 10000, start: 900000, answer: 624220, near: 100000, better: 0 },
   },
   { chapter: 4, reach: 'c4-1847', year: 1847, place: 'Grosse Île, near Quebec City', factIds: ['famine-migration-1847'], line: ISLAND, quiet: true },
   {
-    chapter: 4, reach: 'c4-1848', year: 1848, place: 'Montreal', factIds: ['responsible-government-1848'], sticker: 'c4-sleigh',
-    guess: { question: 'In March 1848 a new government took office in Montreal. Who had chosen it?', options: ['The British Parliament', 'Church leaders', 'The elected majority'], right: 2 },
+    chapter: 4, reach: 'c4-1848', year: 1848, place: 'Montreal', factIds: ['responsible-government-1848'], sticker: 'c4-sleigh', stickerName: 'Sleigh',
+    guess: { question: 'In March 1848 a new government took office in Montreal. Who had chosen it?', options: ['The elected majority', 'The British Parliament', 'Church leaders'], right: 0 },
   },
   {
     // The army and the post office went to the federal government: British North America Act, 1867, section 91(5) and (7). Hospitals: section 92(7).
-    chapter: 4, reach: 'c4-1867', year: 1867, place: 'Ottawa', factIds: ['confederation-1867'], sticker: 'c4-raft',
+    chapter: 4, reach: 'c4-1867', year: 1867, place: 'Ottawa', factIds: ['confederation-1867'], sticker: 'c4-raft', stickerName: 'Timber raft',
     guess: { question: 'In 1867 a law split the work of government between Ottawa and the provinces. Which of these went to the provinces?', options: ['The army', 'Hospitals', 'The post office'], right: 1 },
   },
 ];

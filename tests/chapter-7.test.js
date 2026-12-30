@@ -48,7 +48,7 @@ test('chapter 7 keeps its wording', () => {
     ['Saskatoon, Saskatchewan', 'Saskatchewan’s public insurance for doctors’ care was set to start on 1 July 1962. What did most doctors do that day?', ['They joined the plan', 'They lowered their fees', 'They went on strike'], undefined],
     ['Shawinigan, Quebec', 'In Quebec’s 1962 election, the Liberals’ slogan was “Maîtres chez nous”. What did they mean?', ['We are our own masters', 'French is our language', 'Lower taxes for all'], undefined],
     ['Expo 67, Montreal', 'In 1967, about 20 million people lived in Canada. How many paid admissions did the world’s fair in Montreal count in six months?', [0, 10, 100], undefined],
-    ['Vancouver airport, on the Fraser River', 'From October 1967, Canada gave points to people who wanted to immigrate. Which of these gave points?', ['Their religion', 'Their work skills', 'Their country of birth'], undefined],
+    ['Vancouver airport, on the Fraser River', 'From October 1967, Canada gave points to people who wanted to immigrate. Which of these gave points?', ['Their work skills', 'Their religion', 'Their country of birth'], undefined],
     ['Montreal, by the Lachine Canal', undefined, undefined, undefined], ['A Nisga’a village on the Nass River', undefined, undefined, undefined],
     ['Oil country, Alberta', 'In October 1980, Ottawa put new taxes on oil and gas, and Alberta’s oil was sold to the rest of Canada at a discount. What did Alberta’s premier do?', ['He raised the price of gas', 'He closed the border', 'He cut oil production'], undefined],
     ['Ottawa, on the Ottawa River', undefined, undefined, 'English and French, from 1961 to 2021'],

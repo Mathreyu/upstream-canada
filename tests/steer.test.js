@@ -3,7 +3,7 @@
 import { test, expect, vi } from 'vitest';
 import { STOPS } from '../src/data/stops.js';
 import { guessCard } from '../src/ui/stopCards.js';
-import { LANES, answersAt, askAt, drive, laneOf, nextStep, startAt, steers, waitAt } from '../src/journey/steps.js';
+import { LANES, answersAt, askAt, drive, laneOf, nextStep, startAt, steerHint, steers, waitAt } from '../src/journey/steps.js';
 
 const boat = (s = 0) => ({ s, lat: 0, v: 0, vx: 0 });
 const paddle = (from, goal) => { const b = boat(from); let t = 0; while (t < 60 && !drive(b, { go: true, goal, dir: 0, room: 10, side: 1 }, 1 / 60)) t += 1 / 60; return t; };
@@ -36,8 +36,16 @@ test('with reduced motion, and for sliders, the question stays on a card', () =>
 });
 test('the answers can be pressed as well, and have the letters that float on the river', () => {
   const done = vi.fn(), s = STOPS.find((x) => x.year === 1763), card = guessCard(s, done, { steer: true }), picks = [...card.querySelectorAll('[data-pick]')];
-  expect(picks.map((b) => b.textContent)).toEqual(['A In a London court', 'B At a public meeting', 'C At a trading post']); picks[2].click(); expect(done).toHaveBeenCalledWith(2);
+  expect(picks.map((b) => b.textContent)).toEqual(['A At a public meeting', 'B In a London court', 'C At a trading post']); picks[2].click(); expect(done).toHaveBeenCalledWith(2);
   expect(card.querySelector('.how').textContent).toBe('Steer into A, B or C, or press one.'); expect(guessCard(s, done).querySelector('.how, .letter')).toBeNull();
+});
+test('the right answer is A, B and C about as often, and never three times in a row', () => {
+  const right = STOPS.filter(steers).map((s) => s.guess.right);
+  expect([0, 1, 2].map((n) => right.filter((r) => r === n).length)).toEqual([5, 4, 5]); expect(right.join('')).not.toMatch(/000|111|222/);
+});
+test('the start line says how to steer with keys, or with a finger', () => {
+  expect(steerHint(false)).toBe('Your canoe paddles by itself. Steer with the arrow keys to pick up the words.');
+  expect(steerHint(true)).toBe('Your canoe paddles by itself. Hold a finger on the left or right of the river to steer.');
 });
 test('nothing shows which answer is right before the visitor chooses', () => {
   for (const s of STOPS.filter(steers)) { const picks = [...guessCard(s, () => {}, { steer: true }).querySelectorAll('[data-pick]')]; expect(new Set(picks.map((b) => b.className)).size).toBe(1); }

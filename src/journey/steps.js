@@ -4,6 +4,8 @@
 export const steers = (stop) => stop.guess?.options?.length === 3;
 /** How far before the stop the canoe sets off, how far before it the answers float, and how far before the answers it waits. */
 const RUN = 52, ANSWERS = 10, WAIT = 16;
+/** The line that says how to steer, for a finger or for the arrow keys. */
+export const steerHint = (touch) => `Your canoe paddles by itself. ${touch ? 'Hold a finger on the left or right of the river to steer.' : 'Steer with the arrow keys to pick up the words.'}`;
 /** Where the canoe sets off. A stretch with things to pick up keeps its full length. */
 export const startAt = (stop, goal) => (stop.floating ? 0 : goal - RUN);
 export const answersAt = (goal) => goal - ANSWERS;

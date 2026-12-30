@@ -5,11 +5,11 @@ export const STOPS = [
     chapter: 3, reach: 'c3-1755', year: 1755, place: 'Grand-Pré, today Nova Scotia', factIds: ['acadian-deportation'], line: 'On 5 September 1755 the men of Grand-Pré were told that they and their families would be removed.', quiet: true,
   },
   {
-    chapter: 3, reach: 'c3-1763', year: 1763, place: 'Bawating, today Sault Ste. Marie', factIds: ['royal-proclamation-1763'], sticker: 'c3-fish',
-    guess: { question: 'In 1763 the King ordered that only the Crown, his government, could buy land from Indigenous nations inside his colonies. Where did the sale have to happen?', options: ['In a London court', 'At a public meeting', 'At a trading post'], right: 1 },
+    chapter: 3, reach: 'c3-1763', year: 1763, place: 'Bawating, today Sault Ste. Marie', factIds: ['royal-proclamation-1763'], sticker: 'c3-fish', stickerName: 'Whitefish',
+    guess: { question: 'In 1763 the King ordered that only the Crown, his government, could buy land from Indigenous nations inside his colonies. Where did the sale have to happen?', options: ['At a public meeting', 'In a London court', 'At a trading post'], right: 0 },
   },
   {
-    chapter: 3, reach: 'c3-1774', year: 1774, place: 'Quebec City', factIds: ['quebec-act-1774'], sticker: 'c3-spire',
+    chapter: 3, reach: 'c3-1774', year: 1774, place: 'Quebec City', factIds: ['quebec-act-1774'], sticker: 'c3-spire', stickerName: 'Church tower',
     guess: { question: 'Britain now ruled Quebec. Which French law did it keep in 1774?', options: ['All French law', 'The law on crime', 'The law on property'], right: 2 },
   },
   {

@@ -24,7 +24,7 @@ test('the wording of the stops is the wording in the plan', () => {
     ['Saint-Denis, in today’s Quebec', 'In November 1837, rebels and British soldiers fought in this village.', 'Early in 1839, after both uprisings', undefined, undefined],
     ['Red River, today Winnipeg', 'Their descendants today', undefined, 'In the 2021 census, how many people in Canada said they were Métis?', undefined],
     ['Grosse Île, near Quebec City', 'Ships had to stop at this island, so that doctors could look for disease.', undefined, undefined, undefined],
-    ['Montreal', undefined, undefined, 'In March 1848 a new government took office in Montreal. Who had chosen it?', ['The British Parliament', 'Church leaders', 'The elected majority']],
+    ['Montreal', undefined, undefined, 'In March 1848 a new government took office in Montreal. Who had chosen it?', ['The elected majority', 'The British Parliament', 'Church leaders']],
     ['Ottawa', undefined, undefined, 'In 1867 a law split the work of government between Ottawa and the provinces. Which of these went to the provinces?', ['The army', 'Hospitals', 'The post office']],
   ]);
 });
