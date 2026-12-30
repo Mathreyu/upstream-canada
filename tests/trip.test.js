@@ -4,7 +4,9 @@ import facts from '../src/data/facts.json';
 import { STOPS, WORDS } from '../src/data/stops.js';
 import { PLACES } from '../src/places.js';
 import { STORY } from '../src/story.js';
-import { endCard, firstCard, guessCard, laterCard } from '../src/ui/stopCards.js';
+import { chapterStart, endCard, firstCard, guessCard, laterCard } from '../src/ui/stopCards.js';
+import { showTitle } from '../src/ui/title.js';
+import { readFileSync } from 'node:fs';
 import { drive, nextStep, safeDt } from '../src/journey/steps.js';
 
 const fact = (id) => facts.find((f) => f.id === id);
@@ -70,8 +72,52 @@ test('a slider with a wide range moves in useful steps, and big numbers have com
   for (const { guess: g } of STOPS) if (g?.max) { const step = g.step ?? 1; expect((g.max - g.min) / step).toBeLessThanOrEqual(1000); const k = (g.start - g.min) / step; expect(Math.abs(k - Math.round(k))).toBeLessThan(1e-9); }
   const stop = STOPS.find((s) => s.year === 1840); const card = guessCard(stop, nop);
   expect(text(card.querySelector('output'))).toContain('900,000'); expect(card.querySelector('input').getAttribute('aria-valuetext')).toContain('900,000');
-  const answered = firstCard(stop, 1200000, fact('metis-2021'), nop); expect([...answered.querySelectorAll('.tag')].map(text)).toEqual(['You guessed 1,200,000. The real figure is lower.', 'Their descendants today']);
-  expect([...firstCard(stop, null, fact('metis-2021'), nop).querySelectorAll('.tag')].map(text)).toEqual(['Their descendants today']);
+  const answered = firstCard(stop, 1200000, fact('metis-2021'), nop); expect([...answered.querySelectorAll('.tag')].map(text)).toEqual(['You guessed 1,200,000 people. The answer: 624,220 people.', 'Their descendants today']);
+  expect([...firstCard(stop, null, fact('metis-2021'), nop).querySelectorAll('.tag')].map(text)).toEqual(['The answer: 624,220 people.', 'Their descendants today']);
+});
+const at = (year, reach) => STOPS.find((s) => s.year === year && (!reach || s.reach === reach));
+const said = (stop, guess) => text(firstCard(stop, guess, fact(stop.factIds[0]), nop).querySelector('.said'));
+test('the line above the answer card gives the answer, whatever was guessed', () => {
+  expect(said(at(1535), 1)).toBe('Yes: a town.');
+  expect(said(at(1535), 0)).toBe('You guessed “A great river”. The answer: a town.');
+  expect(said(at(1535), null)).toBe('The answer: a town.');
+  const expo = at(1967, 'c7-1967expo');
+  expect(said(expo, 10)).toBe('You guessed 10 million admissions. The answer: 50 million admissions.');
+  expect(said(expo, 48)).toBe('Close. You guessed 48 million admissions. The answer: 50 million admissions.');
+  expect(said(expo, null)).toBe('The answer: 50 million admissions.');
+  expect(said(at(1639), 1)).toBe('You guessed 1 village or hamlet. The estimate: 32 villages and hamlets.');
+  expect(said(at(1639), 30)).toBe('Close. You guessed 30 villages and hamlets. The estimate: 32 villages and hamlets.');
+  expect(said(at(1639), null)).toBe('The estimate: 32 villages and hamlets.');
+  expect(said(at(1915), 80)).toBe('You guessed 80 in every 100 people. The answer: 51 in every 100 people.');
+  expect(said(at(1911), 600000)).toBe('You guessed 600,000 people. The answer: 1,328,121 people.');
+});
+test('every question has its answer in that line, with its own unit or words', () => {
+  for (const s of STOPS) {
+    if (!s.guess) continue; const g = s.guess, lead = fact(s.factIds[0]).basis === 'estimate' ? 'The estimate' : 'The answer';
+    const right = g.options ? g.options[g.right][0].toLowerCase() + g.options[g.right].slice(1) : `${g.answer.toLocaleString('en-CA')} ${g.label}`;
+    expect(said(s, null)).toBe(`${lead}: ${right}.`);
+  }
+});
+test('every sticker has a short plain name', () => {
+  const names = STOPS.filter((s) => s.sticker).map((s) => s.stickerName);
+  for (const n of names) expect(n).toMatch(/^[A-Z][A-Za-z ]{2,17}$/);
+  expect(new Set(names).size).toBe(names.length); expect(STOPS.filter((s) => s.stickerName && !s.sticker)).toEqual([]);
+});
+test('each chapter is introduced: the first on the way, the others at the end of the one before', () => {
+  const box = document.createElement('div'); box.append(...chapterStart());
+  expect([...box.children].map(text)).toEqual(['Chapter 1: Before the name', STORY.chapters[0].intro]);
+  for (let n = 1; n < 8; n++) {
+    const card = endCard({ chapter: n, stops: of(n + 1), onNext: nop, onAgain: nop, onText: nop }), all = [...card.querySelectorAll('p')].map(text);
+    expect(all.indexOf(STORY.chapters[n].intro)).toBeGreaterThan(-1); expect(all[all.indexOf(STORY.chapters[n].intro) + 1]).toBe(`${of(n + 1).length} more stops, from ${of(n + 1)[0].year} to ${of(n + 1).at(-1).year}.`);
+  }
+});
+test('the title card says how long the trip is, and offers to carry on a saved one', () => {
+  document.body.innerHTML = readFileSync('index.html', 'utf8').split(/<body[^>]*>/)[1].split('<script')[0];
+  const start = document.querySelector('#start'), fresh = document.querySelector('#fresh');
+  showTitle({ saved: null, ready: false }); expect(text(document.querySelector('#length'))).toBe(`${STOPS.length} stops, about 45 minutes. You can stop and come back later.`); expect(STOPS).toHaveLength(52);
+  expect([start.disabled, text(start), fresh.hidden]).toEqual([true, 'Loading the river…', true]);
+  showTitle({ saved: null, ready: true }); expect([start.disabled, text(start), fresh.hidden]).toEqual([false, 'Get in the canoe', true]);
+  showTitle({ saved: 'c4-1867', ready: true }); expect([text(start), fresh.hidden, text(fresh)]).toEqual(['Carry on from 1867', false, 'Start from the beginning']);
 });
 test('hard stops have no guess, no sticker and nothing floating', () => {
   for (const id of ['wendat-epidemics', 'slavery-new-france']) { const s = STOPS.find((x) => x.factIds.includes(id)); expect([s.guess, s.sticker, s.floating]).toEqual([undefined, undefined, undefined]); expect(s.quiet).toBe(true); }

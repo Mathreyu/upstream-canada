@@ -6,12 +6,13 @@ import { THREE, clock, LITE, makeView } from './view.js';
 import { ICON, answerTiles, makeCanoe, mix, smooth, stickOn } from './kit.js';
 import { makeReach } from './land.js';
 import { READING, calmEnough } from './pace.js';
-import { LANES, SETTLE, answersAt, askAt, drive, laneOf, nextStep, safeDt, startAt, steers, waitAt, wordAt } from './steps.js';
+import { LANES, SETTLE, answersAt, askAt, drive, laneOf, nextStep, safeDt, startAt, steerHint, steers, waitAt, wordAt } from './steps.js';
 import { hush, setMood, setSound, setThin, sfx, soundOn, startSound } from './sound.js';
 import { STOPS } from '../data/stops.js';
 import facts from '../data/facts.json';
 import { STORY } from '../story.js';
-import { endCard, firstCard, guessCard, laterCard } from '../ui/stopCards.js';
+import { clear, empty, furthest, load, save } from './progress.js';
+import { chapterStart, endCard, firstCard, guessCard, laterCard } from '../ui/stopCards.js';
 import { REACHES } from './scenes.js';
 import { addMoment } from './moments.js';
 
@@ -30,7 +31,14 @@ export function makeTrip({ onLost, onText }) {
   const canoe = stickOn(makeCanoe(), STOPS.flatMap((s) => s.sticker ?? [])), cam = view.camera;
   const b = { s: 4, lat: 0, v: 0, vx: 0 };
   const eye = new THREE.Vector3(), aim = new THREE.Vector3(), E = new THREE.Vector3(), A = new THREE.Vector3();
-  const got = new Set(), tiles = new Map(STOPS.filter((s) => s.floating).map((s) => [s, new Set()])), keysDown = new Set();
+  const saved = load(STOPS), tiles = new Map(STOPS.filter((s) => s.floating).map((s) => [s, new Set()])), keysDown = new Set();
+  const got = new Set(), guesses = new Map(saved.guesses); // guesses: reach → the answer chosen, or null when skipped
+  for (const s of STOPS) if (saved.stickers.has(s.reach)) { got.add(s.sticker); canoe.userData.stickers[s.sticker].visible = true; }
+  for (const [s, taken] of tiles) s.floating.items.forEach((w, i) => { if (saved.tiles.get(s.reach)?.has(w.word)) taken.add(i); });
+  let reached = saved.reach, riding = false, introduce = false; // introduce: chapter 1's words go on the first card, when there is no first stretch to show them on
+  const keep = () => save({ reach: reached, stickers: new Set(STOPS.filter((s) => got.has(s.sticker)).map((s) => s.reach)), tiles: new Map([...tiles].filter(([, t]) => t.size).map(([s, t]) => [s.reach, new Set([...t].map((i) => s.floating.items[i].word))])), guesses });
+  const arrived = (i) => { reached = furthest(STOPS, reached, i); keep(); };
+  const uncaption = () => $('#intro').replaceChildren();
   let here = STOPS[0]; // the stop whose reach is drawn: step moves on while the mist still shows the old one
   let R, step = { phase: 'title', i: 0 }, time = 0, stroke = 0, lift = 0, slide = 0, hold = 0, paused = false, fast = false, snap = true, raf = 0, last = 0, from = 0;
   let ask = null; // while a question floats on the river: { gates, lane, moved, held, pick }. pick: the chosen lane, or null for "show me"; undefined until then
@@ -41,6 +49,7 @@ export function makeTrip({ onLost, onText }) {
     here = STOPS[i]; R = makeReach(REACHES[here.reach]); if (!calm.matches) addMoment(here.reach, R); R.scene.add(canoe); canoe.userData.lamp.intensity = R.lamp;
     ask = null; from = at; Object.assign(b, { s: at, lat: 0, v: 0, vx: 0 }); snap = true; fast = false; paused = false; showPause();
     $('#year').textContent = STOPS[i].year; $('#place').textContent = STOPS[i].place; setMood(STOPS[i].reach); setThin(false); bag();
+    if (riding) arrived(i);
   }
   let since = 0; // when the current phase began
   const phase = (p) => { if (document.body.dataset.phase !== p) since = performance.now(); document.body.dataset.phase = p; };
@@ -48,7 +57,7 @@ export function makeTrip({ onLost, onText }) {
 
   /* ---------- cards ---------- */
   function show(node, name) {
-    box.replaceChildren(node); box.hidden = false; box.scrollTop = 0; box.setAttribute('aria-label', name); node.querySelector('h2')?.focus({ preventScroll: true }); more();
+    uncaption(); box.replaceChildren(node); box.hidden = false; box.scrollTop = 0; box.setAttribute('aria-label', name); node.querySelector('h2')?.focus({ preventScroll: true }); more();
   }
   /** Says so when part of a card is still below the button. */
   function more() { box.classList.toggle('more', box.scrollHeight - box.clientHeight - box.scrollTop > 12); }
@@ -56,13 +65,16 @@ export function makeTrip({ onLost, onText }) {
   const close = () => { box.hidden = true; box.replaceChildren(); };
   let answer = null;
   function travel() { close(); phase('travel'); canvas.focus({ preventScroll: true }); const f = STOPS[step.i].floating; if (f?.toast && b.s < f.items[0].s && !calm.matches) toast(f.toast); }
-  function guess() { phase('stop'); b.v = 0; const stop = STOPS[step.i]; show(guessCard(stop, (v) => { answer = v; sfx.reveal(); next(); }), 'Guess'); }
+  function guess() { phase('stop'); b.v = 0; const stop = STOPS[step.i]; const card = guessCard(stop, (v) => { guessed(v); sfx.reveal(); next(); });
+    if (introduce) { introduce = false; card.prepend(el('div', { id: 'chapter-start' }, ...chapterStart())); card.querySelector('h2').setAttribute('aria-describedby', 'chapter-start'); }
+    show(card, 'Guess'); arrived(step.i); }
+  function guessed(v) { answer = v; guesses.set(STOPS[step.i].reach, v); keep(); }
   /** The question on the water: the canoe waits in front of three answers until the visitor steers into one, or presses one. */
   function question() {
     phase('ask'); const stop = STOPS[step.i]; ask = { gates: answerTiles(R, answersAt(R.stop), LANES), lane: 1, moved: false, held: 0, pick: undefined };
-    show(guessCard(stop, choose, { steer: true }), 'Guess'); ask.up = box.offsetHeight > innerHeight * 0.55; // a tall card: lift the picture so the canoe stays in sight
+    show(guessCard(stop, choose, { steer: true }), 'Guess'); arrived(step.i); ask.up = box.offsetHeight > innerHeight * 0.55; // a tall card: lift the picture so the canoe stays in sight
   }
-  function choose(v) { if (!ask || ask.pick !== undefined) return; ask.pick = v; ask.held = 0; answer = v; close(); canvas.focus({ preventScroll: true }); if (v === null) ask.gates.forEach((g) => { g.visible = false; }); else { ask.lane = v; sfx.word(v); } }
+  function choose(v) { if (!ask || ask.pick !== undefined) return; ask.pick = v; ask.held = 0; guessed(v); close(); canvas.focus({ preventScroll: true }); if (v === null) ask.gates.forEach((g) => { g.visible = false; }); else { ask.lane = v; sfx.word(v); } }
   /** One frame of the question. Returns true when the canoe is at the stop. */
   function answering(dt, dir, room) {
     const gate = answersAt(R.stop), wait = waitAt(R.stop), done = ask.pick !== undefined;
@@ -83,10 +95,10 @@ export function makeTrip({ onLost, onText }) {
     const stop = STOPS[step.i], f = fact(stop.factIds[n]), final = n === stop.factIds.length - 1;
     const on = () => { if (final && stop.sticker) stick(stop.sticker); else sfx.tap(); next(); };
     if (stop.quiet && (final || !stop.guess)) setThin(true);
-    if (n === 0) { ask = null; phase('stop'); b.v = 0; if (!stop.guess) answer = null; show(firstCard(stop, answer, f, on), 'Answer'); } else { const line = [stop.second, stop.third][n - 1]; show(laterCard(stop, n, f, on), line); }
+    if (n === 0) { ask = null; phase('stop'); b.v = 0; if (!stop.guess) answer = null; show(firstCard(stop, answer, f, on), 'Answer'); arrived(step.i); } else { const line = [stop.second, stop.third][n - 1]; show(laterCard(stop, n, f, on), line); }
   }
   const first = () => card(0), second = () => card(1), third = () => card(2);
-  function stick(k) { got.add(k); canoe.userData.stickers[k].visible = true; sfx.stick(); bag(); }
+  function stick(k) { got.add(k); canoe.userData.stickers[k].visible = true; sfx.stick(); bag(); keep(); }
   let away = 0;
   function leave() { close(); phase('leave'); away = 0; canvas.focus({ preventScroll: true }); if (calm.matches) next(); }
   function mist() { roll(STOPS[step.i].year, step.i + 1, next); }
@@ -97,7 +109,7 @@ export function makeTrip({ onLost, onText }) {
 
   /** Mist closes, the year counts over, the next reach is built behind it, and the mist opens again. */
   function roll(year, to, then, at = setOff(to)) {
-    close(); phase('mist'); const m = $('#mist'), o = $('#count'); m.classList.add('on'); sfx.mist(); o.textContent = year;
+    close(); uncaption(); phase('mist'); const m = $('#mist'), o = $('#count'); m.classList.add('on'); sfx.mist(); o.textContent = year;
     const t0 = performance.now(), ms = calm.matches ? 200 : 1500;
     const count = () => {
       const k = Math.max(0, Math.min(1, (performance.now() - t0 - 400) / ms)); o.textContent = Math.round(mix(year, STOPS[to].year, smooth(0, 1, k)));
@@ -106,7 +118,7 @@ export function makeTrip({ onLost, onText }) {
     };
     count();
   }
-  function toast(...kids) { const p = el('p', {}, ...kids); $('#toasts').replaceChildren(p); clearTimeout(toast.k); toast.k = setTimeout(() => p.remove(), 3400); }
+  function toast(node, ms = 3400) { const p = el('p', {}, ...[node].flat()); $('#toasts').replaceChildren(p); clearTimeout(toast.k); toast.k = setTimeout(() => p.remove(), ms); }
   const setOff = (i) => startAt(STOPS[i], REACHES[STOPS[i].reach].stop);
 
   /* ---------- the suitcase ---------- */
@@ -114,7 +126,7 @@ export function makeTrip({ onLost, onText }) {
   /** The bar shows the stickers of the chapter you are in, so it stays narrow. The suitcase shows them all. */
   function bag() { $('#stickers').replaceChildren(...kinds.filter((x) => x.chapter === here.chapter).map((x) => (got.has(x.sticker) ? icon(x.sticker, 22) : el('i')))); $('#bag').setAttribute('aria-label', `Open my suitcase: ${got.size} of ${kinds.length} stickers`); }
   function openCase() {
-    const stickers = kinds.map((x) => el('figure', {}, got.has(x.sticker) ? icon(x.sticker, 84) : el('i'), el('figcaption', { textContent: got.has(x.sticker) ? String(x.year) : 'Not yet' })));
+    const stickers = kinds.map((x) => el('figure', {}, got.has(x.sticker) ? icon(x.sticker, 84) : el('i'), el('figcaption', { textContent: got.has(x.sticker) ? `${x.stickerName}, ${x.year}` : 'Not yet' })));
     const lists = [...tiles].flatMap(([{ floating: f }, taken]) => {
       const found = f.items.filter((_, i) => taken.has(i));
       return [
@@ -162,7 +174,7 @@ export function makeTrip({ onLost, onText }) {
   function camera(dt, x, z) {
     const tall = innerWidth < innerHeight, { from, look } = (tall && R.tall) || R.view, p = document.body.dataset.phase;
     if (p === 'stop') { E.set(x + from[0], from[1], z + from[2] * (tall ? 1.25 : 1)); A.set(x + look[0], look[1], z + look[2]); }
-    else if (p === 'title') { const k = Math.sin(time * 0.16) * 1.4; E.set(x + (tall ? 1.6 : 3.6) + k * (tall ? 0.4 : 1), 2.7, z + (tall ? 11 : 9.2)); A.set(x + (tall ? 0.6 : -0.6), 2.9, z - 12); }
+    else if (p === 'title') { const k = Math.sin(time * 0.16) * 1.4; E.set(x + (tall ? 1.6 : 3.6) + k * (tall ? 0.4 : 1), 2.7, z + (tall ? 11 : 9.2)); A.set(x + (tall ? 0.6 : -0.6), tall ? 0.8 : 1.5, z - 12); } // aimed low, so the canoe stays above the title's buttons
     else { E.set(mix(R.c(b.s) + b.lat * 0.8, x, 0.3), 5.4, z + (tall ? 12.5 : 10.4)); A.set(R.c(b.s + 14) + b.lat * 0.45, 1.5, z - 13); }
     const k = snap || calm.matches ? 1 : 1 - Math.exp(-dt * (p === 'stop' ? 1.7 : 3.2)); eye.lerp(E, k); aim.lerp(A, k); snap = false;
     cam.position.copy(eye); cam.position.y = Math.max(eye.y, R.height(eye.x, -eye.z) + 1.6); cam.lookAt(aim);
@@ -185,7 +197,7 @@ export function makeTrip({ onLost, onText }) {
     R.water.boat.value.set(x, z, -turn, smooth(0.8, 4, b.v));
     if (R.tiles) {
       const { items } = here.floating, taken = tiles.get(here), i = on ? wordAt(items, taken, b) : -1;
-      if (i >= 0) { const w = items[i]; taken.add(i); sfx.word(taken.size - 1); toast(icon(w.icon, 40), el('span', {}, el('b', { textContent: w.word }), el('br'), w.means)); }
+      if (i >= 0) { const w = items[i]; taken.add(i); keep(); sfx.word(taken.size - 1); toast([icon(w.icon, 40), el('span', {}, el('b', { textContent: w.word }), el('br'), w.means)]); }
       R.tiles.forEach((t, k) => { t.visible = !taken.has(k); });
     }
     if (asked) asked.gates.forEach((g, i) => { const k = asked.moved && i === asked.lane ? 1.62 : 1.35; g.scale.setScalar(mix(g.scale.x, k, Math.min(1, dt * 8))); });
@@ -210,6 +222,16 @@ export function makeTrip({ onLost, onText }) {
   if (import.meta.env.DEV) window.__trip = { ride: (i) => goTo(i, setOff(i)), gates: () => ask?.gates.map((g) => { const v = g.position.clone().project(cam); return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight]; }), tick, b, goTo, next, reaches: STOPS.map((s) => s.reach), stopAt: () => R.stop, reach: () => R, camera: cam, get: () => ({ ...step, s: b.s, lat: b.lat, dom: document.body.dataset.phase, level: view.level, px: view.px, lite: LITE, calls: view.gl.info.render.calls, tris: view.gl.info.render.triangles, mem: { ...view.gl.info.memory } }) };
   return {
     run, stop,
-    start() { startSound(); setMood(STOPS[0].reach); sfx.stick(); next(); toast('Your canoe paddles by itself. Steer to pick up the words.'); },
+    /** Gets in: at the furthest stop of the saved trip, or from the first stop. fresh: forget the saved trip first. */
+    start({ fresh = false } = {}) {
+      if (fresh) { clear(); ({ reach: reached } = empty()); got.clear(); guesses.clear(); tiles.forEach((t) => t.clear()); Object.values(canoe.userData.stickers).forEach((m) => { m.visible = false; }); bag(); }
+      const i = Math.max(0, STOPS.findIndex((s) => s.reach === reached));
+      startSound(); setMood(STOPS[i].reach); sfx.stick(); riding = true;
+      if (i) { step = { phase: 'mist', i: i - 1 }; return roll(STOPS[0].year, i, next, setOff(i)); }
+      if (calm.matches) introduce = true; else $('#intro').replaceChildren(...chapterStart());
+      next();
+      // the steering line is not for reduced motion: there the canoe goes straight to each stop and cannot be steered
+      if (!calm.matches) toast(steerHint(matchMedia('(pointer: coarse)').matches), 6500);
+    },
   };
 }

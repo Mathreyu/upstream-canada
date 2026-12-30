@@ -9,10 +9,15 @@ import '@fontsource/lexend/latin-700.css';
 import './style.css';
 import { STORY } from './story.js';
 import { showText } from './ui/textPage.js';
+import { showTitle } from './ui/title.js';
+import { load } from './journey/progress.js';
+import { STOPS } from './data/stops.js';
 
 const $ = (s) => document.querySelector(s);
-const start = $('#start'), back = $('#back'); let trip = null;
+const start = $('#start'), fresh = $('#fresh'), back = $('#back'); let trip = null;
 document.title = STORY.title;
+const saved = load(STOPS).reach;
+showTitle({ saved, ready: false });
 
 function text(notice = '') {
   trip?.stop(); document.body.dataset.view = 'text'; back.hidden = !trip; showText($('#text'), notice); scrollTo(0, 0); $('#text-title').focus({ preventScroll: true });
@@ -22,7 +27,9 @@ function river() { document.body.dataset.view = 'river'; scrollTo(0, 0); trip.ru
 
 back.addEventListener('click', river);
 $('#astext').addEventListener('click', () => text());
-start.addEventListener('click', () => { if (!trip) return; $('#title').hidden = true; $('#hud').hidden = false; trip.start(); });
+const getIn = (how) => { if (!trip) return; $('#title').hidden = true; $('#hud').hidden = false; trip.start(how); };
+start.addEventListener('click', () => getIn());
+fresh.addEventListener('click', () => getIn({ fresh: true }));
 
 if (new URLSearchParams(location.search).has('text')) text();
 else {
@@ -32,7 +39,9 @@ else {
     await new Promise((r) => setTimeout(r, 60));
     trip = makeTrip({ onLost: failed, onText: () => text() });
     if (!trip) failed();
-    else if (document.body.dataset.view === 'river') { trip.run(); start.disabled = false; start.textContent = 'Get in the canoe'; if (document.activeElement === document.body) start.focus({ preventScroll: true }); }
-    else { start.disabled = false; start.textContent = 'Get in the canoe'; back.hidden = false; }
+    else {
+      showTitle({ saved, ready: true });
+      if (document.body.dataset.view === 'river') { trip.run(); if (document.activeElement === document.body) start.focus({ preventScroll: true }); } else back.hidden = false;
+    }
   } catch (e) { console.error(e); failed(); }
 }

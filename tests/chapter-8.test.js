@@ -52,8 +52,8 @@ test('the slider changes what it shows, and the answer card says where the guess
   const s = STOPS[1]; const done = vi.fn(); const card = guessCard(s, done); document.body.replaceChildren(card);
   const input = card.querySelector('input'); input.value = 40; input.dispatchEvent(new Event('input'));
   expect(input.getAttribute('aria-valuetext')).toBe('40 in every 100 people'); card.requestSubmit(); expect(done).toHaveBeenCalledWith(40);
-  expect(firstCard(s, 40, fact('immigrant-share'), () => {}).querySelector('.said').textContent).toBe('You guessed 40. The real figure is lower.');
-  expect(firstCard(STOPS[2], 25, fact('poverty-rate'), () => {}).querySelector('.said').textContent).toBe('You guessed 25. Better news than you guessed.');
+  expect(firstCard(s, 40, fact('immigrant-share'), () => {}).querySelector('.said').textContent).toBe('You guessed 40 in every 100 people. The answer: 23 in every 100 people.');
+  expect(firstCard(STOPS[2], 25, fact('poverty-rate'), () => {}).querySelector('.said').textContent).toBe('You guessed 25 in every 100 people. The answer: 10.4 in every 100 people.');
 });
 test('the chapter wording', () => {
   expect(STOPS.map((s) => [s.place, s.line, s.second, s.third])).toEqual([

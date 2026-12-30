@@ -25,13 +25,19 @@ button { font: 600 17px/1.25 var(--body); color: inherit; cursor: pointer; min-h
 
 /* ---------- river ---------- */
 #river { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; outline: 0; cursor: grab; background: linear-gradient(#1c62ad, #58b2dc 38%, #ffcf94 52%, #1f86a0 53%, #0a4a63); }
-#title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(5vh, var(--top)) 20px max(5vh, var(--bottom)); pointer-events: none; }
+#title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(5vh, var(--top)) 20px max(2.5vh, var(--bottom)); pointer-events: none; }
 #title > * { pointer-events: auto; }
 #title h1 { font: 400 clamp(92px, 21vw, 210px) / 0.78 'Jersey 10', Impact, sans-serif; margin: 0; color: #fff; text-shadow: 0 0.035em 0 var(--red), 0 0.07em 0 var(--red-dark), 0 0.1em 0 var(--ink); }
-#title p { margin: 14px 0 auto; font-size: clamp(18px, 2.4vw, 24px); font-weight: 600; background: #fff; padding: 6px 16px; }
+#title p { margin: 14px 0 0; font-size: clamp(18px, 2.4vw, 24px); font-weight: 600; background: #fff; padding: 6px 16px; }
+#title > p { margin-bottom: auto; }
 #title .go { font-size: 24px; padding: 18px 38px; }
-#title .small { margin: 12px 0 0; font-size: 15px; font-weight: 400; padding: 0 12px; }
+#title .small { margin: 0; font-size: 15px; font-weight: 400; padding: 0 12px; }
 #title .small .link { font-size: 15px; }
+#title .choices { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; pointer-events: none; }
+#title .choices > * { pointer-events: auto; }
+#title #fresh { min-height: 44px; background: #fff; border: 3px solid var(--ink); padding: 6px 18px; font-size: 16px; }
+#title .about { margin-top: 10px; background: #fff; }
+#title #length { padding-top: 6px; font-weight: 600; }
 #hud { position: absolute; inset: 0; pointer-events: none; }
 #hud button { pointer-events: auto; }
 #when { position: absolute; left: var(--left); top: var(--top); right: 280px; color: #fff; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); }
@@ -46,7 +52,12 @@ button { font: 600 17px/1.25 var(--body); color: inherit; cursor: pointer; min-h
 body:not([data-phase='travel']) #move { display: none; }
 #track { width: min(260px, 30vw); height: 14px; background: #fff; border: 3px solid var(--ink); }
 #bar { height: 100%; background: var(--red); width: 0; }
-#toasts { position: absolute; left: 0; right: 0; top: 22vh; display: grid; justify-items: center; }
+/* Words over the river during a stretch: high up, so the canoe stays in sight. */
+#notes { position: absolute; left: 0; right: 0; top: max(108px, 15vh); display: grid; justify-items: center; gap: 10px; }
+#intro { margin: 0 16px; max-width: 460px; background: #fff; border: 4px solid var(--ink); padding: 8px 14px; font-size: 16px; line-height: 1.4; text-align: center; }
+#intro:empty { display: none; }
+#intro p { margin: 0; }
+#toasts { display: grid; justify-items: center; }
 #toasts p { margin: 0 16px; background: #fff; border: 4px solid var(--ink); padding: 10px 18px; display: flex; gap: 14px; align-items: center; font-size: 18px; }
 #toasts b { font-size: 22px; }
 #mist { position: absolute; inset: 0; display: grid; place-items: center; background: #e8f1f4; opacity: 0; pointer-events: none; transition: opacity 0.4s steps(5); }
@@ -80,12 +91,15 @@ input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 32px; hei
 .card > .skip { font-size: 15px; margin-top: 6px; }
 @media (min-width: 700px) and (min-height: 501px) { .card.guess { position: relative; } .card.guess > .skip { position: absolute; top: -10px; right: 0; margin: 0; } }
 
+/* Reduced motion has no first stretch, so chapter 1's words stand on its first card. */
+#chapter-start p { margin-bottom: 4px; } #chapter-start { margin-bottom: 8px; }
+
 /* ---------- suitcase ---------- */
 dialog { border: 5px solid var(--ink); padding: 20px 24px; width: min(620px, calc(100% - 24px)); max-height: 88vh; color: var(--ink); background: #fff; }
 dialog::backdrop { background: #14213dcc; }
 dialog h2 { margin: 0 0 12px; } dialog .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } dialog .picks button { font-size: 16px; padding: 10px 6px; overflow-wrap: anywhere; } dialog h3 { margin: 16px 0 6px; } dialog h4 { margin: 10px 0 6px; } dialog p { margin: 0 0 8px; }
 .case { display: flex; flex-wrap: wrap; gap: 16px; background: #7a4522; padding: 14px; justify-content: center; color: #fff; }
-.case figure { margin: 0; text-align: center; font-weight: 600; } .case i { display: block; width: 84px; height: 84px; border: 3px dashed #ffffffaa; }
+.case figure { margin: 0; width: 96px; text-align: center; font-weight: 600; font-size: 14px; line-height: 1.3; } .case figure > :first-child { margin: 0 auto 4px; } .case i { display: block; width: 84px; height: 84px; border: 3px dashed #ffffffaa; }
 .words { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; } .words li { display: flex; gap: 10px; align-items: center; }
 .row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 16px; }
 
@@ -103,21 +117,26 @@ body[data-view='text'] { background: #fff; }
 
 @media (max-width: 640px) {
   #talk { padding: 12px 16px 14px; font-size: 16px; }
+  #talk:has(.end) { max-height: 70vh; } .card .said { font-size: 15px; line-height: 1.35; }
   #talk:has(.fact) { max-height: 71vh; } #talk:has(.long) { max-height: 75vh; } .fact.card h2 { font-size: 17px; margin-bottom: 8px; } .fact .figure strong { font-size: 19px; } .card p { margin-bottom: 7px; line-height: 1.42; } .catch { padding: 7px 10px; }
+  #toasts p { font-size: 16px; padding: 8px 12px; } #intro { font-size: 15px; }
   .steer .tag { display: none; } .steer h2 { font-size: 17px; margin-bottom: 6px; text-wrap: wrap; } .steer .how { font-size: 15px; margin-bottom: 6px; } .steer .picks { flex-direction: column; gap: 7px; } .steer .picks button { flex: none; min-height: 44px; padding: 6px 8px; border-bottom-width: 4px; font-size: 17px; text-align: left; } .card.steer > .skip { margin-top: 2px; }
-  .case { gap: 10px; padding: 10px; } .case figure { font-size: 13px; } .case figure > :first-child { width: 56px !important; height: 56px !important; }
+  #talk:has(#chapter-start) { max-height: calc(100% - 100px); } #chapter-start { font-size: 15px; } #chapter-start + .tag { display: none; }
+  .case { gap: 10px 6px; padding: 10px; } .case figure { width: 74px; font-size: 13px; } .case figure > :first-child { width: 56px !important; height: 56px !important; }
   .slide { grid-template-columns: 1fr; gap: 0; } .slide output { max-width: none; }
   #when { right: 200px; } #place { position: absolute; left: 0; top: 48px; width: calc(100vw - var(--left) - var(--right)); font-size: 14px; } #year { font-size: 36px; }
   #bag > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-width: 360px) { #tools button { padding: 6px 8px; } #stickers { gap: 3px; } #stickers i, #stickers canvas, #stickers img { width: 15px !important; height: 15px !important; } #title .go { padding: 16px 22px; } }
+@media (max-width: 360px) { #tools button { padding: 6px 8px; } #stickers { gap: 3px; } #stickers i, #stickers canvas, #stickers img { width: 15px !important; height: 15px !important; } #title .go { padding: 11px 22px; } #title .choices { gap: 8px; } #title .about { margin-top: 6px; } #title #length { padding-top: 3px; } }
 /* A phone on its side: the card stands beside the picture, not over it. */
 @media (max-height: 500px) and (orientation: landscape) {
   .steer .tag { display: none; } .steer .picks { gap: 7px; } .steer .picks button { padding: 7px 8px; font-size: 17px; }
   #talk { left: auto; right: var(--right); top: var(--top); bottom: var(--bottom); transform: none; width: min(47%, 460px); max-height: none; padding: 10px 14px; font-size: 16px; } #talk:has(.long) { width: min(62%, 560px); max-height: none; }
   .slide { grid-template-columns: 1fr; gap: 0; } .slide output { max-width: none; } .card > .go { bottom: -10px; }
   body[data-phase='stop'] #tools { left: var(--left); right: auto; top: auto; bottom: var(--bottom); }
-  #when { right: 50%; } #place { width: auto; right: 0; } .card h2, .fact.card h2 { font-size: 17px; margin-bottom: 6px; } .fact .figure strong { font-size: 19px; } .card p { margin-bottom: 6px; line-height: 1.4; } .catch { padding: 6px 10px; }
-  #title h1 { font-size: 96px; } #title { padding-block: 10px; } #title p { margin-top: 8px; }
+  #when { right: 50%; } #place { width: auto; right: 0; } .card h2, .fact.card h2 { font-size: 17px; margin-bottom: 6px; } .fact .figure strong { font-size: 19px; } .card .said { font-size: 14px; line-height: 1.3; } .card p { margin-bottom: 6px; line-height: 1.4; } .catch { padding: 6px 10px; }
+  #notes { top: 92px; right: 40%; } #intro { font-size: 15px; }
+  #title h1 { font-size: 80px; } #title { padding-block: 8px; } #title p { margin-top: 6px; padding-block: 3px; } #title .go { font-size: 20px; padding: 9px 26px; } #title .about { margin-top: 4px; }
+  #title .choices, #title .about { align-self: flex-end; max-width: 370px; }
 }
 @media (prefers-reduced-motion: reduce) { #mist { transition: none; } }

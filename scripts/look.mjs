@@ -46,6 +46,7 @@ try {
   await send('Page.enable'); await send('Runtime.enable');
   const open = async (w, h, extra = '') => {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 || h < 500 });
+    await send('Storage.clearDataForOrigin', { origin: base.slice(0, -1), storageTypes: 'local_storage' }); // each size starts a new trip, not the one the last size saved
     await send('Page.navigate', { url: `${base}?${[opt.lite && 'lite', !opt.lite && 'full', (opt.calm || (mode === 'walk' && !opt.moving)) && 'calm', extra].filter(Boolean).join('&')}` });
     if (extra === 'text') return until("document.querySelector('.text-version')", 'the text version');
     await until("window.__trip && !document.querySelector('#start').disabled", 'the river');
