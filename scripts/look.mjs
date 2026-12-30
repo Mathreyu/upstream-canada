@@ -6,6 +6,9 @@
  *   node scripts/look.mjs steer --reach 1701,c3-1763 --size 375x812 --out DIR   plays the questions on the water: waits, steers with the arrow keys, and takes pictures on the way.
  *                              --by button, tap or drag answers in that way instead. walk --moving walks without reduced motion, in real time
  *   node scripts/look.mjs ride --reach 1639,c3-1774 --secs 1,3,5,7 --size 1280x800 --out DIR   paddles whole stretches in real time and takes a picture at each of those seconds
+ *   node scripts/look.mjs title --size 320x640,812x375 --out DIR           the title card: a first visit, a saved trip, and the choice after "Start again"
+ *   node scripts/look.mjs ending --guesses many|few|none [--trip short] --size 375x812 --out DIR   comes back to the end of a saved trip: the canoe comes to rest, then every card
+ * --trip short: also for walk, travels the short trip.
  *   node scripts/look.mjs text [--size 375x812] --out DIR                 the text version
  * Each run has its own server and browser, so two sizes or two halves of a walk can run at the same time.
  * BROWSER=path chooses the browser. Only a Chromium one works.
@@ -15,11 +18,12 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'vite';
+import { STOPS } from '../src/data/stops.js';
 
 const [mode, ...rest] = process.argv.slice(2), opt = {};
 rest.forEach((a, i) => { if (a.startsWith('--')) opt[a.slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[i + 1] : true; });
 const browser = [process.env.BROWSER, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/Applications/Chromium.app/Contents/MacOS/Chromium'].find((p) => p && existsSync(p));
-if (!browser || !['shots', 'walk', 'steer', 'ride', 'text'].includes(mode)) { console.error('Usage: see the top of scripts/look.mjs'); process.exit(2); }
+if (!browser || !['shots', 'walk', 'steer', 'ride', 'title', 'ending', 'text'].includes(mode)) { console.error('Usage: see the top of scripts/look.mjs'); process.exit(2); }
 const sizes = String(opt.size ?? '1280x800').split(',').map((s) => s.split('x').map(Number)), out = opt.out ?? '.'; mkdirSync(out, { recursive: true });
 const server = await createServer({ server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'error' }); await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}/`, profile = mkdtempSync(join(tmpdir(), 'look-'));
@@ -44,9 +48,12 @@ try {
   const key = async (k, c = k) => { const p = { key: k, code: c, windowsVirtualKeyCode: { Enter: 13, Tab: 9, ' ': 32 }[k] ?? 0, text: k === 'Enter' ? '\r' : undefined }; await send('Input.dispatchKeyEvent', { type: 'keyDown', ...p }); await send('Input.dispatchKeyEvent', { type: 'keyUp', ...p }); };
   const shot = async (name) => { const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82 }); const f = join(out, `${name}.jpg`); writeFileSync(f, Buffer.from(data, 'base64')); return f; };
   await send('Page.enable'); await send('Runtime.enable');
-  const open = async (w, h, extra = '') => {
+  /** Gets in by the button of the trip asked for. */
+  const getIn = opt.trip === 'short' ? '#start' : '#other';
+  const open = async (w, h, extra = '', saved = null) => {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 || h < 500 });
     await send('Storage.clearDataForOrigin', { origin: base.slice(0, -1), storageTypes: 'local_storage' }); // each size starts a new trip, not the one the last size saved
+    if (saved) { await send('Page.navigate', { url: `${base}LICENSE` }); await wait(150); await js(`localStorage.setItem('upstream-trip', ${JSON.stringify(JSON.stringify(saved))})`); }
     await send('Page.navigate', { url: `${base}?${[opt.lite && 'lite', !opt.lite && 'full', (opt.calm || (mode === 'walk' && !opt.moving)) && 'calm', extra].filter(Boolean).join('&')}` });
     if (extra === 'text') return until("document.querySelector('.text-version')", 'the text version');
     await until("window.__trip && !document.querySelector('#start').disabled", 'the river');
@@ -59,7 +66,7 @@ try {
   if (mode === 'shots') {
     const names = String(opt.reach).split(','), at = opt.at ? String(opt.at).split(',').map(Number) : [];
     for (const [w, h] of sizes) {
-      await open(w, h); await js("document.querySelector('#start').click()"); await until("['travel', 'stop'].includes(document.body.dataset.phase)", 'the start');
+      await open(w, h); await js("document.querySelector('" + getIn + "').click()"); await until("['travel', 'stop'].includes(document.body.dataset.phase)", 'the start');
       const all = await js('__trip.reaches');
       for (const name of names) {
         const i = all.indexOf(name); if (i < 0) throw new Error(`no stop with reach "${name}". There are: ${all.join(', ')}`);
@@ -78,7 +85,7 @@ try {
     }
   }
   if (mode === 'steer') for (const [w, h] of sizes) {
-    await open(w, h); await js("document.querySelector('#start').click()"); await until("document.body.dataset.phase === 'travel'", 'the start'); const all = await js('__trip.reaches'), hold = (type, k) => send('Input.dispatchKeyEvent', { type, key: k, code: k });
+    await open(w, h); await js("document.querySelector('" + getIn + "').click()"); await until("document.body.dataset.phase === 'travel'", 'the start'); const all = await js('__trip.reaches'), hold = (type, k) => send('Input.dispatchKeyEvent', { type, key: k, code: k });
     for (const [n, name] of String(opt.reach).split(',').entries()) {
       const i = all.indexOf(name), lane = [0, 2, 1][n % 3]; await js(`__trip.goTo(${i})`); await until(`__trip.get().i === ${i} && __trip.get().phase === 'ask'`, `the question at ${name}`);
       await wait(4500); const still = await js('__trip.get()'), tag = `${name}-${w}x${h}`; await shot(`${tag}-1wait`); // nobody steers: the canoe must wait
@@ -95,18 +102,40 @@ try {
     }
   }
   if (mode === 'ride') for (const [w, h] of sizes) {
-    await open(w, h); await js("document.querySelector('#start').click()"); await until("document.body.dataset.phase === 'travel'", 'the start'); const all = await js('__trip.reaches');
+    await open(w, h); await js("document.querySelector('" + getIn + "').click()"); await until("document.body.dataset.phase === 'travel'", 'the start'); const all = await js('__trip.reaches');
     for (const name of String(opt.reach).split(',')) {
       const i = all.indexOf(name); if (i < 0) throw new Error(`no stop with reach "${name}"`); await js(`__trip.ride(${i})`); await until(`__trip.get().i === ${i} && ['travel', 'ask'].includes(__trip.get().phase)`, `the stretch at ${name}`); const t = Date.now();
       for (const n of String(opt.secs ?? '1,3,5,7').split(',').map(Number)) { await wait(Math.max(0, t + n * 1000 - Date.now())); const g = await js('__trip.get()'); report.push(`${w}x${h} ${name} ${n} s: ${g.phase} at ${Math.round(g.s)}, ${g.calls} calls, ${Math.round(g.tris / 1000)}k triangles, detail ${g.level}`); await shot(`ride-${name}-${w}x${h}-${n}`); }
     }
   }
+  if (mode === 'title') {
+    const saved = { version: 2, route: 'short', reach: 'c4-1867', ended: false, stickers: [], tiles: {}, guesses: {} };
+    const FIT = "(() => { const all = [...document.querySelectorAll('#title > *, #title button')].filter((e) => e.checkVisibility()).map((e) => [e.id || e.className || e.tagName, e.getBoundingClientRect()]), out = all.filter(([, b]) => b.top < -1 || b.bottom > innerHeight + 1 || b.left < -1 || b.right > innerWidth + 1).map(([n]) => n); return { off: out, buttons: [...document.querySelectorAll('#title button')].filter((e) => e.checkVisibility()).map((e) => `${e.innerText.replace(/\\n/g, ' / ')} (${Math.round(e.getBoundingClientRect().height)})`) }; })()";
+    for (const [w, h] of sizes) for (const [name, s] of [['first', null], ['saved', saved], ['ended', { ...saved, reach: 'c8-chilcotin', ended: true }]]) {
+      await open(w, h, '', s); await wait(500); report.push({ size: `${w}x${h}`, name, ...(await js(FIT)), focus: await js('document.activeElement?.id'), file: await shot(`title-${w}x${h}-${name}`) });
+      if (name === 'saved') { await js("document.querySelector('#other').click()"); await wait(200); report.push({ size: `${w}x${h}`, name: 'again', ...(await js(FIT)), focus: await js('document.activeElement?.id'), file: await shot(`title-${w}x${h}-again`) }); }
+    }
+  }
+  if (mode === 'ending') for (const [w, h] of sizes) {
+    const asked = STOPS.filter((s) => s.guess), n = { many: asked.length, few: 5, none: 0 }[opt.guesses ?? 'many'], some = asked.slice(0, n), full = opt.trip !== 'short', found = n ? STOPS.filter((s) => s.sticker).slice(0, full ? 14 : 2) : [];
+    const guess = ({ guess: g }, i) => (i % 5 === 4 ? null : g.options ? g.options[(g.right + (i % 3 ? 0 : 1)) % 3] : i % 2 ? g.answer : g.start);
+    await open(w, h, '', { version: 2, route: full ? 'full' : 'short', ended: true, reach: full ? STOPS.at(-1).reach : 'c8-chilcotin', stickers: found.map((s) => s.reach), tiles: n ? { 1535: ['Coda', 'Azista', 'Canisa'] } : {}, guesses: Object.fromEntries(some.map((s, i) => [s.reach, guess(s, i)])) });
+    const tag = `end-${opt.guesses ?? 'many'}-${full ? 'full' : 'short'}-${w}x${h}`; await js("document.querySelector('#start').click()"); await until("['arrive', 'stop'].includes(document.body.dataset.phase)", 'the last river');
+    if (!opt.calm) { await wait(2500); report.push({ size: `${w}x${h}`, phase: 'arrive', ...(await js(G)), file: await shot(`${tag}-0arrive`) }); await wait(4300); await shot(`${tag}-0rest`); }
+    await until("!document.querySelector('#talk').hidden", 'the suitcase'); await wait(opt.calm ? 300 : 2400);
+    for (let k = 1; k < 5; k++) {
+      const g = await js(G); report.push({ size: `${w}x${h}`, ...g, card: await js(CARD), file: await shot(`${tag}-${k}${g.phase}`) });
+      if (g.phase === 'recap') { await js("document.querySelectorAll('.recap details').forEach((d, i) => { d.open = i === 5; }); document.querySelector('.recap details[open]')?.scrollIntoView()"); await wait(250); await shot(`${tag}-${k}recap-open`); }
+      if (await js("document.querySelector('#talk').scrollHeight > document.querySelector('#talk').clientHeight + 20")) { await js("document.querySelector('#talk').scrollTop = 99999"); await wait(200); await shot(`${tag}-${k}${g.phase}-low`); }
+      if (g.phase === 'after') break; await js("document.querySelector('#talk .go').click()"); await wait(400);
+    }
+  }
   if (mode === 'walk') {
     const [w, h] = sizes[0]; await open(w, h); const all = await js('__trip.reaches'), a = opt.from ? all.indexOf(opt.from) : 0, z = opt.to ? all.indexOf(opt.to) : all.length - 1; if (a < 0 || z < a) throw new Error('unknown --from or --to');
-    await js("document.querySelector('#start').focus()"); await key('Enter'); await until("document.body.dataset.phase !== 'title'", 'the start'); if (a) { await until("['stop', 'ask', 'travel'].includes(document.body.dataset.phase)", 'the first stretch'); await js(`__trip.goTo(${a})`); await wait(200); }
+    await js(`document.querySelector('${getIn}').focus()`); await key('Enter'); await until("document.body.dataset.phase !== 'title'", 'the start'); if (a) { await until("['stop', 'ask', 'travel'].includes(document.body.dataset.phase)", 'the first stretch'); await js(`__trip.goTo(${a})`); await wait(200); }
     for (let guard = 0; guard < 400; guard++) {
       const set = Date.now(); await until("['stop', 'ask'].includes(document.body.dataset.phase) && !document.querySelector('#talk').hidden", 'the next card'); const secs = (Date.now() - set) / 1000; const g = await js('__trip.get()'), card = await js(CARD), focus = await js("document.activeElement?.closest('#talk') !== null"); report.push(`${all[g.i]} ${g.phase}${secs > 1 ? ` after ${secs.toFixed(1)} s` : ''}${focus ? '' : ' FOCUS LOST'}${card.onScreen ? '' : ' OFF SCREEN'}`);
-      const last = g.i >= z && (g.phase === 'end' || (g.phase === ['first', 'second', 'third'][(await js(`document.querySelector('#talk .go')?.textContent`)) === 'Next' ? 9 : ['first', 'second', 'third'].indexOf(g.phase)] && z < all.length - 1 && g.phase !== 'guess')); if (last) break;
+      const last = g.phase === 'after' || g.i >= z && z < all.length - 1 && (g.phase === 'end' || (g.phase === ['first', 'second', 'third'][(await js(`document.querySelector('#talk .go')?.textContent`)) === 'Next' ? 9 : ['first', 'second', 'third'].indexOf(g.phase)] && z < all.length - 1 && g.phase !== 'guess')); if (last) break;
       const before = await js("document.querySelector('#talk h2').textContent"); let hit = false;
       for (let t = 0; t < 14 && !hit; t++) { await key('Tab'); hit = await js("document.activeElement?.matches('#talk .go, #talk .picks button')"); } if (!hit) throw new Error(`no button reached by Tab on "${before}"`);
       await key('Enter'); await until(`(document.querySelector('#talk h2')?.textContent ?? '') !== ${JSON.stringify(before)}`, `the card after "${before}"`);
