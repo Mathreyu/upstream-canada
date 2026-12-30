@@ -109,7 +109,7 @@ Found a mistake? [Open an issue](https://github.com/Mathreyu/upstream-canada/iss
 - **Sound:** the music and river sounds are made in code, with no recordings. The sound button turns them off.
 - **Privacy:** no accounts, tracking or adverts. Your trip is saved only in your own browser. Fonts and graphics come from the site itself.
 
-An earlier version, with 52 stops, was played through on a simulated iPhone and a simulated Android phone. This version was played through in a computer browser at phone and desktop sizes. It has not yet been tested with a screen reader or on a wide range of real phones.
+An earlier version, with 52 stops, was played through on a simulated iPhone and a simulated Android phone. This version was played through in Safari on a simulated iPhone, and in a computer browser at phone and desktop sizes. It has not yet been tested with a screen reader or on a wide range of real phones.
 
 ## Run it yourself
 
