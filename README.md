@@ -10,10 +10,12 @@ It is not a study guide for the citizenship test. It covers wars, laws, land, mi
 
 ## What you do
 
+- **Choose a trip.** The short trip has 14 stops from every chapter and takes about 12 minutes. The full trip has all 52 and takes about 55. The address with `?short` at the end opens on that choice.
 - **Paddle.** The canoe moves by itself. You can rest, or go straight to the next stop. Something passes by on each stretch: a fox, a ferry, a kite.
 - **Guess.** 30 of the 52 stops ask you a question before they show the answer. At 14 of them you can answer by steering the canoe.
 - **Read the catch.** Every fact comes with its figure, its sources, and what the figure does not tell you.
 - **Collect stickers.** There are 19 for your suitcase. Peoples, ceremonies and hard events are never stickers, and the hardest stops have no game at all.
+- **Come to rest.** The trip ends on a quiet river with your suitcase, your guesses beside the answers, and a few practical links.
 - **Or just read.** A text version holds the same 77 facts, with no graphics.
 
 ## The eight chapters
