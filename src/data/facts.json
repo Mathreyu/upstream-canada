@@ -1333,19 +1333,23 @@
     "direction": "better",
     "between": "From 1946 to 1966 these regions sent only a small share of immigrants. New rules in 1962 were a first step away from choosing by race, but officials still kept limits.",
     "catch": "Close relatives of people in Canada did not need points. Officers could still score \"personal character\" themselves. The share also depended on who chose to apply.",
-    "evidence": "Triadafilopoulos, conference paper (2007), opening pages; museum page on the 1967 regulations",
-    "checkedBy": "page",
+    "evidence": "Start date, what was scored, and the share before 1966 and in 1977: Triadafilopoulos (2013), page 16. Share recomputed from 1977 Immigration Statistics, table 3, by country of last permanent residence: Asia 31,368, Africa 6,372, Caribbean 11,911, South America 7,840, Mexico and Central America 1,276, together 58,767 of 114,914, or 51.1 per cent. Relatives and personal character: museum page on the 1967 regulations. Limits kept in 1962: the same chapter, pages 26 and 27",
+    "checkedBy": "data",
     "sources": [
       {
-        "name": "Phil Triadafilopoulos, University of Toronto (PDF)",
-        "url": "https://www.cpsa-acsp.ca/papers-2007/Triadafilopoulos.pdf"
+        "name": "Triadafilos Triadafilopoulos, in Wanted and Welcome?, Springer, 2013",
+        "url": "https://doi.org/10.1007/978-1-4614-0082-0_2"
+      },
+      {
+        "name": "Employment and Immigration Canada, 1977 Immigration Statistics (PDF)",
+        "url": "https://publications.gc.ca/collections/collection_2012/cic/MP22-1-1977.pdf"
       },
       {
         "name": "Canadian Museum of Immigration at Pier 21",
         "url": "https://pier21.ca/research/immigration-history/immigration-regulations-order-in-council-pc-1967-1616-1967"
       }
     ],
-    "checked": "2026-12-26"
+    "checked": "2027-01-01"
   },
   {
     "id": "immigrant-health-workers-2021",
@@ -1837,8 +1841,8 @@
     "basis": "measured",
     "direction": "neutral",
     "between": "Exports to the United States rose to $58 billion in January 2025, before the tariffs. They fell to $41 billion in May and were $45 billion in December. From January to October 2026 they rose again, but their share of all exports fell to 68.6 per cent.",
-    "catch": "Most Canadian goods still entered tariff-free under a trade deal. Canada removed many of its own tariffs in September 2025. Exports to other countries rose 18 per cent, as sales of gold and silver grew. In late December 2026, the two countries had not reached a deal.",
-    "evidence": "Tariffs and replies: Congressional Research Service, 5 December 2025, table 1 and page 2. Exports: table 12-10-0011, balance of payments basis, unadjusted, 12 months: to the United States 587,621 million dollars in 2024 and 555,057 in 2025; to all others 188,270 and 221,463; January to October 2026 511,855 against 467,099 a year before. Months in \"between\" are seasonally adjusted. Table 12-10-0163: gold, silver and platinum metals 49,113 in 2024 and 68,925 in 2025, to all countries. Talks: CBC, 2 December 2026. Congressional Research Service, page 2: Canada removed many tariffs on 1 September 2025. January to October 2026: table 12-10-0011",
+    "catch": "Most Canadian goods still entered tariff-free under a trade deal. Exports to other countries rose 18 per cent, as sales of gold and silver grew. Canada removed many of its own tariffs in September 2025, then added new ones in September 2026 to match new United States tariffs. On 31 December 2026, the United States announced a higher tariff on Canadian cars: 35 per cent, up from 25.",
+    "evidence": "Tariffs and replies: Congressional Research Service, 5 December 2025, table 1 and page 2. Exports: table 12-10-0011, balance of payments basis, unadjusted, 12 months: to the United States 587,621 million dollars in 2024 and 555,057 in 2025; to all others 188,270 and 221,463; January to October 2026 511,855 against 467,099 a year before. Months in \"between\" are seasonally adjusted. Table 12-10-0163: gold, silver and platinum metals 49,113 in 2024 and 68,925 in 2025, to all countries. Congressional Research Service, page 2: Canada removed many tariffs on 1 September 2025. January to October 2026: table 12-10-0011. August 2026: Finance Canada, 25 August 2026: a 50 per cent tariff on $27.6 billion of Canadian goods from 22 August, and Canadian tariffs of 15, 25 and 50 per cent on the same value from 8 September. Cars: White House fact sheet, 31 December 2026: 25 to 35 per cent, in force within a week of a Federal Register notice; for cars that qualify under the trade deal, only on parts of the value made outside the United States",
     "checkedBy": "page",
     "sources": [
       {
@@ -1854,15 +1858,19 @@
         "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210016301"
       },
       {
-        "name": "CBC News, 2 December 2026",
-        "url": "https://www.cbc.ca/news/politics/trump-tariff-deal-canada-progress-9.7445269"
+        "name": "Finance Canada, 25 August 2026",
+        "url": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html"
       },
       {
-        "name": "CBC News, December 2026",
-        "url": "https://www.cbc.ca/news/politics/carney-trump-trade-negotiations-interview-9.7467811"
+        "name": "The White House, fact sheet, 31 December 2026",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/"
+      },
+      {
+        "name": "Associated Press, 1 January 2027",
+        "url": "https://wtop.com/national/2027/01/trump-boosts-tariff-on-autos-imported-from-canada-to-35-from-25-in-latest-protectionist-move/"
       }
     ],
-    "checked": "2026-12-30"
+    "checked": "2027-01-01"
   },
   {
     "id": "poverty-rate",
